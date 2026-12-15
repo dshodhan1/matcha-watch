@@ -60,7 +60,7 @@ jobs:
               # Save right away when stock changed, so the dashboard updates
               # and a restock is never alerted twice. When only the "last
               # checked" times moved, save once at the end of the run to keep
-              # commits (and dashboard rebuilds) to a few an hour.
+              # commits to a few an hour.
               if ! git diff --quiet -I '"checked_at"' state.json; then
                 save "Stock changed"
               elif [[ "$i" == "$ROUNDS" ]]; then

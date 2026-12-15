@@ -726,12 +726,27 @@ function skeletons() {
   $('#deck').innerHTML = '<div class="sk" style="height:230px" aria-hidden="true"><i></i><i></i><i></i></div>';
 }
 
+// On GitHub Pages, read the stock file straight from the repository: it is fresh
+// within about 5 minutes, while a Pages rebuild can be slow or fail. Anywhere
+// else (local preview), or if that fails, use the copy next to this page.
+async function fetchState() {
+  const own = location.hostname.match(/^([\w-]+)\.github\.io$/);
+  const repo = location.pathname.split('/')[1];
+  if (own && repo) {
+    try {
+      const r = await fetch(`https://raw.githubusercontent.com/${own[1]}/${repo}/main/state.json?t=${Date.now()}`, { cache: 'no-store' });
+      if (r.ok) return r;
+    } catch (e) { /* fall through to the local copy */ }
+  }
+  return fetch('state.json?t=' + Date.now(), { cache: 'no-store' });
+}
+
 async function load(manual) {
   const btnIcon = manual;
   skeletons();
   $('#live-text').textContent = 'Checking…';
   try {
-    const r = await fetch('state.json?t=' + Date.now(), { cache: 'no-store' });
+    const r = await fetchState();
     if (!r.ok) throw new Error('HTTP ' + r.status);
     data = await r.json();
     items = build(data);
