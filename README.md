@@ -59,11 +59,7 @@ Leave either one out if you only want push or only want email.
 After a minute your dashboard is at `https://<your-username>.github.io/matcha-watch/`.
 
 ### Test your alerts
-Run this on your computer with the same values as your secrets:
-
-```bash
-NTFY_TOPIC=your-topic SMTP_USER=you@gmail.com SMTP_PASSWORD=xxxx python3 checker.py --test-alert
-```
+In the **Actions** tab, open **Send a test alert** and click **Run workflow**. Your phone and inbox should get a test within a minute. If the run turns red, open it to see which one failed and why.
 
 ## Everyday use
 

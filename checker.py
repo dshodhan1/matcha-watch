@@ -318,6 +318,31 @@ def save_state(state: dict) -> None:
     STATE_FILE.write_text(json.dumps(state, ensure_ascii=False, indent=1, sort_keys=True) + "\n")
 
 
+def test_alert() -> int:
+    """Send one test push and one test email, and say plainly what worked."""
+    has = lambda k: bool(os.environ.get(k, "").strip())
+    link = "https://global.ippodo-tea.co.jp"
+    channels = [
+        ("Phone", has("NTFY_TOPIC"), "NTFY_TOPIC",
+         lambda: send_push("🍵 Test alert", "Your matcha alerts are working.", link)),
+        ("Email", has("SMTP_USER") and has("SMTP_PASSWORD"), "SMTP_USER and SMTP_PASSWORD",
+         lambda: send_email("🍵 Test alert", f"Your matcha alerts are working.\n\n{link}\n")),
+    ]
+    sent = failed = 0
+    for name, ready, needs, send in channels:
+        if not ready:
+            print(f"{name}: skipped, {needs} not set")
+            continue
+        try:
+            send()
+            print(f"{name}: sent")
+            sent += 1
+        except Exception as e:
+            print(f"{name}: FAILED, {e}")
+            failed += 1
+    return 0 if sent and not failed else 1
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry-run", action="store_true", help="check and print only")
@@ -326,10 +351,7 @@ def main() -> int:
     args = ap.parse_args()
 
     if args.test_alert:
-        fake = Item("test", "Test matcha (Ippodo Sayaka)", "https://global.ippodo-tea.co.jp", ["40g can"])
-        notify([Restock("Matcha Alert test", fake, ["40g can"], False)])
-        print("Test alert sent (check your phone and inbox).")
-        return 0
+        return test_alert()
 
     stores = tomllib.loads(WATCHLIST.read_text())["store"]
     state = load_state()
