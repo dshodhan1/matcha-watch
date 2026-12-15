@@ -1,0 +1,72 @@
+name: Check matcha stock
+
+# GitHub's shortest schedule is every 5 minutes, and scheduled runs often
+# start late. So each run stays up for about 10 minutes and checks the shops
+# ROUNDS times, which gives a check roughly every 2-3 minutes around the clock.
+# If a run is still going when the next one is due, the next one waits for it
+# (see "concurrency"), so checks never overlap.
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch: # lets you run it by hand from the Actions tab
+
+permissions:
+  contents: write # to save state.json back to the repo
+
+concurrency:
+  group: check-stock
+  cancel-in-progress: false
+
+env:
+  ROUNDS: 5          # checks per run
+  PAUSE_SECONDS: 90  # wait between checks (each check itself takes ~30-60 s)
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Check shops
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          NTFY_TOKEN: ${{ secrets.NTFY_TOKEN }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          EMAIL_TO: ${{ secrets.EMAIL_TO }}
+        run: |
+          git config user.name  "matcha-alert-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          save() {
+            git add state.json
+            git commit -q -m "$1"
+            git pull -q --rebase -X theirs || true
+            git push -q || echo "push failed; will retry next round"
+          }
+
+          for i in $(seq 1 "$ROUNDS"); do
+            echo "::group::Check $i of $ROUNDS ($(date -u +%H:%M:%S) UTC)"
+            python checker.py || echo "checker exited with an error"
+            echo "::endgroup::"
+
+            if [[ -n "$(git status --porcelain state.json)" ]]; then
+              # Save right away when stock changed, so the dashboard updates
+              # and a restock is never alerted twice. When only the "last
+              # checked" times moved, save once at the end of the run to keep
+              # commits (and dashboard rebuilds) to a few an hour.
+              if ! git diff --quiet -I '"checked_at"' state.json; then
+                save "Stock changed"
+              elif [[ "$i" == "$ROUNDS" ]]; then
+                save "Update last-checked time"
+              fi
+            fi
+
+            if [[ "$i" -lt "$ROUNDS" ]]; then sleep "$PAUSE_SECONDS"; fi
+          done

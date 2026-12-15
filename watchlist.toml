@@ -1,0 +1,117 @@
+# Matcha restock watchlist
+#
+# Each [[store]] is one shop to check. Two kinds are supported:
+#
+#   kind = "shopify"   Reads the shop's public product feed and checks the
+#                      exact in-stock flag on every size/variant.
+#   kind = "sazen"     Reads a Sazen Tea category page. Sazen hides sold-out
+#                      items, so an item appearing on the page = back in stock.
+#
+# Optional filters (regular expressions, case-insensitive):
+#   include = only products whose title / type / tags / vendor match
+#   exclude = skip products whose title matches (e.g. sweets, teaware)
+#   only    = a list of exact product handles (the last part of the product
+#             URL) if you want alerts for just a few specific products
+#
+# Set enabled = false to pause a store without deleting it.
+
+# ---------------------------------------------------------------- Ippodo Tea
+[[store]]
+id = "ippodo-global"
+name = "Ippodo Tea (Global)"
+kind = "shopify"
+url = "https://global.ippodo-tea.co.jp"
+include = "matcha|抹茶"
+exclude = "latte|bundle|whisk|bowl|sieve|chashaku|scoop|gift card"
+
+[[store]]
+id = "ippodo-us"
+name = "Ippodo Tea (US)"
+kind = "shopify"
+url = "https://ippodotea.com"
+include = "matcha|抹茶"
+exclude = "latte|bundle|whisk|bowl|sieve|chashaku|scoop|gift card"
+
+# --------------------------------------------------------- Marukyu Koyamaen
+# Marukyu's own shop (marukyu-koyamaen.co.jp) blocks automated checks, so we
+# watch their matcha at Sazen Tea, the Uji shop that stocks it.
+[[store]]
+id = "marukyu-sazen"
+name = "Marukyu Koyamaen (via Sazen Tea)"
+kind = "sazen"
+url = "https://www.sazentea.com/en/products/c24-marukyu-koyamaen-matcha"
+
+# --------------------------------------------------------- Horii Shichimeien
+[[store]]
+id = "horii"
+name = "Horii Shichimeien"
+kind = "shopify"
+url = "https://horiishichimeien.com"
+include = "matcha|抹茶"
+exclude = "玄米茶|煎茶|ティーバッグ|tea ?bag|genmaicha|sencha"
+
+# -------------------------------------------------------- Yamamasa Koyamaen
+[[store]]
+id = "yamamasa"
+name = "Yamamasa Koyamaen"
+kind = "shopify"
+url = "https://yamamasa-koyamaen.com"
+include = "抹茶|matcha"
+exclude = "菓子|ラテ|latte|チョコ|クッキー|ケーキ|ゼリー|羊羹|バウム|飴"
+
+[[store]]
+id = "yamamasa-sazen"
+name = "Yamamasa Koyamaen (via Sazen Tea)"
+kind = "sazen"
+url = "https://www.sazentea.com/en/products/c85-yamamasa-koyamaen"
+
+# ------------------------------------------------------- Kanbayashi Shunsho
+# No official online shop was found; Sazen Tea sells it directly.
+[[store]]
+id = "kanbayashi-sazen"
+name = "Kanbayashi Shunsho (via Sazen Tea)"
+kind = "sazen"
+url = "https://www.sazentea.com/en/products/c114-kanbayashi-shunsho-matcha"
+
+# ---------------------------------------------------------- Nakamura Tokichi
+[[store]]
+id = "tokichi"
+name = "Nakamura Tokichi"
+kind = "shopify"
+url = "https://tokichi.jp"
+include = "抹茶|matcha"
+exclude = "ゼリイ|ゼリー|バウム|ベイク|ケーキ|パフェ|チョコ|クッキー|アイス|ラテ|詰合せ|ロール|餅|わらび|生茶|latte|jelly"
+
+# ---------------------------------------------------- Suikaen (chasen/whisks)
+[[store]]
+id = "suikaen-yunomi"
+name = "Suikaen chasen (via Yunomi)"
+kind = "shopify"
+url = "https://yunomi.life"
+collection = "suikaen"
+
+[[store]]
+id = "suikaen-slowpour"
+name = "Suikaen chasen (via Slow Pour Supply)"
+kind = "shopify"
+url = "https://slowpoursupply.co"
+# Their Suikaen-made whisk is listed under the shop's own name, so watch it by handle.
+only = ["bamboo-matcha-whisk-chasen"]
+
+# ----------------------------------------------------------- Hoshino Seichaen
+# No official English shop was found; Japanese Select carries the brand.
+[[store]]
+id = "hoshino-japaneseselect"
+name = "Hoshino Seichaen (via Japanese Select)"
+kind = "shopify"
+url = "https://japaneseselect.com"
+collection = "hoshino-seichaen"
+
+# ---------------------------------------------------------------------- Kettl
+[[store]]
+id = "kettl"
+name = "Kettl"
+kind = "shopify"
+url = "https://kettl.co"
+include = "matcha"
+exclude = "class \\||latte|whisk|bowl|chawan|sifter|chashaku|scoop|gift card|subscription"

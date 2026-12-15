@@ -1,0 +1,1058 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matcha restock alerts</title>
+<meta name="claude:search" content="A matcha restock tracker that shows which ceremonial matcha tins and chasen whisks are in stock or sold out across Japanese tea shops. You search and filter the catalogue, save favourites and set up alerts for new products. It has a deep matcha-green hero with an illustrated tea bowl, whisk and tin, and white product cards below. It works like a stock checker or back-in-stock notifier.">
+<!-- Polish tip 2: meta tags + preview image -->
+<meta name="description" content="See which matcha is in stock right now at Ippodo, Marukyu Koyamaen, Kettl and more, and get a phone alert the moment a sold-out tin comes back.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Matcha Watch: restock alerts for hard-to-get matcha">
+<meta property="og:description" content="Checked every few minutes across 12 shops. Phone and email alerts the moment a sold-out tin comes back.">
+<meta property="og:image" content="og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#24381a">
+<link rel="artifact-thumbnail" href="og.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M3 12h26c0 9-5.5 15-13 15S3 21 3 12z' fill='%2324381a'/%3E%3Cellipse cx='16' cy='12' rx='13' ry='3.5' fill='%2390c24a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@700;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* ===================================================================
+   Design system (polish tip 10). Every colour is one hue, matcha 128,
+   at different lightness (tip 4). The vermilion accent is the only
+   other hue and is kept for highlights (tip 9).
+   =================================================================== */
+:root{
+  color-scheme:light dark;
+  --h:128;
+  --bg:      light-dark(oklch(98.6% .010 var(--h)), oklch(17% .022 var(--h)));
+  --surface: light-dark(oklch(100% .004 var(--h)), oklch(21.5% .026 var(--h)));
+  --sunk:    light-dark(oklch(95.5% .018 var(--h)), oklch(25% .03 var(--h)));
+  --line:    light-dark(oklch(89% .022 var(--h)),  oklch(31% .03 var(--h)));
+  --ink:     light-dark(oklch(23% .045 var(--h)),  oklch(95% .018 var(--h)));
+  --muted:   light-dark(oklch(44% .045 var(--h)),  oklch(76% .035 var(--h)));
+  --brand:   light-dark(oklch(52% .13 var(--h)),   oklch(74% .15 var(--h)));
+  --brand-2: light-dark(oklch(88% .09 var(--h)),   oklch(34% .07 var(--h)));
+  --deep:    oklch(29% .062 var(--h));
+  --deep-2:  oklch(37% .085 var(--h));
+  --foam:    oklch(78% .16 var(--h));
+  --on-deep: oklch(96% .03 var(--h));
+  --on-deep-2: oklch(84% .06 var(--h));
+  --accent:  light-dark(oklch(58% .19 33), oklch(70% .17 33));
+  --accent-ink: oklch(99% .01 33);
+  --ok:      var(--brand);
+  /* Tip 16: shadows are tinted with the hue, never grey/black */
+  --shadow-sm: 0 1px 2px oklch(30% .06 var(--h) / .10), 0 2px 8px -2px oklch(30% .06 var(--h) / .12);
+  --shadow-lg: 0 2px 4px oklch(30% .07 var(--h) / .08), 0 18px 40px -16px oklch(28% .09 var(--h) / .38);
+  --shadow-accent: 0 14px 32px -14px oklch(50% .2 33 / .55);
+  --r: 18px; --r-sm: 12px;
+  --ease: cubic-bezier(.2,.7,.2,1);
+  --spring: cubic-bezier(.34,1.56,.64,1);
+  --font: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --display: "Zen Maru Gothic", "Inter", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+/* Tip 12: nothing scrolls sideways */
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--font);overflow-x:clip;-webkit-font-smoothing:antialiased;font-feature-settings:"cv11","ss01"}
+img,svg{max-width:100%}
+a{color:inherit}
+h1,h2,h3{margin:0;font-family:var(--display);line-height:1.05;letter-spacing:-.01em}
+h2{font-size:clamp(28px,3.4vw,40px)}
+p{margin:0}
+button,input{font:inherit;color:inherit}
+/* Tip 7: slashed zeros in code */
+code,pre,.mono{font-family:var(--mono);font-feature-settings:"zero" 1;font-variant-numeric:slashed-zero}
+.num{font-variant-numeric:tabular-nums}
+/* Tip 11: keep the focus ring, make it obvious */
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:8px}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.wrap{max-width:1240px;margin-inline:auto;padding-inline:max(20px,4vw)}
+section{padding-block:clamp(48px,7vw,96px)}
+
+/* ---------- buttons (tip 5: labels never wrap) ---------- */
+.btn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-weight:600;font-size:15px;white-space:nowrap;cursor:pointer;transition:transform .2s var(--ease),background-color .2s,border-color .2s,box-shadow .2s}
+.btn:hover{border-color:var(--brand);box-shadow:var(--shadow-sm)}
+.btn:active{transform:scale(.97)}
+.btn.primary{background:var(--brand);border-color:transparent;color:light-dark(#fff,oklch(18% .04 var(--h)))}
+.btn.primary:hover{box-shadow:0 10px 24px -12px oklch(45% .14 var(--h)/.7)}
+.btn svg{width:18px;height:18px;flex:none}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+
+/* ---------- top bar ---------- */
+.top{position:sticky;top:0;z-index:30;background:color-mix(in oklch,var(--deep) 92%,transparent);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);color:var(--on-deep)}
+.top .wrap{display:flex;align-items:center;gap:14px;min-height:64px}
+.brandmark{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:900;font-size:20px;text-decoration:none;white-space:nowrap}
+.brandmark svg{width:30px;height:30px}
+.top .spacer{flex:1}
+.live{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:500;white-space:nowrap}
+.live i{width:8px;height:8px;border-radius:50%;background:var(--foam);box-shadow:0 0 0 0 var(--foam);animation:ping 2.4s var(--ease) infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 oklch(78% .16 var(--h)/.6)}70%,100%{box-shadow:0 0 0 10px oklch(78% .16 var(--h)/0)}}
+@media(max-width:560px){.live .long{display:none}}
+
+/* ---------- More dropdown ---------- */
+.menu-wrap{position:relative}
+.icon-btn{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;border:0;background:transparent;cursor:pointer;transition:background-color .2s}
+.icon-btn:hover{background:oklch(100% 0 0/.12)}
+.icon-btn svg{width:22px;height:22px}
+.menu{position:absolute;right:0;top:calc(100% + 8px);min-width:250px;padding:6px;border-radius:16px;background:var(--surface);color:var(--ink);box-shadow:var(--shadow-lg);border:1px solid var(--line);transform-origin:top right;opacity:0;transform:scale(.92) translateY(-6px);pointer-events:none;transition:opacity .18s var(--ease),transform .22s var(--spring)}
+.menu.open{opacity:1;transform:none;pointer-events:auto}
+.menu button,.menu a{display:flex;align-items:center;gap:12px;width:100%;min-height:44px;padding:0 12px;border:0;border-radius:10px;background:none;text-align:left;font-size:15px;font-weight:500;text-decoration:none;cursor:pointer;white-space:nowrap;opacity:0;transform:translateY(-4px);transition:background-color .15s,opacity .2s,transform .25s var(--ease)}
+.menu.open button,.menu.open a{opacity:1;transform:none}
+.menu.open>:nth-child(2){transition-delay:.03s}.menu.open>:nth-child(3){transition-delay:.06s}.menu.open>:nth-child(4){transition-delay:.09s}
+.menu button:hover,.menu a:hover,.menu button:focus-visible,.menu a:focus-visible{background:var(--sunk)}
+.menu svg{width:18px;height:18px;color:var(--brand);flex:none}
+
+/* ---------- hero ---------- */
+.hero{position:relative;isolation:isolate;overflow:clip;background:var(--deep);color:var(--on-deep);padding:0;
+  /* Tip 15: full-screen sizes use svh so mobile browser bars don't cut it off */
+  min-height:min(calc(100svh - 64px),860px);display:grid;align-items:center}
+/* Organic shimmer: soft blobs drifting on transform only */
+.blob{position:absolute;z-index:-1;border-radius:42% 58% 63% 37% / 45% 38% 62% 55%;opacity:.55;will-change:transform}
+.blob.a{width:min(70vw,780px);aspect-ratio:1;right:-12%;top:-20%;background:radial-gradient(closest-side,oklch(52% .13 var(--h)/.9),oklch(52% .13 var(--h)/0));animation:drift-a 22s ease-in-out infinite alternate}
+.blob.b{width:min(55vw,600px);aspect-ratio:1.2;left:-14%;bottom:-30%;background:radial-gradient(closest-side,oklch(45% .11 var(--h)/.85),oklch(45% .11 var(--h)/0));animation:drift-b 26s ease-in-out infinite alternate}
+.blob.c{width:min(40vw,420px);aspect-ratio:1;left:38%;top:8%;background:radial-gradient(closest-side,oklch(70% .15 var(--h)/.35),oklch(70% .15 var(--h)/0));animation:drift-c 18s ease-in-out infinite alternate}
+@keyframes drift-a{to{transform:translate(-8%,10%) rotate(40deg) scale(1.12)}}
+@keyframes drift-b{to{transform:translate(12%,-8%) rotate(-30deg) scale(1.08)}}
+@keyframes drift-c{to{transform:translate(-20%,18%) rotate(60deg) scale(.9)}}
+/* Tip 6: eased gradient. Stops follow an ease-out curve, so no hard band where the hero meets the page */
+.hero::after{content:"";position:absolute;inset:auto 0 0 0;height:120px;z-index:-1;pointer-events:none;
+  background:linear-gradient(to bottom,oklch(29% .062 var(--h)/0) 0%,oklch(29% .062 var(--h)/.013) 8.1%,oklch(29% .062 var(--h)/.049) 15.5%,oklch(29% .062 var(--h)/.104) 22.5%,oklch(29% .062 var(--h)/.175) 29%,oklch(29% .062 var(--h)/.259) 35.3%,oklch(29% .062 var(--h)/.352) 41.2%,oklch(29% .062 var(--h)/.45) 47.1%,oklch(29% .062 var(--h)/.55) 52.9%,oklch(29% .062 var(--h)/.648) 58.8%,oklch(29% .062 var(--h)/.741) 64.7%,oklch(29% .062 var(--h)/.825) 71%,oklch(29% .062 var(--h)/.896) 77.5%,oklch(29% .062 var(--h)/.951) 84.5%,oklch(29% .062 var(--h)/.987) 91.9%,oklch(29% .062 var(--h)) 100%)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;padding-block:clamp(40px,6vw,72px);width:100%}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero{min-height:0}}
+/* Tip 1: hero text, stats, avatars and buttons share one left edge */
+.hero-copy{display:grid;gap:22px;justify-items:start}
+.hero h1{font-size:clamp(38px,5.4vw,60px);font-weight:900;max-width:13ch}
+/* Text reveal */
+.js .hero h1 .w{display:inline-block;overflow:clip;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
+.js .hero h1 .w>span{display:inline-block;transform:translateY(105%);animation:rise .8s var(--ease) forwards;animation-delay:calc(var(--i)*55ms + 120ms)}
+@keyframes rise{to{transform:none}}
+.lede{font-size:clamp(17px,1.6vw,19px);color:var(--on-deep-2);max-width:46ch}
+.lede strong{color:var(--on-deep);font-weight:600}
+/* Shimmer text */
+.shimmer{display:inline-flex;align-items:center;gap:10px;padding:8px 14px;border-radius:999px;background:oklch(100% 0 0/.08);border:1px solid oklch(100% 0 0/.12);font-size:15px;font-weight:500}
+.shimmer b{font-weight:600;background:linear-gradient(100deg,var(--on-deep-2) 35%,oklch(99% .04 var(--h)) 50%,var(--on-deep-2) 65%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 2.6s linear infinite}
+@keyframes shine{from{background-position:100% 0}to{background-position:-150% 0}}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px 26px;margin:0}
+@media(max-width:520px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stats div{display:grid;gap:2px}
+.stats dt{font-size:14px;color:var(--on-deep-2);order:2}
+.stats dd{margin:0;font:900 clamp(30px,3.6vw,42px)/1 var(--display);font-variant-numeric:tabular-nums;order:1}
+/* Number pop-in */
+.stats dd.pop{animation:pop .45s var(--spring)}
+@keyframes pop{0%{transform:scale(.6);opacity:0}60%{transform:scale(1.12);opacity:1}100%{transform:none}}
+.stats dd.hot.live-hot{color:oklch(80% .14 33)}
+
+/* Avatar group hover. Tip 8: the group fades in as one layer, not each avatar */
+.avatars{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.avatars .label{font-size:14px;color:var(--on-deep-2)}
+.av{display:flex;padding-left:10px}
+.av button{position:relative;width:44px;height:44px;margin-left:-10px;border-radius:50%;border:2px solid var(--deep);display:grid;place-items:center;font:700 14px var(--font);cursor:pointer;color:var(--deep);transition:transform .35s var(--spring),margin .35s var(--spring)}
+.av:hover button,.av:focus-within button{margin-left:2px}
+.av button:hover,.av button:focus-visible{transform:translateY(-4px) scale(1.08);z-index:2}
+.av button::after{content:attr(data-name);position:absolute;bottom:calc(100% + 10px);left:50%;translate:-50% 4px;padding:6px 10px;border-radius:8px;background:var(--surface);color:var(--ink);font:600 13px var(--font);white-space:nowrap;box-shadow:var(--shadow-lg);opacity:0;pointer-events:none;transition:opacity .15s,translate .2s var(--ease)}
+.av button:hover::after,.av button:focus-visible::after{opacity:1;translate:-50% 0}
+
+/* Hero picture: illustration + live alert card */
+.art{position:relative;justify-self:center;width:min(100%,560px)}
+.art svg{display:block;width:100%;height:auto;overflow:visible}
+.ping-card{position:absolute;left:-2%;top:6%;width:min(78%,330px);display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;align-items:center;padding:14px 16px;border-radius:18px;background:var(--surface);color:var(--ink);box-shadow:var(--shadow-lg);animation:float 6s ease-in-out infinite}
+.ping-card .ic{grid-row:span 2;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--accent);color:var(--accent-ink);box-shadow:var(--shadow-accent)}
+.ping-card .ic svg{width:22px;height:22px}
+.ping-card b{font-size:15px;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ping-card span{font-size:14px;color:var(--muted);line-height:1.3}
+@keyframes float{50%{transform:translateY(-10px)}}
+@media(max-width:860px){.art{width:min(100%,360px);order:-1;margin-bottom:-8px}.ping-card{top:0}}
+
+/* ---------- restocks + quote ---------- */
+.split{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(32px,6vw,88px);align-items:center}
+@media(max-width:860px){.split{grid-template-columns:minmax(0,1fr)}}
+.kicker{font-size:15px;font-weight:600;color:var(--brand);margin-bottom:10px}
+.sub{color:var(--muted);margin-top:12px;max-width:52ch}
+/* Card stack hover */
+.deck{position:relative;height:320px;margin-top:8px;perspective:1200px}
+.deck .rc{position:absolute;inset:0 0 auto 0;height:230px;padding:22px;border-radius:var(--r);background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow-lg);display:grid;align-content:start;gap:10px;transform-origin:50% 120%;transition:transform .5s var(--spring),box-shadow .3s;
+  transform:translateY(calc(var(--n)*16px)) scale(calc(1 - var(--n)*.05));z-index:calc(10 - var(--n))}
+.deck:hover .rc,.deck:focus-within .rc,.deck.open .rc{transform:translateX(calc((var(--n) - var(--mid))*14%)) translateY(calc(var(--n)*30px)) rotate(calc((var(--n) - var(--mid))*5deg))}
+.deck .rc>*{transition:opacity .3s}.deck .rc:not(:first-child)>*{opacity:0}.deck:hover .rc>*,.deck:focus-within .rc>*,.deck.open .rc>*{opacity:1}
+.deck:hover .rc:hover{z-index:20;box-shadow:var(--shadow-lg),0 0 0 2px var(--brand)}
+.rc .tag{justify-self:start;display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:var(--accent);color:var(--accent-ink);font-size:13px;font-weight:600;box-shadow:var(--shadow-accent)}
+.rc .tag svg{width:14px;height:14px}
+.rc h3{font-size:22px}
+.rc p{color:var(--muted);font-size:15px}
+.rc .when{font-size:14px;color:var(--muted)}
+.deck-note{font-size:14px;color:var(--muted);margin-top:4px}
+/* Tip 17: hang the quote marks */
+blockquote{margin:0;display:grid;gap:16px}
+blockquote p{font:700 clamp(26px,3vw,36px)/1.2 var(--display);hanging-punctuation:first last;text-indent:-.42em}
+@supports (hanging-punctuation:first){blockquote p{text-indent:0}}
+blockquote footer{font-size:15px;color:var(--muted)}
+blockquote .jp{display:block;font-size:.7em;color:var(--brand);margin-bottom:6px;text-indent:0}
+
+/* ---------- catalogue ---------- */
+.cat{background:var(--sunk)}
+.cat-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px;margin-bottom:26px}
+/* Tab swaps: a pill slides between tabs */
+.tabs{position:relative;display:flex;gap:2px;padding:4px;border-radius:999px;background:var(--surface);border:1px solid var(--line);overflow-x:auto;scrollbar-width:none;max-width:100%}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;position:relative;z-index:1;min-height:40px;padding:0 16px;border:0;border-radius:999px;background:none;font-weight:600;font-size:15px;white-space:nowrap;cursor:pointer;color:var(--muted);transition:color .25s}
+.tabs button[aria-selected=true]{color:light-dark(#fff,oklch(18% .04 var(--h)))}
+.tabs button .c{font-weight:500;opacity:.8;margin-left:6px}
+.tabs .pill{position:absolute;z-index:0;top:4px;bottom:4px;left:0;border-radius:999px;background:var(--brand);transition:transform .45s var(--spring),width .45s var(--spring)}
+.tools{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;margin-bottom:16px}
+@media(max-width:640px){.tools{grid-template-columns:minmax(0,1fr)}}
+/* Search + input clear with dissolve */
+.search{position:relative}
+.search input{width:100%;min-height:50px;padding:0 48px 0 46px;border-radius:14px;border:1px solid var(--line);background:var(--surface);font-size:16px;transition:border-color .2s,box-shadow .2s}
+.search input:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 4px oklch(60% .13 var(--h)/.22)}
+.search input::-webkit-search-cancel-button{display:none}
+.search>svg{position:absolute;left:15px;top:50%;translate:0 -50%;width:20px;height:20px;color:var(--muted);pointer-events:none}
+.search .clear{position:absolute;right:4px;top:50%;translate:0 -50%;width:44px;height:44px;border:0;background:none;border-radius:50%;display:grid;place-items:center;cursor:pointer;color:var(--muted);opacity:0;scale:.6;pointer-events:none;transition:opacity .2s,scale .3s var(--spring)}
+.search.has .clear{opacity:1;scale:1;pointer-events:auto}
+.search .clear svg{width:18px;height:18px}
+.ghost{position:absolute;left:47px;top:0;bottom:0;display:flex;align-items:center;font-size:16px;pointer-events:none;white-space:pre;overflow:hidden;right:48px}
+.ghost span{display:inline-block;animation:dissolve .5s var(--ease) forwards;animation-delay:calc(var(--i)*14ms)}
+@keyframes dissolve{to{opacity:0;transform:translateY(-10px) scale(.4) rotate(calc(var(--r)*1deg))}}
+.sort{min-height:50px;padding:0 14px;border-radius:14px;border:1px solid var(--line);background:var(--surface);font-size:16px;font-weight:500}
+/* Checkbox check */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.chip{position:relative;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px 0 10px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-size:14px;font-weight:500;cursor:pointer;white-space:nowrap;transition:border-color .2s,background-color .2s}
+.chip input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.chip:has(input:focus-visible){outline:3px solid var(--accent);outline-offset:2px}
+.chip .box{width:20px;height:20px;border-radius:6px;border:2px solid var(--line);display:grid;place-items:center;transition:background-color .2s,border-color .2s,transform .3s var(--spring)}
+.chip .box svg{width:14px;height:14px;stroke:light-dark(#fff,oklch(18% .04 var(--h)));stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:20;stroke-dashoffset:20;transition:stroke-dashoffset .35s var(--ease) .05s}
+.chip:has(input:checked){border-color:color-mix(in oklch,var(--brand) 50%,var(--line));background:color-mix(in oklch,var(--brand) 8%,var(--surface))}
+.chip:has(input:checked) .box{background:var(--brand);border-color:var(--brand);transform:scale(1.06)}
+.chip:has(input:checked) .box svg{stroke-dashoffset:0}
+.chip .n{color:var(--muted);font-weight:500}
+@media(max-width:640px){.chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:calc(-1*max(20px,4vw));padding:3px max(20px,4vw)}.chips::-webkit-scrollbar{display:none}.chip{flex:none}}
+/* Tip 8: the grid fades out and in as one group on a tab swap */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:16px;transition:opacity .22s var(--ease),transform .3s var(--ease)}
+.grid.swap{opacity:0;transform:translateY(8px)}
+/* 3D tilt */
+.card{position:relative;display:grid;grid-template-rows:auto auto 1fr auto auto;gap:10px;padding:18px;border-radius:var(--r);background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow-sm);transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(var(--ty,0));transition:transform .5s var(--ease),box-shadow .3s,border-color .3s}
+.card.tilting{transition:transform .08s linear,box-shadow .3s}
+.card:hover{--ty:-3px;box-shadow:var(--shadow-lg)}
+.card .top-row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.shop{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--muted);overflow:hidden}
+.shop i{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:700 13px/1 var(--font);letter-spacing:-.02em;font-style:normal;color:var(--deep)}
+.shop span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.card h3{font:700 18px/1.25 var(--font);letter-spacing:0;overflow-wrap:anywhere}
+.sizes{font-size:14px;color:var(--muted);line-height:1.4}
+.meta{display:flex;justify-content:space-between;align-items:center;gap:8px;padding-top:12px;border-top:1px solid var(--line)}
+.price{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+/* Icon swap: the badge icon morphs between check and cross */
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;color:var(--ok);white-space:nowrap}
+.badge .sw{position:relative;width:18px;height:18px}
+.badge .sw svg{position:absolute;inset:0;width:18px;height:18px;transition:opacity .25s,transform .35s var(--spring)}
+.badge .x{opacity:0;transform:rotate(-90deg) scale(.4)}
+.out .badge{color:var(--muted)}
+.out .badge .v{opacity:0;transform:rotate(90deg) scale(.4)}
+.out .badge .x{opacity:1;transform:none}
+.out h3{color:var(--muted)}
+/* Tip 9: highlights stick out. Restocks and favourites get the accent */
+.card.hot{border-color:var(--accent);box-shadow:var(--shadow-accent)}
+.card.hot::before{content:"Just restocked";position:absolute;top:-11px;left:16px;padding:2px 10px;border-radius:999px;background:var(--accent);color:var(--accent-ink);font-size:13px;font-weight:700}
+.card.fav:not(.hot){border-color:color-mix(in oklch,var(--accent) 45%,var(--line))}
+/* Learn more hover */
+.more{display:inline-flex;align-items:center;gap:6px;justify-self:start;min-height:44px;font-weight:600;font-size:15px;color:var(--brand);text-decoration:none;white-space:nowrap;background:linear-gradient(currentColor,currentColor) 0 calc(100% - 10px)/0% 2px no-repeat;transition:background-size .35s var(--ease)}
+.more svg{width:16px;height:16px;transition:transform .35s var(--spring)}
+.more:hover,.more:focus-visible{background-size:calc(100% - 22px) 2px}
+.more:hover svg,.more:focus-visible svg{transform:translateX(5px)}
+.out .more{color:var(--muted)}
+/* Like button */
+.like{position:relative;flex:none;width:44px;height:44px;margin:-10px -10px -10px 0;border:0;border-radius:50%;background:none;display:grid;place-items:center;cursor:pointer;color:var(--muted)}
+.like svg{width:22px;height:22px;transition:transform .2s}
+.like .heart{fill:transparent;stroke:currentColor;stroke-width:2;transition:fill .2s,stroke .2s}
+.like[aria-pressed=true]{color:var(--accent)}
+.like[aria-pressed=true] .heart{fill:var(--accent);stroke:var(--accent)}
+.like.burst svg{animation:heart .5s var(--spring)}
+@keyframes heart{0%{transform:scale(.3)}60%{transform:scale(1.25)}100%{transform:none}}
+.like::before{content:"";position:absolute;inset:6px;border-radius:50%;border:2px solid var(--accent);opacity:0;transform:scale(.3)}
+.like.burst::before{animation:ring .5s var(--ease)}
+@keyframes ring{0%{opacity:1;transform:scale(.3)}100%{opacity:0;transform:scale(1.4)}}
+.like .dots{position:absolute;inset:0;pointer-events:none}
+.like .dots i{position:absolute;left:50%;top:50%;width:5px;height:5px;margin:-2.5px;border-radius:50%;background:var(--accent);opacity:0}
+.like.burst .dots i{animation:dot .6s var(--ease) forwards}
+@keyframes dot{0%{opacity:1;transform:rotate(var(--a)) translateY(0)}100%{opacity:0;transform:rotate(var(--a)) translateY(-22px)}}
+.grid-foot{display:flex;justify-content:center;margin-top:28px}
+.empty{grid-column:1/-1;padding:56px 20px;text-align:center;display:grid;gap:10px;justify-items:center;color:var(--muted)}
+.empty h3{color:var(--ink);font-size:22px}
+/* Skeleton loader and reveal */
+.sk{position:relative;overflow:hidden;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);height:228px;padding:18px;display:grid;align-content:start;gap:12px}
+.sk i{display:block;height:14px;border-radius:7px;background:var(--sunk)}
+.sk i:nth-child(1){width:45%}.sk i:nth-child(2){width:85%;height:20px}.sk i:nth-child(3){width:60%}.sk i:nth-child(4){width:100%;margin-top:42px;height:1px}.sk i:nth-child(5){width:35%}
+.sk::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,oklch(100% 0 0/.5) 50%,transparent 70%);transform:translateX(-100%);animation:sweep 1.3s ease-in-out infinite}
+:root[data-theme=dark] .sk::after{background:linear-gradient(100deg,transparent 30%,oklch(100% 0 0/.06) 50%,transparent 70%)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .sk::after{background:linear-gradient(100deg,transparent 30%,oklch(100% 0 0/.06) 50%,transparent 70%)}}
+@keyframes sweep{to{transform:translateX(100%)}}
+.reveal{animation:revealIn .55s var(--ease) both}
+@keyframes revealIn{from{opacity:0;transform:translateY(14px)}}
+.err{grid-column:1/-1;padding:40px 24px;border-radius:var(--r);background:var(--surface);border:1px solid var(--line);display:grid;gap:12px;justify-items:start}
+
+/* ---------- watch a new product: GUI plus reveal ---------- */
+.add{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(28px,5vw,72px);align-items:start}
+@media(max-width:860px){.add{grid-template-columns:minmax(0,1fr)}}
+.plus{width:64px;height:64px;border-radius:50%;border:0;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;cursor:pointer;box-shadow:var(--shadow-accent);transition:transform .45s var(--spring),background-color .3s}
+.plus svg{width:28px;height:28px;transition:transform .45s var(--spring)}
+.plus[aria-expanded=true]{background:var(--ink);color:var(--bg);box-shadow:var(--shadow-lg)}
+.plus[aria-expanded=true] svg{transform:rotate(135deg)}
+.plus-row{display:flex;align-items:center;gap:16px;margin-top:24px;font-weight:600}
+.panel{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .5s var(--ease),opacity .3s}
+.panel>div{overflow:hidden}
+.panel.open{grid-template-rows:1fr;opacity:1}
+.panel form{display:grid;gap:14px;padding:4px}
+.panel .box2{padding:22px;border-radius:var(--r);background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow-sm);display:grid;gap:14px;margin:4px}
+.field{display:grid;gap:6px}
+.field label{font-weight:600;font-size:15px}
+.field input{min-height:50px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);font-size:16px}
+.field input:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 4px oklch(60% .13 var(--h)/.22)}
+.field .hint{font-size:14px;color:var(--muted)}
+/* Error state shake */
+.field.bad input{border-color:var(--accent);box-shadow:0 0 0 4px oklch(58% .19 33/.18)}
+.field.bad .hint{color:var(--accent);font-weight:500}
+.shake{animation:shake .45s cubic-bezier(.36,.07,.19,.97)}
+@keyframes shake{10%,90%{transform:translateX(-1px)}20%,80%{transform:translateX(3px)}30%,50%,70%{transform:translateX(-6px)}40%,60%{transform:translateX(6px)}}
+/* Success check */
+.done{display:none;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center}
+.done.on{display:grid}
+.check{width:44px;height:44px}
+.check circle{fill:none;stroke:var(--brand);stroke-width:3;stroke-dasharray:132;stroke-dashoffset:132}
+.check path{fill:none;stroke:var(--brand);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:30;stroke-dashoffset:30}
+.done.on .check circle{animation:draw .5s var(--ease) forwards}
+.done.on .check path{animation:draw .35s var(--ease) .4s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.done b{display:block}
+.done span{font-size:14px;color:var(--muted)}
+.code{position:relative;border-radius:14px;background:var(--deep);color:var(--on-deep);overflow:hidden}
+.code pre{margin:0;padding:18px;overflow-x:auto;font-size:14px;line-height:1.6}
+.code .copy{position:absolute;top:8px;right:8px;min-height:36px;padding:0 12px;border-radius:999px;border:1px solid oklch(100% 0 0/.18);background:oklch(100% 0 0/.08);color:var(--on-deep);font-size:14px;font-weight:600;display:inline-flex;align-items:center;gap:6px;cursor:pointer;white-space:nowrap}
+.code .copy .sw{position:relative;width:16px;height:16px}
+.code .copy svg{position:absolute;inset:0;width:16px;height:16px;transition:opacity .2s,transform .3s var(--spring)}
+.code .copy .ok{opacity:0;transform:scale(.3)}
+.code .copy.copied .cp{opacity:0;transform:scale(.3)}
+.code .copy.copied .ok{opacity:1;transform:none}
+
+/* ---------- how it works ---------- */
+.how{background:var(--deep);color:var(--on-deep)}
+.how .sub{color:var(--on-deep-2)}
+.steps{list-style:none;padding:0;margin:36px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;counter-reset:s}
+@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}}
+.steps li{position:relative;padding:24px;border-radius:var(--r);background:oklch(100% 0 0/.06);border:1px solid oklch(100% 0 0/.1);display:grid;gap:10px;align-content:start}
+.steps .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--foam);color:var(--deep)}
+.steps li:last-child .ic{background:var(--accent);color:var(--accent-ink)}
+.steps .ic svg{width:22px;height:22px}
+.steps h3{font:700 20px/1.25 var(--font)}
+.steps p{color:var(--on-deep-2);font-size:16px}
+.bar{height:8px;border-radius:4px;background:oklch(100% 0 0/.1);overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;border-radius:inherit;background:var(--foam);transform-origin:left;animation:fill 6s linear infinite}
+@keyframes fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.how .row{margin-top:32px}
+.how .btn{background:transparent;border-color:oklch(100% 0 0/.25);color:var(--on-deep)}
+footer.site{padding-block:32px;background:var(--deep);color:var(--on-deep-2);border-top:1px solid oklch(100% 0 0/.1);font-size:14px}
+footer.site .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+
+/* ---------- toast open/close ---------- */
+.toasts{position:fixed;z-index:60;left:50%;bottom:max(20px,env(safe-area-inset-bottom));translate:-50% 0;display:grid;gap:10px;width:min(calc(100% - 32px),440px);pointer-events:none}
+.toast{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 8px 10px 14px;border-radius:16px;background:var(--ink);color:var(--bg);box-shadow:var(--shadow-lg);font-size:15px;font-weight:500;pointer-events:auto;animation:tin .45s var(--spring) both;transform-origin:50% 100%}
+.toast.bye{animation:tout .3s var(--ease) forwards}
+@keyframes tin{from{opacity:0;transform:translateY(24px) scale(.9)}}
+@keyframes tout{to{opacity:0;transform:translateY(16px) scale(.94)}}
+.toast .ti{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--brand);color:light-dark(#fff,oklch(18% .04 var(--h)))}
+.toast .ti.hot{background:var(--accent);color:var(--accent-ink)}
+.toast .ti svg{width:16px;height:16px}
+.toast button{width:36px;height:36px;border:0;border-radius:50%;background:none;color:inherit;opacity:.7;cursor:pointer;display:grid;place-items:center}
+.toast button:hover{opacity:1;background:oklch(100% 0 0/.1)}
+.toast button svg{width:16px;height:16px}
+canvas.confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:70}
+
+/* Tip 3: motion is transform/opacity only, so it stays well above 24 fps. And it all stops for people who ask for less motion */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;transition-delay:0s!important}
+  .blob,.ping-card,.bar i{animation:none!important}
+  .js .hero h1 .w>span{transform:none}
+}
+/* Tip 13: no thin small text. Nothing goes under 13px or below weight 400 */
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brandmark" href="#top" aria-label="Matcha Watch home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 12h26c0 9-5.5 15-13 15S3 21 3 12z" fill="oklch(84% .06 128)"/><ellipse cx="16" cy="12" rx="13" ry="3.6" fill="oklch(78% .16 128)"/></svg>
+      Matcha Watch
+    </a>
+    <span class="spacer"></span>
+    <span class="live" aria-live="polite"><i></i><span id="live-text">Connecting<span class="long"> to shops</span>…</span></span>
+    <div class="menu-wrap">
+      <button class="icon-btn" id="more-btn" aria-haspopup="menu" aria-expanded="false" aria-controls="more-menu" aria-label="More">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>
+      </button>
+      <div class="menu" id="more-menu" role="menu" aria-labelledby="more-btn">
+        <button role="menuitem" data-act="refresh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.6-6.4M21 4v5h-5"/></svg>Refresh stock now</button>
+        <button role="menuitem" data-act="copyfavs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6C19 16.5 12 21 12 21z"/></svg>Copy favourites as alert list</button>
+        <button role="menuitem" data-act="add"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Watch a new product</button>
+        <a role="menuitem" href="#how"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>How alerts work</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero" aria-labelledby="hero-title">
+  <div class="blob a" aria-hidden="true"></div><div class="blob b" aria-hidden="true"></div><div class="blob c" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="hero-copy">
+      <span class="shimmer"><b id="shimmer-text">Checking 12 shops every few minutes</b></span>
+      <h1 id="hero-title">Get the tin before it sells out again.</h1>
+      <!-- Tip 14: urgency in words -->
+      <p class="lede">Ippodo, Marukyu Koyamaen, Kettl and six more tea houses, checked around the clock. <strong>The moment a sold-out matcha is back, your phone buzzes.</strong> Popular tins can be gone within hours, so don't wait.</p>
+      <dl class="stats">
+        <div><dt>in stock now</dt><dd class="num" data-count id="st-in">–</dd></div>
+        <div><dt>sold out, watching</dt><dd class="num" data-count id="st-out">–</dd></div>
+        <div><dt>shops checked</dt><dd class="num" data-count id="st-shops">–</dd></div>
+        <div><dt>restocks this week</dt><dd class="num hot" data-count id="st-week">–</dd></div>
+      </dl>
+      <div class="avatars">
+        <div class="av" id="avatars" role="group" aria-label="Shops being watched"></div>
+        <span class="label">Tap a shop to see only its matcha</span>
+      </div>
+      <div class="row">
+        <a class="btn primary" href="#catalogue">See what's in stock</a>
+        <a class="btn" href="#add" style="background:transparent;border-color:oklch(100% 0 0/.25);color:inherit">Watch a product</a>
+      </div>
+    </div>
+
+    <div class="art" aria-hidden="true">
+      <div class="ping-card" id="ping-card">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg></span>
+        <b id="ping-title">Sayaka Matcha (40g Can)</b>
+        <span id="ping-sub">Example alert from Ippodo Tea</span>
+      </div>
+      <svg viewBox="0 0 560 500">
+        <defs>
+          <linearGradient id="tin" x1="0" x2="1"><stop offset="0" stop-color="oklch(86% .05 128)"/><stop offset=".55" stop-color="oklch(72% .07 128)"/><stop offset="1" stop-color="oklch(55% .07 128)"/></linearGradient>
+          <linearGradient id="lid" x1="0" x2="1"><stop offset="0" stop-color="oklch(92% .04 128)"/><stop offset="1" stop-color="oklch(66% .06 128)"/></linearGradient>
+          <linearGradient id="bowl" x1="0" x2="1"><stop offset="0" stop-color="oklch(40% .05 128)"/><stop offset="1" stop-color="oklch(20% .035 128)"/></linearGradient>
+          <radialGradient id="foamg" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="oklch(86% .17 128)"/><stop offset="1" stop-color="oklch(66% .16 128)"/></radialGradient>
+          <linearGradient id="bamboo" x1="0" x2="1"><stop offset="0" stop-color="oklch(90% .06 100)"/><stop offset="1" stop-color="oklch(72% .07 100)"/></linearGradient>
+        </defs>
+        <!-- far layer -->
+        <circle cx="330" cy="220" r="190" fill="oklch(36% .075 128)"/>
+        <circle cx="330" cy="220" r="140" fill="oklch(40% .085 128)"/>
+        <!-- ground shadows -->
+        <ellipse cx="400" cy="440" rx="110" ry="16" fill="oklch(20% .05 128 / .55)"/>
+        <ellipse cx="215" cy="452" rx="150" ry="20" fill="oklch(20% .05 128 / .55)"/>
+        <!-- tin -->
+        <g>
+          <rect x="320" y="170" width="160" height="268" rx="14" fill="url(#tin)"/>
+          <path d="M440 170h26a14 14 0 0 1 14 14v240a14 14 0 0 1-14 14h-26z" fill="oklch(48% .06 128 / .45)"/>
+          <rect x="320" y="232" width="160" height="150" fill="oklch(32% .07 128)"/>
+          <rect x="320" y="232" width="160" height="6" fill="oklch(78% .16 128)"/>
+          <rect x="320" y="376" width="160" height="6" fill="oklch(78% .16 128)"/>
+          <circle cx="400" cy="306" r="44" fill="oklch(58% .19 33)"/>
+          <text x="400" y="296" text-anchor="middle" font-family="Zen Maru Gothic, sans-serif" font-weight="900" font-size="26" fill="oklch(99% .01 33)">抹</text>
+          <text x="400" y="326" text-anchor="middle" font-family="Zen Maru Gothic, sans-serif" font-weight="900" font-size="26" fill="oklch(99% .01 33)">茶</text>
+          <rect x="314" y="150" width="172" height="34" rx="10" fill="url(#lid)"/>
+          <rect x="314" y="176" width="172" height="8" fill="oklch(60% .06 128 / .5)"/>
+          <rect x="330" y="156" width="70" height="5" rx="2.5" fill="oklch(98% .02 128 / .8)"/>
+        </g>
+        <!-- chasen (whisk) -->
+        <g>
+          <path d="M120 286 C 96 330 92 400 104 428 L 176 428 C 188 400 184 330 160 286 Z" fill="oklch(88% .06 100)"/>
+          <g stroke="oklch(70% .07 100)" stroke-width="2.4" fill="none" stroke-linecap="round">
+            <path d="M126 292 C 110 340 106 392 112 424"/><path d="M134 292 C 124 340 122 392 126 424"/><path d="M140 292 V 424"/><path d="M146 292 C 156 340 158 392 154 424"/><path d="M154 292 C 170 340 174 392 168 424"/>
+          </g>
+          <path d="M108 410 C 120 386 160 386 172 410" stroke="oklch(62% .07 100)" stroke-width="5" fill="none"/>
+          <rect x="122" y="196" width="36" height="96" rx="8" fill="url(#bamboo)"/>
+          <rect x="122" y="240" width="36" height="6" fill="oklch(66% .07 100)"/>
+          <rect x="146" y="196" width="12" height="96" rx="6" fill="oklch(60% .07 100 / .35)"/>
+        </g>
+        <!-- chawan (bowl) with foam -->
+        <g>
+          <path d="M150 352 H 330 C 330 420 290 456 240 456 C 190 456 150 420 150 352 Z" fill="url(#bowl)"/>
+          <path d="M290 352 H 330 C 330 420 290 456 240 456 C 280 440 296 400 290 352 Z" fill="oklch(15% .03 128 / .45)"/>
+          <path d="M162 372 C 168 410 196 440 236 446" stroke="oklch(70% .05 128 / .45)" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <ellipse cx="240" cy="352" rx="90" ry="20" fill="oklch(26% .04 128)"/>
+          <ellipse cx="240" cy="354" rx="80" ry="15" fill="url(#foamg)"/>
+          <g fill="oklch(92% .12 128 / .8)"><circle cx="208" cy="351" r="3"/><circle cx="226" cy="358" r="2"/><circle cx="252" cy="349" r="2.5"/><circle cx="270" cy="357" r="2"/><circle cx="238" cy="352" r="1.6"/></g>
+          <path d="M210 456 h60 v8 a6 6 0 0 1 -6 6 h-48 a6 6 0 0 1 -6 -6z" fill="oklch(22% .035 128)"/>
+        </g>
+        <!-- chashaku (scoop) -->
+        <path d="M300 470 L 470 455" stroke="oklch(80% .07 100)" stroke-width="9" stroke-linecap="round"/>
+        <path d="M300 470 L 470 455" stroke="oklch(64% .07 100)" stroke-width="3" stroke-linecap="round" transform="translate(0 3)"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="restocks-title">
+  <div class="wrap split">
+    <div>
+      <p class="kicker">Recent restocks</p>
+      <h2 id="restocks-title">Back on the shelf</h2>
+      <p class="sub">Hover or tap the stack to fan it out. The newest restock sits on top. Each one was also sent to your phone.</p>
+      <div class="deck" id="deck" tabindex="0" aria-label="Recent restocks, newest first"></div>
+      <p class="deck-note" id="deck-note"></p>
+    </div>
+    <blockquote>
+      <p><span class="jp" lang="ja">一期一会</span>“One time, one meeting. Treat this chance as if it will never come again.”</p>
+      <footer>Japanese tea-ceremony saying. It's also good advice for a 40&nbsp;g tin of koicha.</footer>
+    </blockquote>
+  </div>
+</section>
+
+<section class="cat" id="catalogue" aria-labelledby="cat-title">
+  <div class="wrap">
+    <div class="cat-head">
+      <div>
+        <p class="kicker">Live catalogue</p>
+        <h2 id="cat-title">Every matcha we're watching</h2>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Filter by stock" id="tabs">
+        <span class="pill" aria-hidden="true"></span>
+        <button role="tab" id="tab-in" aria-selected="true" aria-controls="grid" data-tab="in">In stock<span class="c num" data-c="in"></span></button>
+        <button role="tab" id="tab-out" aria-selected="false" aria-controls="grid" data-tab="out" tabindex="-1">Sold out<span class="c num" data-c="out"></span></button>
+        <button role="tab" id="tab-fav" aria-selected="false" aria-controls="grid" data-tab="fav" tabindex="-1">Favourites<span class="c num" data-c="fav"></span></button>
+        <button role="tab" id="tab-all" aria-selected="false" aria-controls="grid" data-tab="all" tabindex="-1">All<span class="c num" data-c="all"></span></button>
+      </div>
+    </div>
+    <div class="tools">
+      <div class="search" id="search-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <label class="sr" for="q">Search matcha</label>
+        <input id="q" type="search" placeholder="Search: Sayaka, koicha, 40g, 抹茶…" autocomplete="off">
+        <div class="ghost" id="ghost" aria-hidden="true"></div>
+        <button class="clear" id="clear" type="button" aria-label="Clear search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      </div>
+      <label class="sr" for="sort">Sort</label>
+      <select class="sort" id="sort">
+        <option value="shop">Sort by shop</option>
+        <option value="name">Sort by name</option>
+        <option value="price">Price: low to high</option>
+      </select>
+    </div>
+    <div class="chips" id="chips" role="group" aria-label="Shops to show"></div>
+    <div class="grid" id="grid" role="tabpanel" aria-labelledby="tab-in" aria-live="polite"></div>
+    <div class="grid-foot"><button class="btn" id="more-items" hidden>Show more</button></div>
+  </div>
+</section>
+
+<section id="add" aria-labelledby="add-title">
+  <div class="wrap add">
+    <div>
+      <p class="kicker">Add to the watchlist</p>
+      <h2 id="add-title">Waiting on something we don't track yet?</h2>
+      <p class="sub">Paste a product link from any Shopify tea shop, or a Sazen Tea category page. You'll get the exact lines to add to <code>watchlist.toml</code>, and the next check starts watching it.</p>
+      <div class="plus-row">
+        <button class="plus" id="plus" aria-expanded="false" aria-controls="add-panel" aria-label="Watch a new product">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
+        <span id="plus-label">Watch a new product</span>
+      </div>
+    </div>
+    <div class="panel" id="add-panel">
+      <div>
+        <div class="box2">
+          <form id="add-form" novalidate>
+            <div class="field" id="url-field">
+              <label for="url">Product link</label>
+              <input id="url" type="url" inputmode="url" placeholder="https://kettl.co/products/…" autocomplete="off" aria-describedby="url-hint">
+              <span class="hint" id="url-hint">For example, the address of a tin's page on the shop's site.</span>
+            </div>
+            <div class="row"><button class="btn primary" type="submit">Make my alert</button></div>
+          </form>
+          <div class="done" id="done" role="status">
+            <svg class="check" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21"/><path d="M14 24.5l7 7 13-14"/></svg>
+            <div><b>Ready to paste</b><span>Add this to the end of watchlist.toml and commit. Alerts start on the next check.</span></div>
+          </div>
+          <div class="code" id="code" hidden>
+            <button class="copy" type="button" id="copy"><span class="sw"><svg class="cp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><svg class="ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="t">Copy</span></button>
+            <pre><code id="snippet"></code></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="how" id="how" aria-labelledby="how-title">
+  <div class="wrap">
+    <p class="kicker" style="color:var(--foam)">How alerts work</p>
+    <h2 id="how-title">Restock to your phone in about 3 minutes</h2>
+    <p class="sub">The checker runs in the cloud on a schedule, so it keeps working while your laptop is closed.</p>
+    <ol class="steps">
+      <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><h3>Every 2–3 minutes</h3><p>Each shop's public product list is read and every size of every tin is checked.</p><div class="bar" aria-hidden="true"><i></i></div></li>
+      <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></span><h3>Spots the change</h3><p>A size that was sold out last time and can be ordered now counts as a restock. New products count too.</p></li>
+      <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg></span><h3>Buzzes your phone</h3><p>A push alert with a link straight to the product, plus one email listing every restock in that check.</p></li>
+    </ol>
+  </div>
+</section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <span id="foot-checked">Stock data from each shop's public listings.</span>
+    <span>Marukyu Koyamaen, Kanbayashi Shunsho and Yamamasa are also watched through Sazen Tea.</span>
+  </div>
+</footer>
+
+<div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+
+<script>
+{
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fine = matchMedia('(pointer: fine)').matches;
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const mem = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
+};
+document.documentElement.classList.add('js');
+
+/* ---------- icons ---------- */
+const I = {
+  check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+  x: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>',
+  arrow: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+  bell: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg>',
+  heart: '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="heart" stroke-linejoin="round" d="M12 20.5s-7.5-4.6-9.6-9.3C1 7.9 3.2 4.5 6.7 4.5c2.2 0 3.7 1.2 5.3 3 1.6-1.8 3.1-3 5.3-3 3.5 0 5.7 3.4 4.3 6.7-2.1 4.7-9.6 9.3-9.6 9.3z"/></svg>',
+};
+
+/* ---------- toast open/close ---------- */
+function toast(msg, opts = {}) {
+  const t = document.createElement('div');
+  t.className = 'toast';
+  t.innerHTML = `<span class="ti ${opts.hot ? 'hot' : ''}">${opts.icon || I.check}</span><span></span><button type="button" aria-label="Dismiss">${I.x}</button>`;
+  t.children[1].textContent = msg;
+  const close = () => { if (t.classList.contains('bye')) return; t.classList.add('bye'); setTimeout(() => t.remove(), reduce ? 0 : 300); };
+  t.querySelector('button').onclick = close;
+  $('#toasts').append(t);
+  while ($('#toasts').children.length > 3) $('#toasts').firstElementChild.remove();
+  setTimeout(close, opts.ms || 4200);
+}
+
+/* ---------- confetti burst (canvas, rAF, transform-free) ---------- */
+function confetti(x = innerWidth / 2, y = innerHeight / 2) {
+  if (reduce) return;
+  const c = document.createElement('canvas');
+  c.className = 'confetti';
+  const dpr = Math.min(devicePixelRatio || 1, 2);
+  c.width = innerWidth * dpr; c.height = innerHeight * dpr;
+  document.body.append(c);
+  const g = c.getContext('2d'); g.scale(dpr, dpr);
+  const cols = ['oklch(78% .16 128)', 'oklch(58% .19 33)', 'oklch(52% .13 128)', 'oklch(90% .09 128)', 'oklch(70% .17 33)'];
+  const P = Array.from({ length: 90 }, () => {
+    const a = Math.random() * Math.PI * 2, v = 4 + Math.random() * 8;
+    return { x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 5, r: Math.random() * 6.28, vr: (Math.random() - .5) * .35, w: 6 + Math.random() * 6, h: 4 + Math.random() * 4, c: cols[(Math.random() * cols.length) | 0] };
+  });
+  const t0 = performance.now();
+  const step = now => {
+    const k = (now - t0) / 1400;
+    g.clearRect(0, 0, innerWidth, innerHeight);
+    for (const p of P) {
+      p.vy += .28; p.vx *= .985; p.vy *= .985; p.x += p.vx; p.y += p.vy; p.r += p.vr;
+      g.save(); g.globalAlpha = Math.max(0, 1 - k ** 3); g.translate(p.x, p.y); g.rotate(p.r);
+      g.fillStyle = p.c; g.fillRect(-p.w / 2, -p.h / 2, p.w, p.h * Math.abs(Math.cos(p.r * 2))); g.restore();
+    }
+    if (k < 1) requestAnimationFrame(step); else c.remove();
+  };
+  requestAnimationFrame(step);
+}
+
+/* ---------- hero text reveal ---------- */
+{
+  const h = $('#hero-title');
+  if (!reduce) h.innerHTML = h.textContent.split(' ').map((w, i) => `<span class="w"><span style="--i:${i}">${esc(w)}</span></span>`).join(' ');
+}
+
+/* ---------- state ---------- */
+let data = null, items = [], tab = mem.get('mw-tab', 'in'), q = '', sort = mem.get('mw-sort', 'shop'), shown = 24;
+const favs = new Set(mem.get('mw-favs', []));
+const off = new Set(mem.get('mw-off', []));
+const shade = i => `oklch(${[86, 78, 92, 82, 74, 88][i % 6]}% ${[.09, .14, .06, .12, .15, .08][i % 6]} 128)`;
+const initials = n => n.replace(/\(.*?\)/g, '').trim().split(/\s+/).slice(0, 2).map(w => w[0]).join('').toUpperCase();
+const shopName = n => n.replace(/\s*\((via )?/, ' · ').replace(/\)$/, '');
+
+function ago(iso) {
+  if (!iso) return '';
+  const s = (Date.now() - Date.parse(iso)) / 1000;
+  if (s < 90) return 'just now';
+  const m = s / 60; if (m < 60) return `${Math.round(m)} min ago`;
+  const h = m / 60; if (h < 36) return `${Math.round(h)} hr ago`;
+  return `${Math.round(h / 24)} days ago`;
+}
+function money(p, cur) {
+  if (!p) return '';
+  if (!cur) return p;
+  const f = new Intl.NumberFormat(undefined, { style: 'currency', currency: cur, maximumFractionDigits: cur === 'JPY' ? 0 : 2 });
+  return String(p).split('–').map(x => isNaN(+x) ? x : f.format(+x)).join('–');
+}
+
+function build(d) {
+  const hist = d.history || [];
+  const recent = new Map(hist.filter(h => Date.now() - Date.parse(h.at) < 48 * 3600e3).map(h => [h.url, h.at]));
+  const out = [];
+  Object.entries(d.stores || {}).forEach(([sid, st], si) => {
+    Object.entries(st.items || {}).forEach(([key, it]) => {
+      const sizes = it.available_variants || [];
+      const sazen = !st.currency && sizes.some(v => v.includes(' / '));
+      const first = sazen ? sizes[0].split(' / ')[0] : '';
+      out.push({
+        id: sid + ':' + key, sid, si, shop: st.name, title: it.title, url: it.url,
+        sizes: sazen ? sizes.map(v => v.split(' / ')[1]) : sizes.filter(v => v !== 'in stock'),
+        price: sazen ? first : money(it.price, st.currency),
+        sortPrice: parseFloat(String(sazen ? first.replace(/[^\d.]/g, '') : it.price).split('–')[0]) * (st.currency === 'JPY' ? 1 / 150 : 1) || 1e9,
+        inStock: sizes.length > 0, hot: recent.has(it.url)
+      });
+    });
+  });
+  return out;
+}
+
+/* ---------- skeleton loader ---------- */
+function skeletons() {
+  $('#grid').innerHTML = Array.from({ length: 8 }, () => '<div class="sk" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>').join('');
+  $('#deck').innerHTML = '<div class="sk" style="height:230px" aria-hidden="true"><i></i><i></i><i></i></div>';
+}
+
+async function load(manual) {
+  const btnIcon = manual;
+  skeletons();
+  $('#live-text').textContent = 'Checking…';
+  try {
+    const r = await fetch('state.json?t=' + Date.now(), { cache: 'no-store' });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    data = await r.json();
+    items = build(data);
+    // let the skeleton be seen briefly so the reveal reads as a reveal, not a flash
+    await new Promise(res => setTimeout(res, reduce ? 0 : 450));
+    renderAll(true);
+    if (manual) toast('Stock refreshed. You\'re looking at the latest check.');
+    sinceLastVisit();
+  } catch (e) {
+    $('#grid').innerHTML = `<div class="err"><h3>Couldn't load the stock list</h3><p class="sub" style="margin:0">The page couldn't read <code>state.json</code> (${esc(e.message)}). The checker may not have run yet.</p><button class="btn" id="retry">Try again</button></div>`;
+    $('#retry').onclick = () => load(true);
+    $('#deck').innerHTML = '';
+    $('#live-text').textContent = 'Offline';
+  }
+}
+
+/* ---------- render ---------- */
+function renderAll(first) {
+  const stores = Object.entries(data.stores || {});
+  const nIn = items.filter(i => i.inStock).length;
+  const week = (data.history || []).filter(h => Date.now() - Date.parse(h.at) < 7 * 864e5).length;
+  countUp($('#st-in'), nIn); countUp($('#st-out'), items.length - nIn); countUp($('#st-shops'), stores.length); countUp($('#st-week'), week); $('#st-week').classList.toggle('live-hot', week > 0);
+  const when = ago(data.checked_at);
+  $('#live-text').innerHTML = `Live<span class="long"> · checked ${esc(when)}</span>`;
+  $('#shimmer-text').textContent = `Checking ${stores.length} shops every few minutes · last check ${when}`;
+  $('#foot-checked').textContent = `Stock data from each shop's public listings. Last check ${when}.`;
+
+  // avatar group (one avatar per brand, not per source)
+  const brands = new Map();
+  stores.forEach(([sid, st], i) => { const b = st.name.replace(/\s*\(.*\)/, ''); if (!brands.has(b)) brands.set(b, { ids: [], i }); brands.get(b).ids.push(sid); });
+  $('#avatars').innerHTML = [...brands].map(([b, v]) => `<button type="button" data-ids="${esc(v.ids.join(','))}" data-name="${esc(b)}" aria-label="Show only ${esc(b)}" style="background:${shade(v.i)}">${esc(initials(b))}</button>`).join('');
+  if (first && !reduce) { $('#avatars').animate([{ opacity: 0, transform: 'translateX(-12px)' }, { opacity: 1, transform: 'none' }], { duration: 500, easing: 'cubic-bezier(.2,.7,.2,1)', delay: 500, fill: 'backwards' }); }
+
+  // shop checkboxes
+  $('#chips').innerHTML = stores.map(([sid, st], i) => {
+    const n = items.filter(x => x.sid === sid && x.inStock).length;
+    return `<label class="chip"><input type="checkbox" value="${esc(sid)}" ${off.has(sid) ? '' : 'checked'}><span class="box"><svg viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7"/></svg></span>${esc(shopName(st.name))} <span class="n num">${n}</span></label>`;
+  }).join('');
+
+  renderDeck();
+  renderGrid(first);
+  // hero alert card shows the latest real restock, if there is one
+  const h0 = (data.history || [])[0];
+  if (h0) { $('#ping-title').textContent = h0.title; $('#ping-sub').textContent = `Back in stock at ${h0.store.replace(/\s*\(.*\)/, '')}`; }
+}
+
+function countUp(el, to) {
+  const from = 0, t0 = performance.now(), dur = reduce ? 0 : 900;
+  el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop');
+  const step = now => {
+    const k = dur ? Math.min(1, (now - t0) / dur) : 1;
+    el.textContent = Math.round(from + (to - from) * (1 - (1 - k) ** 3)).toLocaleString();
+    if (k < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+
+function renderDeck() {
+  let h = (data.history || []).slice(0, 4), sample = false;
+  if (!h.length) {
+    sample = true;
+    const pick = items.filter(i => i.inStock).slice(0, 4);
+    h = pick.map(p => ({ title: p.title, store: p.shop, url: p.url, variants: p.sizes.slice(0, 3) }));
+  }
+  const mid = (h.length - 1) / 2;
+  $('#deck').style.setProperty('--mid', mid);
+  $('#deck').innerHTML = h.map((r, n) => `
+    <article class="rc reveal" style="--n:${n};--mid:${mid};animation-delay:${n * 70}ms">
+      <span class="tag">${I.bell}${sample ? 'Example alert' : 'Back in stock'}</span>
+      <h3>${esc(r.title)}</h3>
+      <p>${esc(r.store.replace(/\s*\((via )?/, ' · ').replace(/\)$/, ''))}${r.variants && r.variants.length ? ' · ' + esc(r.variants.slice(0, 3).map(v => v.split(' / ').pop()).join(', ')) : ''}</p>
+      <span class="when">${sample ? 'In stock now' : esc(ago(r.at))}</span>
+      <a class="more" href="${esc(r.url)}" target="_blank" rel="noopener">${sample ? 'Have a look' : 'Order before it\'s gone'} ${I.arrow}</a>
+    </article>`).join('');
+  $('#deck-note').textContent = sample ? 'No restocks yet. These example cards show tins in stock right now. Real restocks will stack here as alerts go out.' : '';
+}
+
+function view() {
+  const words = q.toLowerCase().split(/\s+/).filter(Boolean);
+  let v = items.filter(i => !off.has(i.sid));
+  if (tab === 'in') v = v.filter(i => i.inStock);
+  if (tab === 'out') v = v.filter(i => !i.inStock);
+  if (tab === 'fav') v = v.filter(i => favs.has(i.id));
+  if (words.length) v = v.filter(i => { const s = (i.title + ' ' + i.shop + ' ' + i.sizes.join(' ')).toLowerCase(); return words.every(w => s.includes(w)); });
+  const by = { shop: (a, b) => a.si - b.si || a.title.localeCompare(b.title), name: (a, b) => a.title.localeCompare(b.title), price: (a, b) => a.sortPrice - b.sortPrice };
+  // hot (just restocked) and favourites float to the top
+  return v.sort((a, b) => (b.hot - a.hot) || (favs.has(b.id) - favs.has(a.id)) || by[sort](a, b));
+}
+
+function counts() {
+  const v = items.filter(i => !off.has(i.sid));
+  const c = { in: v.filter(i => i.inStock).length, out: v.filter(i => !i.inStock).length, fav: items.filter(i => favs.has(i.id)).length, all: v.length };
+  $$('[data-c]').forEach(s => s.textContent = c[s.dataset.c]);
+}
+
+function card(i, n) {
+  const sizes = i.sizes.length ? i.sizes.slice(0, 4).join(' · ') + (i.sizes.length > 4 ? ` · +${i.sizes.length - 4} more` : '') : (i.inStock ? 'Available to order' : 'All sizes sold out');
+  return `<article class="card ${i.inStock ? '' : 'out'} ${i.hot ? 'hot' : ''} ${favs.has(i.id) ? 'fav' : ''} reveal" style="animation-delay:${Math.min(n, 12) * 35}ms" data-id="${esc(i.id)}">
+    <div class="top-row"><span class="shop"><i style="background:${shade(i.si)}">${esc(initials(i.shop))}</i><span>${esc(shopName(i.shop))}</span></span>
+      <button class="like" type="button" aria-pressed="${favs.has(i.id)}" aria-label="Favourite ${esc(i.title)}">${I.heart}<span class="dots">${[0, 60, 120, 180, 240, 300].map(a => `<i style="--a:${a}deg"></i>`).join('')}</span></button></div>
+    <h3>${esc(i.title)}</h3>
+    <p class="sizes">${esc(sizes)}</p>
+    <div class="meta"><span class="badge"><span class="sw"><svg class="v" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><svg class="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></span>${i.inStock ? 'In stock' : 'Sold out · watching'}</span><span class="price">${esc(i.price)}</span></div>
+    <a class="more" href="${esc(i.url)}" target="_blank" rel="noopener">${i.inStock ? 'Buy it now' : 'View in shop'} ${I.arrow}</a>
+  </article>`;
+}
+
+function renderGrid(first) {
+  counts();
+  const v = view(), g = $('#grid');
+  const empty = {
+    in: ['Nothing matches', 'Try a different search, or turn more shops back on above.'],
+    out: ['Nothing is sold out here', 'Every matcha that matches is available right now. Go get it.'],
+    fav: ['No favourites yet', 'Tap the heart on any tin. Favourites stay at the top and get highlighted when they come back.'],
+    all: ['Nothing matches', 'Try a different search, or turn more shops back on above.'],
+  }[(q.trim() || off.size) && tab !== 'fav' ? 'all' : tab];
+  if (tab === 'fav' && q.trim()) empty[1] = 'None of your favourites match that search.';
+  g.innerHTML = v.length ? v.slice(0, shown).map(card).join('') : `<div class="empty"><h3>${empty[0]}</h3><p>${empty[1]}</p></div>`;
+  const mb = $('#more-items');
+  mb.hidden = v.length <= shown;
+  mb.textContent = `Show ${Math.min(24, v.length - shown)} more`;
+}
+
+/* swap with a single group fade (tip 8) */
+function swap(fn) {
+  const g = $('#grid');
+  if (reduce) { fn(); return; }
+  g.classList.add('swap');
+  setTimeout(() => { fn(); requestAnimationFrame(() => g.classList.remove('swap')); }, 200);
+}
+
+/* ---------- tabs ---------- */
+function movePill() {
+  const b = $(`#tabs [data-tab="${tab}"]`), p = $('#tabs .pill');
+  p.style.width = b.offsetWidth + 'px';
+  p.style.transform = `translateX(${b.offsetLeft}px)`;
+}
+function setTab(t, focus) {
+  tab = t; shown = 24; mem.set('mw-tab', t);
+  $$('#tabs [role=tab]').forEach(b => { const on = b.dataset.tab === t; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; if (on && focus) b.focus(); });
+  $('#grid').setAttribute('aria-labelledby', 'tab-' + t);
+  movePill();
+  if (data) swap(() => renderGrid());
+}
+$('#tabs').addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (b) setTab(b.dataset.tab); });
+$('#tabs').addEventListener('keydown', e => {
+  const order = ['in', 'out', 'fav', 'all'], i = order.indexOf(tab);
+  if (e.key === 'ArrowRight') setTab(order[(i + 1) % 4], true);
+  if (e.key === 'ArrowLeft') setTab(order[(i + 3) % 4], true);
+});
+const tabsRO = new ResizeObserver(movePill); tabsRO.observe($('#tabs'));
+document.fonts && document.fonts.ready.then(movePill);
+// disable pill animation on first placement
+$('#tabs .pill').style.transition = 'none'; setTab(tab); requestAnimationFrame(() => requestAnimationFrame(() => $('#tabs .pill').style.transition = ''));
+
+/* ---------- search + clear with dissolve ---------- */
+let qTimer;
+$('#q').addEventListener('input', e => {
+  q = e.target.value; $('#search-wrap').classList.toggle('has', !!q);
+  clearTimeout(qTimer); qTimer = setTimeout(() => { shown = 24; if (data) swap(() => renderGrid()); }, 160);
+});
+$('#clear').addEventListener('click', () => {
+  const inp = $('#q'), val = inp.value;
+  if (!reduce) {
+    $('#ghost').innerHTML = [...val].map((ch, i) => `<span style="--i:${i};--r:${(Math.random() * 60 - 30).toFixed(0)}">${ch === ' ' ? '&nbsp;' : esc(ch)}</span>`).join('');
+    setTimeout(() => $('#ghost').innerHTML = '', 500 + val.length * 14);
+  }
+  inp.value = ''; q = ''; $('#search-wrap').classList.remove('has'); inp.focus();
+  if (data) swap(() => renderGrid());
+});
+
+$('#sort').value = sort;
+$('#sort').addEventListener('change', e => { sort = e.target.value; mem.set('mw-sort', sort); if (data) swap(() => renderGrid()); });
+
+/* ---------- shop checkboxes + avatars ---------- */
+$('#chips').addEventListener('change', e => {
+  const c = e.target; if (c.type !== 'checkbox') return;
+  c.checked ? off.delete(c.value) : off.add(c.value); mem.set('mw-off', [...off]);
+  shown = 24; swap(() => renderGrid());
+});
+$('#avatars').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const ids = b.dataset.ids.split(',');
+  off.clear(); Object.keys(data.stores).forEach(s => { if (!ids.includes(s)) off.add(s); }); mem.set('mw-off', [...off]);
+  $$('#chips input').forEach(c => c.checked = !off.has(c.value));
+  setTab('all');
+  $('#catalogue').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+  toast(`Showing only ${b.dataset.name}. Tick other shops to add them back.`);
+});
+
+/* ---------- grid: like + 3D tilt ---------- */
+$('#grid').addEventListener('click', e => {
+  const b = e.target.closest('.like'); if (!b) return;
+  const card = b.closest('.card'), id = card.dataset.id, on = !favs.has(id);
+  on ? favs.add(id) : favs.delete(id); mem.set('mw-favs', [...favs]);
+  b.setAttribute('aria-pressed', on); card.classList.toggle('fav', on);
+  b.classList.remove('burst'); if (on) { void b.offsetWidth; b.classList.add('burst'); }
+  counts();
+  const it = items.find(x => x.id === id);
+  toast(on ? (it.inStock ? 'Saved to favourites. It\'s in stock now, so don\'t wait too long.' : 'Saved. If it restocks, it\'ll be highlighted here the next time you visit.') : 'Removed from favourites.', { icon: on ? I.heart.replace('class="heart"', 'fill="currentColor"') : I.check, hot: on });
+  if (tab === 'fav' && !on) swap(() => renderGrid());
+});
+$('#more-items').addEventListener('click', () => { shown += 24; renderGrid(); });
+if (fine && !reduce) {
+  let tilt = null, raf = 0;
+  $('#grid').addEventListener('pointermove', e => {
+    const c = e.target.closest('.card');
+    if (tilt && tilt !== c) { tilt.classList.remove('tilting'); tilt.style.removeProperty('--rx'); tilt.style.removeProperty('--ry'); }
+    tilt = c; if (!c) return;
+    cancelAnimationFrame(raf);
+    raf = requestAnimationFrame(() => {
+      const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+      c.classList.add('tilting'); c.style.setProperty('--ry', (x * 9).toFixed(2) + 'deg'); c.style.setProperty('--rx', (-y * 9).toFixed(2) + 'deg');
+    });
+  });
+  $('#grid').addEventListener('pointerleave', () => { if (tilt) { tilt.classList.remove('tilting'); tilt.style.removeProperty('--rx'); tilt.style.removeProperty('--ry'); tilt = null; } });
+}
+
+/* ---------- card stack: tap to fan on touch ---------- */
+$('#deck').addEventListener('click', e => { if (!e.target.closest('a')) $('#deck').classList.toggle('open'); });
+
+/* ---------- More dropdown ---------- */
+const mBtn = $('#more-btn'), menu = $('#more-menu');
+function openMenu(on) {
+  menu.classList.toggle('open', on); mBtn.setAttribute('aria-expanded', on);
+  if (on) setTimeout(() => menu.querySelector('[role=menuitem]').focus(), 30);
+}
+mBtn.addEventListener('click', () => openMenu(!menu.classList.contains('open')));
+document.addEventListener('click', e => { if (!e.target.closest('.menu-wrap')) openMenu(false); });
+menu.addEventListener('keydown', e => {
+  const its = $$('[role=menuitem]', menu), i = its.indexOf(document.activeElement);
+  if (e.key === 'Escape') { openMenu(false); mBtn.focus(); }
+  if (e.key === 'ArrowDown') { e.preventDefault(); its[(i + 1) % its.length].focus(); }
+  if (e.key === 'ArrowUp') { e.preventDefault(); its[(i - 1 + its.length) % its.length].focus(); }
+});
+menu.addEventListener('click', async e => {
+  const b = e.target.closest('[data-act]'); openMenu(false); if (!b) return;
+  const act = b.dataset.act;
+  if (act === 'refresh') load(true);
+  if (act === 'add') { $('#add').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); setPanel(true); }
+  if (act === 'copyfavs') {
+    const list = items.filter(i => favs.has(i.id) && /\/products\/[^/]+$/.test(i.url) && !/sazentea/.test(i.url));
+    if (!list.length) { toast('Heart a few Shopify tins first, then copy them as an alert list.', { icon: I.heart.replace('class="heart"', 'fill="currentColor"'), hot: true }); return; }
+    const by = {}; list.forEach(i => (by[i.sid] ||= []).push(i.url.split('/products/')[1]));
+    const txt = '# Alert only for these favourites. In watchlist.toml, put each "only" line under the store with the same id.\n' +
+      Object.entries(by).map(([sid, hs]) => `# id = "${sid}"\nonly = [${hs.map(h => `"${h}"`).join(', ')}]`).join('\n\n');
+    try { await navigator.clipboard.writeText(txt); toast(`Copied ${list.length} favourite${list.length > 1 ? 's' : ''} as watchlist lines.`); }
+    catch { showSnippet(txt); setPanel(true); $('#add').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); toast("Couldn't reach the clipboard, so the lines are shown below to copy."); }
+  }
+});
+
+/* ---------- plus reveal + add form (error shake / success check / confetti) ---------- */
+function setPanel(on) {
+  $('#plus').setAttribute('aria-expanded', on);
+  $('#add-panel').classList.toggle('open', on);
+  $('#plus-label').textContent = on ? 'Close' : 'Watch a new product';
+  if (on) setTimeout(() => $('#url').focus({ preventScroll: true }), 250);
+}
+$('#plus').addEventListener('click', () => setPanel($('#plus').getAttribute('aria-expanded') !== 'true'));
+
+function showSnippet(txt) {
+  $('#snippet').textContent = txt; $('#code').hidden = false;
+}
+const HINT = $('#url-hint').textContent;
+function fail(msg) {
+  const f = $('#url-field');
+  f.classList.add('bad'); $('#url-hint').textContent = msg;
+  f.classList.remove('shake'); void f.offsetWidth; f.classList.add('shake');
+  $('#url').setAttribute('aria-invalid', 'true'); $('#url').focus();
+  $('#done').classList.remove('on'); $('#code').hidden = true;
+}
+$('#url').addEventListener('input', () => { $('#url-field').classList.remove('bad'); $('#url-hint').textContent = HINT; $('#url').removeAttribute('aria-invalid'); });
+$('#add-form').addEventListener('submit', e => {
+  e.preventDefault();
+  const raw = $('#url').value.trim();
+  if (!raw) return fail('Paste a link first. Copy it from the address bar on the product page.');
+  let u; try { u = new URL(/^https?:\/\//i.test(raw) ? raw : 'https://' + raw); } catch { return fail("That doesn't look like a web address. It should start with https://"); }
+  const host = u.hostname.replace(/^www\./, '');
+  const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40);
+  let txt;
+  const sazen = u.pathname.match(/\/products\/c\d+-([^/.]+)/);
+  const shop = u.pathname.match(/\/products\/([^/?#]+)/);
+  if (/sazentea\.com$/.test(host) && sazen) {
+    txt = `[[store]]\nid = "sazen-${slug(sazen[1])}"\nname = "${sazen[1].replace(/-/g, ' ')} (via Sazen Tea)"\nkind = "sazen"\nurl = "${u.origin}${u.pathname}"`;
+  } else if (shop && !/sazentea\.com$/.test(host)) {
+    const h = decodeURIComponent(shop[1]);
+    txt = `[[store]]\nid = "${slug(host.split('.')[0] + '-' + h)}"\nname = "${host}"\nkind = "shopify"\nurl = "${u.origin}"\nonly = ["${h}"]`;
+  } else {
+    return fail('That link isn\'t a product page. Product links have "/products/" in the address.');
+  }
+  showSnippet(txt);
+  const d = $('#done'); d.classList.remove('on'); void d.offsetWidth; d.classList.add('on');
+  const r = $('#plus').getBoundingClientRect(), br = d.getBoundingClientRect();
+  confetti(br.left + 22, br.top + 22 || r.top);
+});
+$('#copy').addEventListener('click', async () => {
+  const b = $('#copy');
+  try {
+    await navigator.clipboard.writeText($('#snippet').textContent);
+    b.classList.add('copied'); b.querySelector('.t').textContent = 'Copied';
+    toast('Copied. Paste it at the end of watchlist.toml.');
+    setTimeout(() => { b.classList.remove('copied'); b.querySelector('.t').textContent = 'Copy'; }, 2000);
+  } catch { toast("Couldn't copy automatically. Select the text and copy it yourself.", { icon: I.x, hot: true }); }
+});
+
+/* ---------- favourites that restocked since your last visit ---------- */
+function sinceLastVisit() {
+  const seen = mem.get('mw-seen', {}), back = [];
+  for (const i of items) if (favs.has(i.id)) { if (seen[i.id] === false && i.inStock) back.push(i); seen[i.id] = i.inStock; }
+  mem.set('mw-seen', seen);
+  if (back.length) {
+    setTimeout(() => {
+      confetti(innerWidth / 2, innerHeight * .35);
+      toast(back.length === 1 ? `${back[0].title} is back. Order now, before it sells out again.` : `${back.length} of your favourites are back in stock. Move fast.`, { icon: I.bell, hot: true, ms: 7000 });
+    }, 600);
+  }
+}
+
+load(false);
+setInterval(() => { if (data) { const w = ago(data.checked_at); $('#live-text').innerHTML = `Live<span class="long"> · checked ${esc(w)}</span>`; } }, 60e3);
+}
+</script>
+</body>
+</html>
