@@ -1,10 +1,177 @@
 {
- "checked_at": "2026-12-14T11:22:44Z",
+ "checked_at": "2026-12-15T11:26:37Z",
  "consecutive_failures": {},
- "history": [],
+ "history": [
+  {
+   "at": "2026-12-15T11:26:37Z",
+   "new": true,
+   "store": "Marukyu Koyamaen (via Sazen Tea)",
+   "title": "Matcha Kinrin",
+   "url": "https://www.sazentea.com/en/products/p155-matcha-kinrin.html",
+   "variants": [
+    "$31.32 / 20 g CAN",
+    "$60.48 / 40 g CAN"
+   ]
+  },
+  {
+   "at": "2026-12-15T11:26:37Z",
+   "new": true,
+   "store": "Marukyu Koyamaen (via Sazen Tea)",
+   "title": "Matcha Yugen",
+   "url": "https://www.sazentea.com/en/products/p157-matcha-yugen.html",
+   "variants": [
+    "$38.88 / 40 g CAN"
+   ]
+  },
+  {
+   "at": "2026-12-15T11:26:37Z",
+   "new": true,
+   "store": "Marukyu Koyamaen (via Sazen Tea)",
+   "title": "Matcha Ōbukucha",
+   "url": "https://www.sazentea.com/en/products/p370-matcha-bukucha.html",
+   "variants": [
+    "$31.32 / 20 g CAN",
+    "$60.48 / 40 g CAN"
+   ]
+  },
+  {
+   "at": "2026-12-15T11:26:37Z",
+   "new": true,
+   "store": "Marukyu Koyamaen (via Sazen Tea)",
+   "title": "Matcha Ōbukucha Kin",
+   "url": "https://www.sazentea.com/en/products/p369-matcha-bukucha-kin.html",
+   "variants": [
+    "$48.60 / 20 g CAN",
+    "$95.04 / 40 g CAN"
+   ]
+  },
+  {
+   "at": "2026-12-15T11:26:37Z",
+   "new": true,
+   "store": "Marukyu Koyamaen (via Sazen Tea)",
+   "title": "Matcha Choan",
+   "url": "https://www.sazentea.com/en/products/p152-matcha-choan.html",
+   "variants": [
+    "$76.14 / 20 g CAN",
+    "$147.96 / 40 g CAN"
+   ]
+  },
+  {
+   "at": "2026-12-15T11:26:37Z",
+   "new": false,
+   "store": "Marukyu Koyamaen (via Sazen Tea)",
+   "title": "Matcha Tenju",
+   "url": "https://www.sazentea.com/en/products/p151-matcha-tenju.html",
+   "variants": [
+    "$216.00 / 20 g CAN"
+   ]
+  },
+  {
+   "at": "2026-12-15T11:26:37Z",
+   "new": true,
+   "store": "Marukyu Koyamaen (via Sazen Tea)",
+   "title": "Matcha Eiju",
+   "url": "https://www.sazentea.com/en/products/p153-matcha-eiju.html",
+   "variants": [
+    "$97.20 / 40 g CAN"
+   ]
+  },
+  {
+   "at": "2026-12-15T11:26:37Z",
+   "new": true,
+   "store": "Marukyu Koyamaen (via Sazen Tea)",
+   "title": "Matcha Kiwami Choan",
+   "url": "https://www.sazentea.com/en/products/p1443-matcha-kiwami-choan.html",
+   "variants": [
+    "$135.00 / 20 g CAN"
+   ]
+  },
+  {
+   "at": "2026-12-15T11:26:37Z",
+   "new": true,
+   "store": "Marukyu Koyamaen (via Sazen Tea)",
+   "title": "Matcha Chigi no Shiro",
+   "url": "https://www.sazentea.com/en/products/p158-matcha-chigi-no-shiro.html",
+   "variants": [
+    "$30.24 / 40 g CAN"
+   ]
+  },
+  {
+   "at": "2026-12-15T11:26:37Z",
+   "new": true,
+   "store": "Marukyu Koyamaen (via Sazen Tea)",
+   "title": "Matcha Ittekisui",
+   "url": "https://www.sazentea.com/en/products/p612-matcha-ittekisui.html",
+   "variants": [
+    "$60.48 / 40 g CAN"
+   ]
+  },
+  {
+   "at": "2026-12-15T11:26:37Z",
+   "new": true,
+   "store": "Marukyu Koyamaen (via Sazen Tea)",
+   "title": "Matcha Zuisen no Shiro",
+   "url": "https://www.sazentea.com/en/products/p166-matcha-zuisen-no-shiro.html",
+   "variants": [
+    "$54.00 / 40 g CAN"
+   ]
+  },
+  {
+   "at": "2026-12-15T11:26:37Z",
+   "new": true,
+   "store": "Kanbayashi Shunsho (via Sazen Tea)",
+   "title": "Kuchikiri no Matcha Koicha Chiyo no Kotobuki",
+   "url": "https://www.sazentea.com/en/products/p1648-kuchikiri-no-matcha-koicha-chiyo-no-kotobuki.html",
+   "variants": [
+    "$45.36 / 40 g CAN",
+    "$70.20 / 80 g set"
+   ]
+  },
+  {
+   "at": "2026-12-15T11:26:37Z",
+   "new": true,
+   "store": "Kanbayashi Shunsho (via Sazen Tea)",
+   "title": "Kuchikiri no Matcha Usucha Wakamori no Shiro",
+   "url": "https://www.sazentea.com/en/products/p1646-kuchikiri-no-matcha-usucha-wakamori-no-shiro.html",
+   "variants": [
+    "$24.84 / 40 g CAN",
+    "$70.20 / 80 g SET"
+   ]
+  },
+  {
+   "at": "2026-12-15T11:26:37Z",
+   "new": false,
+   "store": "Kettl",
+   "title": "Tsuchiyama Matcha",
+   "url": "https://kettl.co/products/tsuchiyama-matcha",
+   "variants": [
+    "20g"
+   ]
+  },
+  {
+   "at": "2026-12-15T11:26:37Z",
+   "new": false,
+   "store": "Kettl",
+   "title": "Shiromatsu Matcha",
+   "url": "https://kettl.co/products/shiromatsu-matcha",
+   "variants": [
+    "40g"
+   ]
+  },
+  {
+   "at": "2026-12-15T11:26:37Z",
+   "new": false,
+   "store": "Kettl",
+   "title": "Hakusan Matcha",
+   "url": "https://kettl.co/products/hakusan-matcha",
+   "variants": [
+    "40g"
+   ]
+  }
+ ],
  "stores": {
   "horii": {
-   "checked_at": "2026-12-14T11:22:42Z",
+   "checked_at": "2026-12-15T11:26:01Z",
    "currency": "JPY",
    "items": {
     "7061885583497": {
@@ -138,7 +305,7 @@
    "url": "https://horiishichimeien.com"
   },
   "hoshino-japaneseselect": {
-   "checked_at": "2026-12-14T11:15:48Z",
+   "checked_at": "2026-12-15T11:26:31Z",
    "currency": "USD",
    "items": {
     "8731918270721": {
@@ -190,7 +357,7 @@
    "url": "https://japaneseselect.com"
   },
   "ippodo-global": {
-   "checked_at": "2026-12-14T11:15:09Z",
+   "checked_at": "2026-12-15T11:25:51Z",
    "currency": "JPY",
    "items": {
     "15437267632279": {
@@ -366,7 +533,7 @@
    "url": "https://global.ippodo-tea.co.jp"
   },
   "ippodo-us": {
-   "checked_at": "2026-12-14T11:15:13Z",
+   "checked_at": "2026-12-15T11:25:55Z",
    "currency": "USD",
    "items": {
     "11479995783": {
@@ -556,7 +723,7 @@
    "url": "https://ippodotea.com"
   },
   "kanbayashi-sazen": {
-   "checked_at": "2026-12-14T11:15:29Z",
+   "checked_at": "2026-12-15T11:26:10Z",
    "currency": "",
    "items": {
     "1590": {
@@ -763,7 +930,6 @@
       "$8.10 / 20 g BOX",
       "$9.18 / 20 g CAN",
       "$15.12 / 40 g BOX",
-      "$16.20 / 40 g CAN",
       "$35.64 / 100 g BAG",
       "$36.72 / 100 g CAN",
       "$70.20 / 200 g CAN"
@@ -902,6 +1068,15 @@
      "title": "Koicha Hatsune no Mukashi",
      "url": "https://www.sazentea.com/en/products/p1619-koicha-hatsune-no-mukashi.html"
     },
+    "1646": {
+     "available_variants": [
+      "$24.84 / 40 g CAN",
+      "$70.20 / 80 g SET"
+     ],
+     "price": "",
+     "title": "Kuchikiri no Matcha Usucha Wakamori no Shiro",
+     "url": "https://www.sazentea.com/en/products/p1646-kuchikiri-no-matcha-usucha-wakamori-no-shiro.html"
+    },
     "1647": {
      "available_variants": [
       "$11.88 / 20 g BOX",
@@ -915,6 +1090,15 @@
      "price": "",
      "title": "Usucha Goun no Shiro",
      "url": "https://www.sazentea.com/en/products/p1647-usucha-goun-no-shiro.html"
+    },
+    "1648": {
+     "available_variants": [
+      "$45.36 / 40 g CAN",
+      "$70.20 / 80 g set"
+     ],
+     "price": "",
+     "title": "Kuchikiri no Matcha Koicha Chiyo no Kotobuki",
+     "url": "https://www.sazentea.com/en/products/p1648-kuchikiri-no-matcha-koicha-chiyo-no-kotobuki.html"
     },
     "1650": {
      "available_variants": [
@@ -952,7 +1136,7 @@
    "url": "https://www.sazentea.com/en/products/c114-kanbayashi-shunsho-matcha"
   },
   "kettl": {
-   "checked_at": "2026-12-14T11:15:53Z",
+   "checked_at": "2026-12-15T11:26:36Z",
    "currency": "USD",
    "items": {
     "10322944852218": {
@@ -1265,6 +1449,7 @@
     },
     "8951553130746": {
      "available_variants": [
+      "40g",
       "1kg"
      ],
      "price": "45.00–465.00",
@@ -1272,7 +1457,9 @@
      "url": "https://kettl.co/products/hakusan-matcha"
     },
     "8951567679738": {
-     "available_variants": [],
+     "available_variants": [
+      "20g"
+     ],
      "price": "38.00",
      "title": "Tsuchiyama Matcha",
      "url": "https://kettl.co/products/tsuchiyama-matcha"
@@ -1284,7 +1471,9 @@
      "url": "https://kettl.co/products/shirakawa-midori-matcha"
     },
     "8956884713722": {
-     "available_variants": [],
+     "available_variants": [
+      "40g"
+     ],
      "price": "45.00",
      "title": "Shiromatsu Matcha",
      "url": "https://kettl.co/products/shiromatsu-matcha"
@@ -1370,16 +1559,42 @@
    "url": "https://kettl.co"
   },
   "marukyu-sazen": {
-   "checked_at": "2026-12-14T11:15:16Z",
+   "checked_at": "2026-12-15T11:25:57Z",
    "currency": "",
    "items": {
+    "1443": {
+     "available_variants": [
+      "$135.00 / 20 g CAN"
+     ],
+     "price": "",
+     "title": "Matcha Kiwami Choan",
+     "url": "https://www.sazentea.com/en/products/p1443-matcha-kiwami-choan.html"
+    },
     "151": {
      "available_variants": [
+      "$216.00 / 20 g CAN",
       "$432.00 / 40 g CAN"
      ],
      "price": "",
      "title": "Matcha Tenju",
      "url": "https://www.sazentea.com/en/products/p151-matcha-tenju.html"
+    },
+    "152": {
+     "available_variants": [
+      "$76.14 / 20 g CAN",
+      "$147.96 / 40 g CAN"
+     ],
+     "price": "",
+     "title": "Matcha Choan",
+     "url": "https://www.sazentea.com/en/products/p152-matcha-choan.html"
+    },
+    "153": {
+     "available_variants": [
+      "$97.20 / 40 g CAN"
+     ],
+     "price": "",
+     "title": "Matcha Eiju",
+     "url": "https://www.sazentea.com/en/products/p153-matcha-eiju.html"
     },
     "154": {
      "available_variants": [
@@ -1388,6 +1603,31 @@
      "price": "",
      "title": "Matcha Unkaku",
      "url": "https://www.sazentea.com/en/products/p154-matcha-unkaku.html"
+    },
+    "155": {
+     "available_variants": [
+      "$31.32 / 20 g CAN",
+      "$60.48 / 40 g CAN"
+     ],
+     "price": "",
+     "title": "Matcha Kinrin",
+     "url": "https://www.sazentea.com/en/products/p155-matcha-kinrin.html"
+    },
+    "157": {
+     "available_variants": [
+      "$38.88 / 40 g CAN"
+     ],
+     "price": "",
+     "title": "Matcha Yugen",
+     "url": "https://www.sazentea.com/en/products/p157-matcha-yugen.html"
+    },
+    "158": {
+     "available_variants": [
+      "$30.24 / 40 g CAN"
+     ],
+     "price": "",
+     "title": "Matcha Chigi no Shiro",
+     "url": "https://www.sazentea.com/en/products/p158-matcha-chigi-no-shiro.html"
     },
     "162": {
      "available_variants": [
@@ -1447,6 +1687,14 @@
      "title": "Matcha Seijo no Shiro",
      "url": "https://www.sazentea.com/en/products/p162-matcha-seijo-no-shiro.html"
     },
+    "166": {
+     "available_variants": [
+      "$54.00 / 40 g CAN"
+     ],
+     "price": "",
+     "title": "Matcha Zuisen no Shiro",
+     "url": "https://www.sazentea.com/en/products/p166-matcha-zuisen-no-shiro.html"
+    },
     "172": {
      "available_variants": [
       "$38.88 / 40 g CAN"
@@ -1464,6 +1712,32 @@
      "title": "Tsubokiri Matcha",
      "url": "https://www.sazentea.com/en/products/p350-tsubokiri-matcha.html"
     },
+    "369": {
+     "available_variants": [
+      "$48.60 / 20 g CAN",
+      "$95.04 / 40 g CAN"
+     ],
+     "price": "",
+     "title": "Matcha Ōbukucha Kin",
+     "url": "https://www.sazentea.com/en/products/p369-matcha-bukucha-kin.html"
+    },
+    "370": {
+     "available_variants": [
+      "$31.32 / 20 g CAN",
+      "$60.48 / 40 g CAN"
+     ],
+     "price": "",
+     "title": "Matcha Ōbukucha",
+     "url": "https://www.sazentea.com/en/products/p370-matcha-bukucha.html"
+    },
+    "612": {
+     "available_variants": [
+      "$60.48 / 40 g CAN"
+     ],
+     "price": "",
+     "title": "Matcha Ittekisui",
+     "url": "https://www.sazentea.com/en/products/p612-matcha-ittekisui.html"
+    },
     "652": {
      "available_variants": [
       "$86.40 / 40 g CAN"
@@ -1477,7 +1751,7 @@
    "url": "https://www.sazentea.com/en/products/c24-marukyu-koyamaen-matcha"
   },
   "suikaen-slowpour": {
-   "checked_at": "2026-12-14T11:15:44Z",
+   "checked_at": "2026-12-15T11:26:27Z",
    "currency": "USD",
    "items": {
     "6921211641921": {
@@ -1493,72 +1767,72 @@
    "url": "https://slowpoursupply.co"
   },
   "suikaen-yunomi": {
-   "checked_at": "2026-12-14T11:15:39Z",
+   "checked_at": "2026-12-15T11:26:21Z",
    "currency": "JPY",
    "items": {
     "15487671468137": {
      "available_variants": [],
-     "price": "125.95",
+     "price": "126.02",
      "title": "[SOLD OUT] Suikaen: Chasen Matcha Whisk -MononofuTsubaki- 武士椿",
      "url": "https://yunomi.life/products/suikaen-chasen-matcha-whisk-mononofutsubaki"
     },
     "6873279463529": {
      "available_variants": [],
-     "price": "100.76",
+     "price": "100.82",
      "title": "Suikaen Tanimura Yasaburo: Shiratake White Bamboo Shin Chasen Matcha Whisk 白竹茶筌 真",
      "url": "https://yunomi.life/products/suikaen-shiratake-white-bamboo-shin-matcha-whisk"
     },
     "6876460089449": {
      "available_variants": [],
-     "price": "239.30",
+     "price": "239.45",
      "title": "Suikaen Tanimura Yasaburo: Susudake Smoked Bamboo Shin Chasen Matcha Whisk 煤竹茶筌 真",
      "url": "https://yunomi.life/products/suikaen-susudake-smoked-bamboo-shin-matcha-whisk"
     },
     "6876461760617": {
      "available_variants": [],
-     "price": "69.27",
+     "price": "69.31",
      "title": "Suikaen Tanimura Yasaburo: Shichiku Purple Bamboo Shin Chasen Matcha Whisk 紫竹茶筌 真",
      "url": "https://yunomi.life/products/suikaen-shichiku-purple-bamboo-shin-matcha-whisk"
     },
     "6876464414825": {
      "available_variants": [],
-     "price": "100.76",
+     "price": "100.82",
      "title": "Suikaen Tanimura Yasaburo: Seven Colored Chasen Shin Matcha Whisk 七色茶筌",
      "url": "https://yunomi.life/products/suikaen-seven-colored-chasen-matcha-whisk"
     },
     "6876497281129": {
      "available_variants": [],
-     "price": "100.76",
+     "price": "100.82",
      "title": "Suikaen: Chasen Matcha Whisk, Rainbow (Niji, 虹)",
      "url": "https://yunomi.life/products/suikaen-chasen-matcha-whisk-rainbow-niji"
     },
     "6876499673193": {
      "available_variants": [],
-     "price": "100.76",
+     "price": "100.82",
      "title": "Suikaen: Chasen Matcha Whisk Yui, 結",
      "url": "https://yunomi.life/products/suikaen-chasen-matcha-whisk-knot-yui"
     },
     "6876507144297": {
      "available_variants": [],
-     "price": "81.87",
+     "price": "81.92",
      "title": "Suikaen: Chasen Matcha Whisk, Laughter (Blue Emi, 笑)",
      "url": "https://yunomi.life/products/suikaen-chasen-matcha-whisk-laughter-emi"
     },
     "6876510191721": {
      "available_variants": [],
-     "price": "88.16",
+     "price": "88.22",
      "title": "Suikaen: Chasen Matcha Whisk, Refreshing (Ryo, 涼)",
      "url": "https://yunomi.life/products/suikaen-chasen-matcha-whisk-refreshing-ryo"
     },
     "6876510519401": {
      "available_variants": [],
-     "price": "119.65",
+     "price": "119.72",
      "title": "Suikaen Tanimura Yasaburo: Chasen Matcha Whisk, Niji Tsubaki (虹椿)",
      "url": "https://yunomi.life/products/suikaen-tanimura-yasuburo-chasen-matcha-whisk-niji-tsubaki"
     },
     "6876511240297": {
      "available_variants": [],
-     "price": "20.78",
+     "price": "20.79",
      "title": "Suikaen Tanimura Yasaburo: Shiratake Chashaku, Japanese White Bamboo Tea Scoop 白竹茶杓",
      "url": "https://yunomi.life/products/suikaen-shiratake-chashaku-white-bamboo-tea-scoop"
     },
@@ -1566,19 +1840,19 @@
      "available_variants": [
       "in stock"
      ],
-     "price": "79.35",
+     "price": "79.40",
      "title": "Suikaen Tanimura Yasaburo: Susudake Chashaku, Japanese Dark Bamboo Tea Scoop 煤竹茶杓",
      "url": "https://yunomi.life/products/suikaen-susudake-chashaku-japanese-dark-bamboo-tea-scoop"
     },
     "6876517531753": {
      "available_variants": [],
-     "price": "275.83–301.65",
+     "price": "275.99–301.83",
      "title": "Suikaen: Crystal Series (Katakuchi Chawan Glass Matcha Bowl with Spout )",
      "url": "https://yunomi.life/products/suikaen-katakuchi-chawan-glass-matcha-bowl-with-spout"
     },
     "6876527788137": {
      "available_variants": [],
-     "price": "157.44",
+     "price": "157.53",
      "title": "Suikaen: Glass Chasen Holder, Bamboo Whisk Stand (Misao, 操)",
      "url": "https://yunomi.life/products/suikaen-glass-chasen-holder-bamboo-whisk-stand-misao"
     },
@@ -1586,7 +1860,7 @@
      "available_variants": [
       "in stock"
      ],
-     "price": "81.87",
+     "price": "81.92",
      "title": "Suikaen Tanimura Yasaburo: Shiratake White Bamboo Kazuho Chasen Matcha Whisk 白竹茶筌 数穂",
      "url": "https://yunomi.life/products/suikaen-tanimura-yasuburo-shiratake-white-bamboo-kazuho-chasen-matcha-whisk"
     },
@@ -1594,7 +1868,7 @@
      "available_variants": [
       "in stock"
      ],
-     "price": "88.16",
+     "price": "88.22",
      "title": "Suikaen Tanimura Yasaburo: Shiratake White Bamboo Chasen Matcha Whisk 80-prong 白竹茶筌 八十本",
      "url": "https://yunomi.life/products/suikaen-tanimura-yasuburo-shiratake-white-bamboo-chasen-matcha-whisk-80-prong"
     },
@@ -1602,25 +1876,25 @@
      "available_variants": [
       "Whisk only (next restock date unknown)"
      ],
-     "price": "107.06–124.69",
+     "price": "107.12–124.76",
      "title": "Suikaen: Chasen Matcha Whisk, Laughter (Pink Emi, 笑)",
      "url": "https://yunomi.life/products/suikaen-chasen-matcha-whisk-laughter-pink-emi"
     },
     "7506847858793": {
      "available_variants": [],
-     "price": "81.87",
+     "price": "81.92",
      "title": "Suikaen: Chasen Matcha Whisk, Laughter (Purple Emi, 笑)",
      "url": "https://yunomi.life/products/suikaen-chasen-matcha-whisk-laughter-purple-emi"
     },
     "7506849562729": {
      "available_variants": [],
-     "price": "81.87",
+     "price": "81.92",
      "title": "Suikaen Tanimura Yasaburo: Shiratake White Bamboo Chasen Matcha Whisk 100-prong 白竹茶筌 百本",
      "url": "https://yunomi.life/products/suikaen-tanimura-yasaburo-shiratake-white-bamboo-chasen-matcha-whisk-100-prong"
     },
     "7734850781289": {
      "available_variants": [],
-     "price": "81.87",
+     "price": "81.92",
      "title": "Suikaen: Chasen Matcha Whisk, Laughter (Light Green Emi, 笑)",
      "url": "https://yunomi.life/products/suikaen-chasen-matcha-whisk-laughter-light-green-emi"
     }
@@ -1629,7 +1903,7 @@
    "url": "https://yunomi.life"
   },
   "tokichi": {
-   "checked_at": "2026-12-14T11:15:35Z",
+   "checked_at": "2026-12-15T11:26:17Z",
    "currency": "JPY",
    "items": {
     "7977312485589": {
@@ -1911,7 +2185,7 @@
    "url": "https://tokichi.jp"
   },
   "yamamasa": {
-   "checked_at": "2026-12-14T11:15:23Z",
+   "checked_at": "2026-12-15T11:26:05Z",
    "currency": "JPY",
    "items": {
     "6882204811432": {
@@ -2412,7 +2686,7 @@
    "url": "https://yamamasa-koyamaen.com"
   },
   "yamamasa-sazen": {
-   "checked_at": "2026-12-14T11:15:27Z",
+   "checked_at": "2026-12-15T11:26:08Z",
    "currency": "",
    "items": {
     "816": {
@@ -2506,9 +2780,7 @@
      "url": "https://www.sazentea.com/en/products/p821-matcha-senjin-no-mukashi.html"
     },
     "822": {
-     "available_variants": [
-      "$33.48 / 30 g CAN"
-     ],
+     "available_variants": [],
      "price": "",
      "title": "Matcha Shikibu no Mukashi",
      "url": "https://www.sazentea.com/en/products/p822-matcha-shikibu-no-mukashi.html"
@@ -2530,9 +2802,7 @@
      "url": "https://www.sazentea.com/en/products/p824-matcha-yomo-no-kaori.html"
     },
     "826": {
-     "available_variants": [
-      "$14.04 / 30 g CAN"
-     ],
+     "available_variants": [],
      "price": "",
      "title": "Matcha Matsukaze",
      "url": "https://www.sazentea.com/en/products/p826-matcha-matsukaze.html"
