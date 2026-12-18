@@ -1,9 +1,9 @@
 {
- "checked_at": "2026-12-18T21:07:06Z",
+ "checked_at": "2026-12-18T21:09:15Z",
  "consecutive_failures": {
-  "Kanbayashi Shunsho (via Sazen Tea)": 4,
-  "Marukyu Koyamaen (via Sazen Tea)": 4,
-  "Yamamasa Koyamaen (via Sazen Tea)": 4
+  "Kanbayashi Shunsho (via Sazen Tea)": 5,
+  "Marukyu Koyamaen (via Sazen Tea)": 5,
+  "Yamamasa Koyamaen (via Sazen Tea)": 5
  },
  "history": [
   {
@@ -225,7 +225,7 @@
  ],
  "stores": {
   "horii": {
-   "checked_at": "2026-12-18T21:06:38Z",
+   "checked_at": "2026-12-18T21:08:47Z",
    "currency": "JPY",
    "items": {
     "7061885583497": {
@@ -359,7 +359,7 @@
    "url": "https://horiishichimeien.com"
   },
   "hoshino-japaneseselect": {
-   "checked_at": "2026-12-18T21:07:00Z",
+   "checked_at": "2026-12-18T21:09:08Z",
    "currency": "USD",
    "items": {
     "8731918270721": {
@@ -409,7 +409,7 @@
    "url": "https://japaneseselect.com"
   },
   "ippodo-global": {
-   "checked_at": "2026-12-18T21:06:31Z",
+   "checked_at": "2026-12-18T21:08:40Z",
    "currency": "JPY",
    "items": {
     "15437267632279": {
@@ -585,7 +585,7 @@
    "url": "https://global.ippodo-tea.co.jp"
   },
   "ippodo-us": {
-   "checked_at": "2026-12-18T21:06:34Z",
+   "checked_at": "2026-12-18T21:08:43Z",
    "currency": "USD",
    "items": {
     "11479995783": {
@@ -1186,7 +1186,7 @@
    "url": "https://www.sazentea.com/en/products/c114-kanbayashi-shunsho-matcha"
   },
   "kettl": {
-   "checked_at": "2026-12-18T21:07:05Z",
+   "checked_at": "2026-12-18T21:09:13Z",
    "currency": "USD",
    "items": {
     "10322944852218": {
@@ -1809,7 +1809,7 @@
    "url": "https://www.sazentea.com/en/products/c24-marukyu-koyamaen-matcha"
   },
   "suikaen-slowpour": {
-   "checked_at": "2026-12-18T21:06:56Z",
+   "checked_at": "2026-12-18T21:09:05Z",
    "currency": "USD",
    "items": {
     "6921211641921": {
@@ -1825,7 +1825,7 @@
    "url": "https://slowpoursupply.co"
   },
   "suikaen-yunomi": {
-   "checked_at": "2026-12-18T21:06:51Z",
+   "checked_at": "2026-12-18T21:09:00Z",
    "currency": "JPY",
    "items": {
     "15487671468137": {
@@ -1961,7 +1961,7 @@
    "url": "https://yunomi.life"
   },
   "tokichi": {
-   "checked_at": "2026-12-18T21:06:48Z",
+   "checked_at": "2026-12-18T21:08:56Z",
    "currency": "JPY",
    "items": {
     "7977312485589": {
@@ -2243,7 +2243,7 @@
    "url": "https://tokichi.jp"
   },
   "yamamasa": {
-   "checked_at": "2026-12-18T21:06:42Z",
+   "checked_at": "2026-12-18T21:08:50Z",
    "currency": "JPY",
    "items": {
     "6882204811432": {
