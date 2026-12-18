@@ -1,9 +1,9 @@
 {
- "checked_at": "2026-12-18T21:04:58Z",
+ "checked_at": "2026-12-18T21:07:06Z",
  "consecutive_failures": {
-  "Kanbayashi Shunsho (via Sazen Tea)": 3,
-  "Marukyu Koyamaen (via Sazen Tea)": 3,
-  "Yamamasa Koyamaen (via Sazen Tea)": 3
+  "Kanbayashi Shunsho (via Sazen Tea)": 4,
+  "Marukyu Koyamaen (via Sazen Tea)": 4,
+  "Yamamasa Koyamaen (via Sazen Tea)": 4
  },
  "history": [
   {
@@ -225,7 +225,7 @@
  ],
  "stores": {
   "horii": {
-   "checked_at": "2026-12-18T21:04:30Z",
+   "checked_at": "2026-12-18T21:06:38Z",
    "currency": "JPY",
    "items": {
     "7061885583497": {
@@ -359,7 +359,7 @@
    "url": "https://horiishichimeien.com"
   },
   "hoshino-japaneseselect": {
-   "checked_at": "2026-12-18T21:04:51Z",
+   "checked_at": "2026-12-18T21:07:00Z",
    "currency": "USD",
    "items": {
     "8731918270721": {
@@ -409,7 +409,7 @@
    "url": "https://japaneseselect.com"
   },
   "ippodo-global": {
-   "checked_at": "2026-12-18T21:04:23Z",
+   "checked_at": "2026-12-18T21:06:31Z",
    "currency": "JPY",
    "items": {
     "15437267632279": {
@@ -585,7 +585,7 @@
    "url": "https://global.ippodo-tea.co.jp"
   },
   "ippodo-us": {
-   "checked_at": "2026-12-18T21:04:26Z",
+   "checked_at": "2026-12-18T21:06:34Z",
    "currency": "USD",
    "items": {
     "11479995783": {
@@ -1186,7 +1186,7 @@
    "url": "https://www.sazentea.com/en/products/c114-kanbayashi-shunsho-matcha"
   },
   "kettl": {
-   "checked_at": "2026-12-18T21:04:56Z",
+   "checked_at": "2026-12-18T21:07:05Z",
    "currency": "USD",
    "items": {
     "10322944852218": {
@@ -1809,7 +1809,7 @@
    "url": "https://www.sazentea.com/en/products/c24-marukyu-koyamaen-matcha"
   },
   "suikaen-slowpour": {
-   "checked_at": "2026-12-18T21:04:48Z",
+   "checked_at": "2026-12-18T21:06:56Z",
    "currency": "USD",
    "items": {
     "6921211641921": {
@@ -1825,72 +1825,72 @@
    "url": "https://slowpoursupply.co"
   },
   "suikaen-yunomi": {
-   "checked_at": "2026-12-18T21:04:43Z",
+   "checked_at": "2026-12-18T21:06:51Z",
    "currency": "JPY",
    "items": {
     "15487671468137": {
      "available_variants": [],
-     "price": "126.18",
+     "price": "126.05",
      "title": "[SOLD OUT] Suikaen: Chasen Matcha Whisk -MononofuTsubaki- 武士椿",
      "url": "https://yunomi.life/products/suikaen-chasen-matcha-whisk-mononofutsubaki"
     },
     "6873279463529": {
      "available_variants": [],
-     "price": "100.95",
+     "price": "100.84",
      "title": "Suikaen Tanimura Yasaburo: Shiratake White Bamboo Shin Chasen Matcha Whisk 白竹茶筌 真",
      "url": "https://yunomi.life/products/suikaen-shiratake-white-bamboo-shin-matcha-whisk"
     },
     "6876460089449": {
      "available_variants": [],
-     "price": "239.74",
+     "price": "239.49",
      "title": "Suikaen Tanimura Yasaburo: Susudake Smoked Bamboo Shin Chasen Matcha Whisk 煤竹茶筌 真",
      "url": "https://yunomi.life/products/suikaen-susudake-smoked-bamboo-shin-matcha-whisk"
     },
     "6876461760617": {
      "available_variants": [],
-     "price": "69.40",
+     "price": "69.33",
      "title": "Suikaen Tanimura Yasaburo: Shichiku Purple Bamboo Shin Chasen Matcha Whisk 紫竹茶筌 真",
      "url": "https://yunomi.life/products/suikaen-shichiku-purple-bamboo-shin-matcha-whisk"
     },
     "6876464414825": {
      "available_variants": [],
-     "price": "100.95",
+     "price": "100.84",
      "title": "Suikaen Tanimura Yasaburo: Seven Colored Chasen Shin Matcha Whisk 七色茶筌",
      "url": "https://yunomi.life/products/suikaen-seven-colored-chasen-matcha-whisk"
     },
     "6876497281129": {
      "available_variants": [],
-     "price": "100.95",
+     "price": "100.84",
      "title": "Suikaen: Chasen Matcha Whisk, Rainbow (Niji, 虹)",
      "url": "https://yunomi.life/products/suikaen-chasen-matcha-whisk-rainbow-niji"
     },
     "6876499673193": {
      "available_variants": [],
-     "price": "100.95",
+     "price": "100.84",
      "title": "Suikaen: Chasen Matcha Whisk Yui, 結",
      "url": "https://yunomi.life/products/suikaen-chasen-matcha-whisk-knot-yui"
     },
     "6876507144297": {
      "available_variants": [],
-     "price": "82.02",
+     "price": "81.93",
      "title": "Suikaen: Chasen Matcha Whisk, Laughter (Blue Emi, 笑)",
      "url": "https://yunomi.life/products/suikaen-chasen-matcha-whisk-laughter-emi"
     },
     "6876510191721": {
      "available_variants": [],
-     "price": "88.33",
+     "price": "88.23",
      "title": "Suikaen: Chasen Matcha Whisk, Refreshing (Ryo, 涼)",
      "url": "https://yunomi.life/products/suikaen-chasen-matcha-whisk-refreshing-ryo"
     },
     "6876510519401": {
      "available_variants": [],
-     "price": "119.87",
+     "price": "119.74",
      "title": "Suikaen Tanimura Yasaburo: Chasen Matcha Whisk, Niji Tsubaki (虹椿)",
      "url": "https://yunomi.life/products/suikaen-tanimura-yasuburo-chasen-matcha-whisk-niji-tsubaki"
     },
     "6876511240297": {
      "available_variants": [],
-     "price": "20.82",
+     "price": "20.80",
      "title": "Suikaen Tanimura Yasaburo: Shiratake Chashaku, Japanese White Bamboo Tea Scoop 白竹茶杓",
      "url": "https://yunomi.life/products/suikaen-shiratake-chashaku-white-bamboo-tea-scoop"
     },
@@ -1898,19 +1898,19 @@
      "available_variants": [
       "in stock"
      ],
-     "price": "79.49",
+     "price": "79.41",
      "title": "Suikaen Tanimura Yasaburo: Susudake Chashaku, Japanese Dark Bamboo Tea Scoop 煤竹茶杓",
      "url": "https://yunomi.life/products/suikaen-susudake-chashaku-japanese-dark-bamboo-tea-scoop"
     },
     "6876517531753": {
      "available_variants": [],
-     "price": "276.34–302.20",
+     "price": "276.04–301.88",
      "title": "Suikaen: Crystal Series (Katakuchi Chawan Glass Matcha Bowl with Spout )",
      "url": "https://yunomi.life/products/suikaen-katakuchi-chawan-glass-matcha-bowl-with-spout"
     },
     "6876527788137": {
      "available_variants": [],
-     "price": "157.73",
+     "price": "157.56",
      "title": "Suikaen: Glass Chasen Holder, Bamboo Whisk Stand (Misao, 操)",
      "url": "https://yunomi.life/products/suikaen-glass-chasen-holder-bamboo-whisk-stand-misao"
     },
@@ -1918,7 +1918,7 @@
      "available_variants": [
       "in stock"
      ],
-     "price": "82.02",
+     "price": "81.93",
      "title": "Suikaen Tanimura Yasaburo: Shiratake White Bamboo Kazuho Chasen Matcha Whisk 白竹茶筌 数穂",
      "url": "https://yunomi.life/products/suikaen-tanimura-yasuburo-shiratake-white-bamboo-kazuho-chasen-matcha-whisk"
     },
@@ -1926,7 +1926,7 @@
      "available_variants": [
       "in stock"
      ],
-     "price": "88.33",
+     "price": "88.23",
      "title": "Suikaen Tanimura Yasaburo: Shiratake White Bamboo Chasen Matcha Whisk 80-prong 白竹茶筌 八十本",
      "url": "https://yunomi.life/products/suikaen-tanimura-yasuburo-shiratake-white-bamboo-chasen-matcha-whisk-80-prong"
     },
@@ -1934,25 +1934,25 @@
      "available_variants": [
       "Whisk only (next restock date unknown)"
      ],
-     "price": "107.25–124.92",
+     "price": "107.14–124.79",
      "title": "Suikaen: Chasen Matcha Whisk, Laughter (Pink Emi, 笑)",
      "url": "https://yunomi.life/products/suikaen-chasen-matcha-whisk-laughter-pink-emi"
     },
     "7506847858793": {
      "available_variants": [],
-     "price": "82.02",
+     "price": "81.93",
      "title": "Suikaen: Chasen Matcha Whisk, Laughter (Purple Emi, 笑)",
      "url": "https://yunomi.life/products/suikaen-chasen-matcha-whisk-laughter-purple-emi"
     },
     "7506849562729": {
      "available_variants": [],
-     "price": "82.02",
+     "price": "81.93",
      "title": "Suikaen Tanimura Yasaburo: Shiratake White Bamboo Chasen Matcha Whisk 100-prong 白竹茶筌 百本",
      "url": "https://yunomi.life/products/suikaen-tanimura-yasaburo-shiratake-white-bamboo-chasen-matcha-whisk-100-prong"
     },
     "7734850781289": {
      "available_variants": [],
-     "price": "82.02",
+     "price": "81.93",
      "title": "Suikaen: Chasen Matcha Whisk, Laughter (Light Green Emi, 笑)",
      "url": "https://yunomi.life/products/suikaen-chasen-matcha-whisk-laughter-light-green-emi"
     }
@@ -1961,7 +1961,7 @@
    "url": "https://yunomi.life"
   },
   "tokichi": {
-   "checked_at": "2026-12-18T21:04:39Z",
+   "checked_at": "2026-12-18T21:06:48Z",
    "currency": "JPY",
    "items": {
     "7977312485589": {
@@ -2243,7 +2243,7 @@
    "url": "https://tokichi.jp"
   },
   "yamamasa": {
-   "checked_at": "2026-12-18T21:04:33Z",
+   "checked_at": "2026-12-18T21:06:42Z",
    "currency": "JPY",
    "items": {
     "6882204811432": {
