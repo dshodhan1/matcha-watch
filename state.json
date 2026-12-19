@@ -1,7 +1,17 @@
 {
- "checked_at": "2026-12-19T05:48:16Z",
- "consecutive_failures": {},
+ "checked_at": "2026-12-19T07:00:06Z",
+ "failing": {},
  "history": [
+  {
+   "at": "2026-12-19T07:00:06Z",
+   "new": false,
+   "store": "Kettl",
+   "title": "Uji Homare Matcha",
+   "url": "https://kettl.co/products/uji-homare-matcha",
+   "variants": [
+    "1kg"
+   ]
+  },
   {
    "at": "2026-12-18T21:00:41Z",
    "new": false,
@@ -221,7 +231,7 @@
  ],
  "stores": {
   "horii": {
-   "checked_at": "2026-12-19T05:47:39Z",
+   "checked_at": "2026-12-19T06:59:27Z",
    "currency": "JPY",
    "items": {
     "7061885583497": {
@@ -355,48 +365,48 @@
    "url": "https://horiishichimeien.com"
   },
   "hoshino-japaneseselect": {
-   "checked_at": "2026-12-19T05:48:10Z",
+   "checked_at": "2026-12-19T06:59:58Z",
    "currency": "USD",
    "items": {
     "8731918270721": {
      "available_variants": [],
-     "price": "40.00",
+     "price": "59.00",
      "title": "Matcha green tea powder ceremonial grade Hoshino-Seichaen「HOSHI-NO-TSUYU」20 gram",
      "url": "https://japaneseselect.com/products/matcha-green-tea-powder-ceremonial-grade-hoshino-seichaen-hoshi-no-tsuyu-20-gram"
     },
     "8731918631169": {
      "available_variants": [],
-     "price": "90.00",
+     "price": "133.00",
      "title": "Matcha green tea powder Culinary grade Hoshino-Seichaen「MOKUREN」 100g pack",
      "url": "https://japaneseselect.com/products/matcha-green-tea-powder-culinary-grade-hoshino-seichaen-mokuren-100g-pack"
     },
     "8731930362113": {
      "available_variants": [],
-     "price": "35.00",
+     "price": "52.00",
      "title": "Matcha green tea powder ceremonial grade Hoshino-Seichaen「YAME-NO-TSUYU」20 g",
      "url": "https://japaneseselect.com/products/matcha-green-tea-powder-ceremonial-grade-hoshino-seichaen-yame-no-tsuyu-20-g"
     },
     "8732321448193": {
      "available_variants": [],
-     "price": "25.00",
+     "price": "37.00",
      "title": "Matcha green tea powder ceremonial grade Hoshino-Seichaen「YAME-NO-HANA」20 gram",
      "url": "https://japaneseselect.com/products/matcha-green-tea-powder-ceremonial-grade-hoshino-seichaen-yame-no-hana-20-gram"
     },
     "8732323119361": {
      "available_variants": [],
-     "price": "35.00",
+     "price": "52.00",
      "title": "Yame Hoshino-Seichaen Matcha Stick 1.5g × 9 Sticks",
      "url": "https://japaneseselect.com/products/yame-hoshino-seichaen-matcha-stick-1-5g-9-sticks"
     },
     "8732324430081": {
      "available_variants": [],
-     "price": "70.00",
+     "price": "103.00",
      "title": "Yame Hoshino-Seichaen Matcha · Yamabuki 100g Bag",
      "url": "https://japaneseselect.com/products/yame-hoshino-seichaen-matcha-yamabuki-100g-bag"
     },
     "8732324856065": {
      "available_variants": [],
-     "price": "49.00",
+     "price": "73.00",
      "title": "Yame Hoshino-Seichaen Matcha · Kodemari 100g Bag",
      "url": "https://japaneseselect.com/products/yame-hoshino-seichaen-matcha-kodemari-100g-bag"
     }
@@ -405,7 +415,7 @@
    "url": "https://japaneseselect.com"
   },
   "ippodo-global": {
-   "checked_at": "2026-12-19T05:47:29Z",
+   "checked_at": "2026-12-19T06:59:17Z",
    "currency": "JPY",
    "items": {
     "15437267632279": {
@@ -581,14 +591,14 @@
    "url": "https://global.ippodo-tea.co.jp"
   },
   "ippodo-us": {
-   "checked_at": "2026-12-19T05:47:33Z",
+   "checked_at": "2026-12-19T06:59:20Z",
    "currency": "USD",
    "items": {
     "11479995783": {
      "available_variants": [
       "in stock"
      ],
-     "price": "20.00",
+     "price": "30.00",
      "title": "Uji‑Shimizu Sweetened Matcha (12 Sticks)",
      "url": "https://ippodotea.com/products/uji-shimizu-sticks"
     },
@@ -596,7 +606,7 @@
      "available_variants": [
       "in stock"
      ],
-     "price": "36.00",
+     "price": "53.00",
      "title": "Shokei - New Year's Matcha 2027 (20g Box)",
      "url": "https://ippodotea.com/products/new-years-matcha-2027-shokei-20g-box"
     },
@@ -604,13 +614,13 @@
      "available_variants": [
       "in stock"
      ],
-     "price": "48.00",
+     "price": "71.00",
      "title": "Matsu - New Year's Matcha 2027 (20g Box)",
      "url": "https://ippodotea.com/products/new-years-matcha-2027-matsu-no-kotobuki-20g-box"
     },
     "15479600120037": {
      "available_variants": [],
-     "price": "183.00",
+     "price": "268.00",
      "title": "Matcha Box Set 2026 – Basic",
      "url": "https://ippodotea.com/products/matcha-box-set-2026-basic"
     },
@@ -618,7 +628,7 @@
      "available_variants": [
       "in stock"
      ],
-     "price": "67.00",
+     "price": "99.00",
      "title": "Seiun Matcha (40g Can)",
      "url": "https://ippodotea.com/products/seiun"
     },
@@ -626,19 +636,19 @@
      "available_variants": [
       "in stock"
      ],
-     "price": "32.00",
+     "price": "47.00",
      "title": "Tea Strainer (Chakoshi)",
      "url": "https://ippodotea.com/products/tea-strainer-chakoshi"
     },
     "1982217388086": {
      "available_variants": [],
-     "price": "28.00",
+     "price": "41.00",
      "title": "Nodoka (20g Box)",
      "url": "https://ippodotea.com/products/nodoka-special-spring-matcha"
     },
     "1982217617462": {
      "available_variants": [],
-     "price": "53.00",
+     "price": "78.00",
      "title": "Premium Select Matcha (20g Can)",
      "url": "https://ippodotea.com/products/premium-select-matcha"
     },
@@ -646,19 +656,19 @@
      "available_variants": [
       "in stock"
      ],
-     "price": "64.00",
+     "price": "94.00",
      "title": "Kuon (Eternity) (20g Can)",
      "url": "https://ippodotea.com/products/kuon-eternity"
     },
     "2233179930678": {
      "available_variants": [],
-     "price": "28.00",
+     "price": "41.00",
      "title": "Tsukikage Matcha (20g Box)",
      "url": "https://ippodotea.com/products/tsukikage-special-autumn-matcha"
     },
     "4319519572022": {
      "available_variants": [],
-     "price": "20.00",
+     "price": "30.00",
      "title": "Organic Matcha (20g Can)",
      "url": "https://ippodotea.com/products/organic-matcha"
     },
@@ -666,7 +676,7 @@
      "available_variants": [
       "in stock"
      ],
-     "price": "81.00",
+     "price": "119.00",
      "title": "Ikuyo Matcha (100g Bag)",
      "url": "https://ippodotea.com/products/ikuyo-100"
     },
@@ -674,7 +684,7 @@
      "available_variants": [
       "in stock"
      ],
-     "price": "23.00",
+     "price": "34.00",
      "title": "Matcha To-Go Packets (10 × 2g)",
      "url": "https://ippodotea.com/products/matcha-to-go-packets"
     },
@@ -682,13 +692,13 @@
      "available_variants": [
       "in stock"
      ],
-     "price": "104.00",
+     "price": "153.00",
      "title": "Kanza Matcha (20g Can)",
      "url": "https://ippodotea.com/products/kanza"
     },
     "7715418931429": {
      "available_variants": [],
-     "price": "40.00",
+     "price": "59.00",
      "title": "Premium Organic Matcha (20g Can)",
      "url": "https://ippodotea.com/products/premium-organic-matcha"
     },
@@ -696,7 +706,7 @@
      "available_variants": [
       "in stock"
      ],
-     "price": "119.00",
+     "price": "175.00",
      "title": "Sayaka Matcha (100g Bag)",
      "url": "https://ippodotea.com/products/sayaka-100g"
     },
@@ -704,7 +714,7 @@
      "available_variants": [
       "in stock"
      ],
-     "price": "50.00",
+     "price": "74.00",
      "title": "Sayaka Matcha (40g Can)",
      "url": "https://ippodotea.com/products/sayaka-no-mukashi"
     },
@@ -712,7 +722,7 @@
      "available_variants": [
       "in stock"
      ],
-     "price": "82.00",
+     "price": "121.00",
      "title": "Ummon Matcha (40g Can)",
      "url": "https://ippodotea.com/products/ummon-no-mukashi-40g"
     },
@@ -720,7 +730,7 @@
      "available_variants": [
       "in stock"
      ],
-     "price": "49.00",
+     "price": "72.00",
      "title": "Sayaka Matcha (40g Bag)",
      "url": "https://ippodotea.com/products/sayaka-40g-bag"
     },
@@ -728,7 +738,7 @@
      "available_variants": [
       "in stock"
      ],
-     "price": "81.00",
+     "price": "119.00",
      "title": "Ummon Matcha (40g Bag)",
      "url": "https://ippodotea.com/products/ummon-40g-bag"
     },
@@ -736,7 +746,7 @@
      "available_variants": [
       "in stock"
      ],
-     "price": "11.00",
+     "price": "17.00",
      "title": "Wakaki Matcha (20g Box)",
      "url": "https://ippodotea.com/products/wakaki-20g-box"
     },
@@ -744,7 +754,7 @@
      "available_variants": [
       "in stock"
      ],
-     "price": "17.00",
+     "price": "25.00",
      "title": "Ikuyo Matcha (20g Box)",
      "url": "https://ippodotea.com/products/ikuyo-20"
     },
@@ -752,7 +762,7 @@
      "available_variants": [
       "in stock"
      ],
-     "price": "22.00",
+     "price": "33.00",
      "title": "Kan Matcha (20g Box)",
      "url": "https://ippodotea.com/products/kan-20"
     },
@@ -760,7 +770,7 @@
      "available_variants": [
       "in stock"
      ],
-     "price": "28.00",
+     "price": "41.00",
      "title": "Uji‑Shimizu Sweetened Matcha (400g Bag)",
      "url": "https://ippodotea.com/products/uji-shimizu-400g-bag"
     }
@@ -769,7 +779,7 @@
    "url": "https://ippodotea.com"
   },
   "kanbayashi-sazen": {
-   "checked_at": "2026-12-19T05:47:49Z",
+   "checked_at": "2026-12-19T06:59:36Z",
    "currency": "",
    "items": {
     "1590": {
@@ -1181,26 +1191,26 @@
    "url": "https://www.sazentea.com/en/products/c114-kanbayashi-shunsho-matcha"
   },
   "kettl": {
-   "checked_at": "2026-12-19T05:48:15Z",
+   "checked_at": "2026-12-19T07:00:05Z",
    "currency": "USD",
    "items": {
     "10322944852218": {
      "available_variants": [
       "100g"
      ],
-     "price": "75.00",
+     "price": "110.00",
      "title": "Asanoka Organic Matcha",
      "url": "https://kettl.co/products/asanoka-organic-matcha"
     },
     "15403553521914": {
      "available_variants": [],
-     "price": "40.00",
+     "price": "59.00",
      "title": "Ryogochi Okumidori Matcha",
      "url": "https://kettl.co/products/ryogochi-okumidori-matcha"
     },
     "2395703345212": {
      "available_variants": [],
-     "price": "26.00",
+     "price": "42.00",
      "title": "Soukou Matcha",
      "url": "https://kettl.co/products/soukou-matcha"
     },
@@ -1208,7 +1218,7 @@
      "available_variants": [
       "20g"
      ],
-     "price": "85.00",
+     "price": "161.00",
      "title": "Gokasho Organic Saemidori Matcha",
      "url": "https://kettl.co/products/saemidori-matcha-saemidorimo-cha"
     },
@@ -1216,7 +1226,7 @@
      "available_variants": [
       "20g"
      ],
-     "price": "70.00",
+     "price": "140.00",
      "title": "Shirakawa Samidori Matcha",
      "url": "https://kettl.co/products/shirakawa-samidori-matcha-samidorimo-cha"
     },
@@ -1224,62 +1234,37 @@
      "available_variants": [
       "20g"
      ],
-     "price": "90.00",
+     "price": "168.00",
      "title": "Gokasho Organic Uji Hikari Matcha",
      "url": "https://kettl.co/products/uji-hikari-matcha"
     },
-    "4478542446652": {
-     "available_variants": [
-      "12pcs",
-      "100pcs"
-     ],
-     "price": "18.00–125.00",
-     "title": "Genmaimatcha Tea Bags",
-     "url": "https://kettl.co/products/genmaimatcha-tea-bags"
-    },
-    "4478872420412": {
-     "available_variants": [
-      "Plain"
-     ],
-     "price": "12.00",
-     "title": "Matcha Chocolate",
-     "url": "https://kettl.co/products/kettl-matcha-chocolate"
-    },
-    "4478880120892": {
-     "available_variants": [],
-     "price": "13.00",
-     "title": "Matcha Chocolate with Roasted Soba Crunch",
-     "url": "https://kettl.co/products/matcha-chocolate-with-sobaa-crunch"
-    },
     "4478900371516": {
-     "available_variants": [
-      "20g"
-     ],
-     "price": "38.00",
+     "available_variants": [],
+     "price": "59.00",
      "title": "Shinme Matcha",
      "url": "https://kettl.co/products/shinme-matcha"
     },
     "4478900535356": {
      "available_variants": [],
-     "price": "65.00",
+     "price": "154.00",
      "title": "Shirakawa Asahi Matcha",
      "url": "https://kettl.co/products/shirakawa-asahi-matcha"
     },
     "4483923738684": {
      "available_variants": [],
-     "price": "72.00",
+     "price": "107.00",
      "title": "Shirakawa Gokou Matcha",
      "url": "https://kettl.co/products/shirakawa-goukou-matcha"
     },
     "4559692070972": {
      "available_variants": [],
-     "price": "36.00",
+     "price": "56.00",
      "title": "Hanaka Matcha",
      "url": "https://kettl.co/products/hanaka-matcha"
     },
     "4572772106300": {
      "available_variants": [],
-     "price": "65.00–600.00",
+     "price": "97.00–853.00",
      "title": "Hukuju Matcha",
      "url": "https://kettl.co/products/hukuju-matcha"
     },
@@ -1287,67 +1272,39 @@
      "available_variants": [
       "20g"
      ],
-     "price": "70.00",
+     "price": "126.00",
      "title": "Gokasho Organic Samidori Matcha",
      "url": "https://kettl.co/products/organic-samidori-matcha-20g-有機さみどり"
-    },
-    "7974633603322": {
-     "available_variants": [],
-     "price": "18.00",
-     "title": "Genmaimatcha Tea Bags Box",
-     "url": "https://kettl.co/products/genmaimatcha-tea-bags-box"
     },
     "8075699716346": {
      "available_variants": [
       "100g",
       "1KG"
      ],
-     "price": "95.00–900.00",
+     "price": "140.00–1318.00",
      "title": "Shirakawa Legacy Matcha Blend",
      "url": "https://kettl.co/products/shirakawa-legacy-matcha-blend"
     },
-    "8098076786938": {
-     "available_variants": [
-      "20g"
-     ],
-     "price": "52.00",
-     "title": "Hibiki Matcha",
-     "url": "https://kettl.co/products/hibiki-matcha"
-    },
     "8098085110010": {
      "available_variants": [],
-     "price": "80.00",
+     "price": "118.00",
      "title": "Kiwami Matcha",
      "url": "https://kettl.co/products/kiwami-matcha"
-    },
-    "8098123874554": {
-     "available_variants": [
-      "Pack of 6"
-     ],
-     "price": "64.80",
-     "title": "Kettl Matcha Chocolate - 6 Pack",
-     "url": "https://kettl.co/products/kettl-matcha-chocolate-6-pack"
     },
     "8098143666426": {
      "available_variants": [
       "20g"
      ],
-     "price": "52.00",
+     "price": "79.00",
      "title": "Kohata Matcha",
      "url": "https://kettl.co/products/kohata-matcha-20g"
-    },
-    "8098147500282": {
-     "available_variants": [],
-     "price": "70.20",
-     "title": "Matcha Chocolate with Roasted Soba Crunch - 6 Pack",
-     "url": "https://kettl.co/products/matcha-chocolate-with-roasted-soba-crunch-6-pack"
     },
     "8098156609786": {
      "available_variants": [
       "100g",
       "1kg"
      ],
-     "price": "20.00–150.00",
+     "price": "30.00–220.00",
      "title": "Uji Genmaimatcha",
      "url": "https://kettl.co/products/uji-genmaimatcha"
     },
@@ -1355,64 +1312,58 @@
      "available_variants": [
       "20g"
      ],
-     "price": "90.00",
+     "price": "133.00",
      "title": "Chikka Matcha",
      "url": "https://kettl.co/products/chikka-matcha"
     },
     "8583541227770": {
      "available_variants": [],
-     "price": "105.00",
+     "price": "154.00",
      "title": "Fuujun Matcha",
      "url": "https://kettl.co/products/fuujun-matcha"
     },
     "8667352629498": {
      "available_variants": [],
-     "price": "45.00",
+     "price": "66.00",
      "title": "Kiyona Matcha",
      "url": "https://kettl.co/products/kiyona-matcha"
     },
     "8668437643514": {
-     "available_variants": [
-      "1kg"
-     ],
-     "price": "425.00",
+     "available_variants": [],
+     "price": "623.00",
      "title": "Satsuma Matcha",
      "url": "https://kettl.co/products/satsuma-matcha"
     },
     "8710842843386": {
      "available_variants": [],
-     "price": "32.00",
+     "price": "51.00",
      "title": "Seisho Matcha",
      "url": "https://kettl.co/products/seisho-matcha"
     },
     "8771784769786": {
      "available_variants": [
-      "100g"
+      "100g",
+      "1kg"
      ],
-     "price": "85.00–600.00",
+     "price": "126.00–853.00",
      "title": "Uji Homare Matcha",
      "url": "https://kettl.co/products/uji-homare-matcha"
     },
     "8794722369786": {
-     "available_variants": [
-      "100g",
-      "1kg"
-     ],
-     "price": "65.00–450.00",
+     "available_variants": [],
+     "price": "96.00–659.00",
      "title": "Ryokuan Matcha",
      "url": "https://kettl.co/products/ryokuan-matcha"
     },
     "8843622154490": {
-     "available_variants": [
-      "20g"
-     ],
-     "price": "38.00",
+     "available_variants": [],
+     "price": "59.00",
      "title": "Satsuma Organic Tsuyuhikari Matcha",
      "url": "https://kettl.co/products/satsuma-organic-tsuyuhikari-matcha"
     },
     "8919685759226": {
      "available_variants": [],
-     "price": "40.00",
+     "price": "62.00",
      "title": "Satsuma Organic Saemidori Matcha",
      "url": "https://kettl.co/products/satsuma-organic-saemidori-matcha"
     },
@@ -1421,13 +1372,13 @@
       "100g",
       "1kg"
      ],
-     "price": "45.00–650.00",
+     "price": "69.00–923.00",
      "title": "Suiteki Matcha",
      "url": "https://kettl.co/products/suiteki-matcha-100g"
     },
     "8929658634490": {
      "available_variants": [],
-     "price": "38.00",
+     "price": "59.00",
      "title": "Shibushi Organic Tokujou Matcha",
      "url": "https://kettl.co/products/shibushi-organic-tokujou-matcha"
     },
@@ -1435,39 +1386,37 @@
      "available_variants": [
       "40g"
      ],
-     "price": "45.00–450.00",
+     "price": "69.00–659.00",
      "title": "Tsubaki Matcha",
      "url": "https://kettl.co/products/tsubaki-matcha-2"
     },
     "8938001694970": {
      "available_variants": [],
-     "price": "45.00",
+     "price": "69.00",
      "title": "Shuichiro Sakamoto Organic Seimei Matcha",
      "url": "https://kettl.co/products/shuichiro-sakamoto-organic-seimei-matcha"
     },
     "8938002776314": {
      "available_variants": [],
-     "price": "38.00",
+     "price": "59.00",
      "title": "Shuichiro Sakamoto Organic Saemidori Matcha",
      "url": "https://kettl.co/products/shuichiro-sakamoto-organic-saemidori-matcha"
     },
     "8941630685434": {
-     "available_variants": [
-      "20g"
-     ],
-     "price": "68.00",
+     "available_variants": [],
+     "price": "101.00",
      "title": "Shunka Matcha",
      "url": "https://kettl.co/products/shunka-matcha"
     },
     "8941633929466": {
      "available_variants": [],
-     "price": "48.00",
+     "price": "73.00",
      "title": "Ryokka Matcha",
      "url": "https://kettl.co/products/ryokka-matcha"
     },
     "8949627158778": {
      "available_variants": [],
-     "price": "52.00",
+     "price": "79.00",
      "title": "Tsuji Family Blend Matcha",
      "url": "https://kettl.co/products/tsuji-family-blend-matcha"
     },
@@ -1475,7 +1424,7 @@
      "available_variants": [
       "40g"
      ],
-     "price": "55.00",
+     "price": "83.00",
      "title": "Tsurukage Matcha",
      "url": "https://kettl.co/products/tsurukage-matcha"
     },
@@ -1483,19 +1432,19 @@
      "available_variants": [
       "20g"
      ],
-     "price": "80.00",
+     "price": "118.00",
      "title": "Ousui Matcha",
      "url": "https://kettl.co/products/ousui-matcha"
     },
     "8951551295738": {
      "available_variants": [],
-     "price": "29.00",
+     "price": "59.00",
      "title": "Kogetsu Matcha",
      "url": "https://kettl.co/products/kogetsu-matcha"
     },
     "8951552311546": {
      "available_variants": [],
-     "price": "55.00",
+     "price": "83.00",
      "title": "Kasumi Matcha",
      "url": "https://kettl.co/products/kasumi-matcha"
     },
@@ -1504,7 +1453,7 @@
       "40g",
       "1kg"
      ],
-     "price": "45.00–465.00",
+     "price": "69.00–681.00",
      "title": "Hakusan Matcha",
      "url": "https://kettl.co/products/hakusan-matcha"
     },
@@ -1512,7 +1461,7 @@
      "available_variants": [
       "20g"
      ],
-     "price": "38.00",
+     "price": "59.00",
      "title": "Tsuchiyama Matcha",
      "url": "https://kettl.co/products/tsuchiyama-matcha"
     },
@@ -1520,7 +1469,7 @@
      "available_variants": [
       "40g"
      ],
-     "price": "40.00",
+     "price": "62.00",
      "title": "Shirakawa Midori Matcha",
      "url": "https://kettl.co/products/shirakawa-midori-matcha"
     },
@@ -1528,25 +1477,25 @@
      "available_variants": [
       "40g"
      ],
-     "price": "45.00",
+     "price": "69.00",
      "title": "Shiromatsu Matcha",
      "url": "https://kettl.co/products/shiromatsu-matcha"
     },
     "8956911649018": {
      "available_variants": [],
-     "price": "30.00",
+     "price": "48.00",
      "title": "Shizuka Matcha",
      "url": "https://kettl.co/products/shizuka-matcha"
     },
     "8956944515322": {
      "available_variants": [],
-     "price": "38.00–415.00",
+     "price": "59.00–641.00",
      "title": "Hinata Matcha",
      "url": "https://kettl.co/products/hinata-matcha"
     },
     "8972405866746": {
      "available_variants": [],
-     "price": "48.00",
+     "price": "73.00",
      "title": "Fuyou Matcha",
      "url": "https://kettl.co/products/fuyou-matcha"
     },
@@ -1554,19 +1503,19 @@
      "available_variants": [
       "20g"
      ],
-     "price": "45.00",
+     "price": "66.00",
      "title": "Kouya Matcha",
      "url": "https://kettl.co/products/kouya-matcha"
     },
     "9008287613178": {
      "available_variants": [],
-     "price": "55.00",
+     "price": "83.00",
      "title": "Seion Matcha",
      "url": "https://kettl.co/products/seion-matcha"
     },
     "9022943461626": {
      "available_variants": [],
-     "price": "42.00",
+     "price": "65.00",
      "title": "Wakakusa Matcha",
      "url": "https://kettl.co/products/wakakusa-matcha"
     },
@@ -1574,13 +1523,13 @@
      "available_variants": [
       "20g"
      ],
-     "price": "60.00",
+     "price": "90.00",
      "title": "Tenkuu Matcha",
      "url": "https://kettl.co/products/tenkuu-matcha"
     },
     "9023761121530": {
      "available_variants": [],
-     "price": "40.00",
+     "price": "62.00",
      "title": "Ryogochi Okuyutaka Matcha",
      "url": "https://kettl.co/products/ryogochi-okuyutaka-matcha"
     },
@@ -1588,7 +1537,7 @@
      "available_variants": [
       "20g"
      ],
-     "price": "110.00",
+     "price": "217.00",
      "title": "Gokasho Blended Matcha",
      "url": "https://kettl.co/products/gokasho-blended-matcha"
     },
@@ -1596,7 +1545,7 @@
      "available_variants": [
       "30g"
      ],
-     "price": "45.00",
+     "price": "66.00",
      "title": "Okuju Matcha",
      "url": "https://kettl.co/products/okuju-matcha"
     },
@@ -1604,7 +1553,7 @@
      "available_variants": [
       "1kg"
      ],
-     "price": "35.00–225.00",
+     "price": "52.00–330.00",
      "title": "Shirakawa Houjicha Powder",
      "url": "https://kettl.co/products/shirakawa-houjicha-powder"
     }
@@ -1613,7 +1562,7 @@
    "url": "https://kettl.co"
   },
   "marukyu-sazen": {
-   "checked_at": "2026-12-19T05:47:35Z",
+   "checked_at": "2026-12-19T06:59:23Z",
    "currency": "",
    "items": {
     "1443": {
@@ -1803,14 +1752,14 @@
    "url": "https://www.sazentea.com/en/products/c24-marukyu-koyamaen-matcha"
   },
   "suikaen-slowpour": {
-   "checked_at": "2026-12-19T05:48:06Z",
+   "checked_at": "2026-12-19T06:59:55Z",
    "currency": "USD",
    "items": {
     "6921211641921": {
      "available_variants": [
       "in stock"
      ],
-     "price": "25.00",
+     "price": "36.60",
      "title": "Bamboo Matcha Whisk - 80 Strands Chasen",
      "url": "https://slowpoursupply.co/products/bamboo-matcha-whisk-chasen"
     }
@@ -1819,72 +1768,72 @@
    "url": "https://slowpoursupply.co"
   },
   "suikaen-yunomi": {
-   "checked_at": "2026-12-19T05:48:00Z",
+   "checked_at": "2026-12-19T06:59:48Z",
    "currency": "JPY",
    "items": {
     "15487671468137": {
      "available_variants": [],
-     "price": "126.10",
+     "price": "181.90",
      "title": "[SOLD OUT] Suikaen: Chasen Matcha Whisk -MononofuTsubaki- 武士椿",
      "url": "https://yunomi.life/products/suikaen-chasen-matcha-whisk-mononofutsubaki"
     },
     "6873279463529": {
      "available_variants": [],
-     "price": "100.88",
+     "price": "145.52",
      "title": "Suikaen Tanimura Yasaburo: Shiratake White Bamboo Shin Chasen Matcha Whisk 白竹茶筌 真",
      "url": "https://yunomi.life/products/suikaen-shiratake-white-bamboo-shin-matcha-whisk"
     },
     "6876460089449": {
      "available_variants": [],
-     "price": "239.59",
+     "price": "345.61",
      "title": "Suikaen Tanimura Yasaburo: Susudake Smoked Bamboo Shin Chasen Matcha Whisk 煤竹茶筌 真",
      "url": "https://yunomi.life/products/suikaen-susudake-smoked-bamboo-shin-matcha-whisk"
     },
     "6876461760617": {
      "available_variants": [],
-     "price": "69.35",
+     "price": "100.05",
      "title": "Suikaen Tanimura Yasaburo: Shichiku Purple Bamboo Shin Chasen Matcha Whisk 紫竹茶筌 真",
      "url": "https://yunomi.life/products/suikaen-shichiku-purple-bamboo-shin-matcha-whisk"
     },
     "6876464414825": {
      "available_variants": [],
-     "price": "100.88",
+     "price": "145.52",
      "title": "Suikaen Tanimura Yasaburo: Seven Colored Chasen Shin Matcha Whisk 七色茶筌",
      "url": "https://yunomi.life/products/suikaen-seven-colored-chasen-matcha-whisk"
     },
     "6876497281129": {
      "available_variants": [],
-     "price": "100.88",
+     "price": "145.52",
      "title": "Suikaen: Chasen Matcha Whisk, Rainbow (Niji, 虹)",
      "url": "https://yunomi.life/products/suikaen-chasen-matcha-whisk-rainbow-niji"
     },
     "6876499673193": {
      "available_variants": [],
-     "price": "100.88",
+     "price": "145.52",
      "title": "Suikaen: Chasen Matcha Whisk Yui, 結",
      "url": "https://yunomi.life/products/suikaen-chasen-matcha-whisk-knot-yui"
     },
     "6876507144297": {
      "available_variants": [],
-     "price": "81.96",
+     "price": "118.24",
      "title": "Suikaen: Chasen Matcha Whisk, Laughter (Blue Emi, 笑)",
      "url": "https://yunomi.life/products/suikaen-chasen-matcha-whisk-laughter-emi"
     },
     "6876510191721": {
      "available_variants": [],
-     "price": "88.27",
+     "price": "127.33",
      "title": "Suikaen: Chasen Matcha Whisk, Refreshing (Ryo, 涼)",
      "url": "https://yunomi.life/products/suikaen-chasen-matcha-whisk-refreshing-ryo"
     },
     "6876510519401": {
      "available_variants": [],
-     "price": "119.79",
+     "price": "172.81",
      "title": "Suikaen Tanimura Yasaburo: Chasen Matcha Whisk, Niji Tsubaki (虹椿)",
      "url": "https://yunomi.life/products/suikaen-tanimura-yasuburo-chasen-matcha-whisk-niji-tsubaki"
     },
     "6876511240297": {
      "available_variants": [],
-     "price": "20.81",
+     "price": "30.01",
      "title": "Suikaen Tanimura Yasaburo: Shiratake Chashaku, Japanese White Bamboo Tea Scoop 白竹茶杓",
      "url": "https://yunomi.life/products/suikaen-shiratake-chashaku-white-bamboo-tea-scoop"
     },
@@ -1892,19 +1841,19 @@
      "available_variants": [
       "in stock"
      ],
-     "price": "79.44",
+     "price": "114.60",
      "title": "Suikaen Tanimura Yasaburo: Susudake Chashaku, Japanese Dark Bamboo Tea Scoop 煤竹茶杓",
      "url": "https://yunomi.life/products/suikaen-susudake-chashaku-japanese-dark-bamboo-tea-scoop"
     },
     "6876517531753": {
      "available_variants": [],
-     "price": "276.16–302.01",
+     "price": "398.37–435.66",
      "title": "Suikaen: Crystal Series (Katakuchi Chawan Glass Matcha Bowl with Spout )",
      "url": "https://yunomi.life/products/suikaen-katakuchi-chawan-glass-matcha-bowl-with-spout"
     },
     "6876527788137": {
      "available_variants": [],
-     "price": "157.62",
+     "price": "227.38",
      "title": "Suikaen: Glass Chasen Holder, Bamboo Whisk Stand (Misao, 操)",
      "url": "https://yunomi.life/products/suikaen-glass-chasen-holder-bamboo-whisk-stand-misao"
     },
@@ -1912,7 +1861,7 @@
      "available_variants": [
       "in stock"
      ],
-     "price": "81.96",
+     "price": "118.24",
      "title": "Suikaen Tanimura Yasaburo: Shiratake White Bamboo Kazuho Chasen Matcha Whisk 白竹茶筌 数穂",
      "url": "https://yunomi.life/products/suikaen-tanimura-yasuburo-shiratake-white-bamboo-kazuho-chasen-matcha-whisk"
     },
@@ -1920,7 +1869,7 @@
      "available_variants": [
       "in stock"
      ],
-     "price": "88.27",
+     "price": "127.33",
      "title": "Suikaen Tanimura Yasaburo: Shiratake White Bamboo Chasen Matcha Whisk 80-prong 白竹茶筌 八十本",
      "url": "https://yunomi.life/products/suikaen-tanimura-yasuburo-shiratake-white-bamboo-chasen-matcha-whisk-80-prong"
     },
@@ -1928,25 +1877,25 @@
      "available_variants": [
       "Whisk only (next restock date unknown)"
      ],
-     "price": "107.18–124.84",
+     "price": "154.62–180.08",
      "title": "Suikaen: Chasen Matcha Whisk, Laughter (Pink Emi, 笑)",
      "url": "https://yunomi.life/products/suikaen-chasen-matcha-whisk-laughter-pink-emi"
     },
     "7506847858793": {
      "available_variants": [],
-     "price": "81.96",
+     "price": "118.24",
      "title": "Suikaen: Chasen Matcha Whisk, Laughter (Purple Emi, 笑)",
      "url": "https://yunomi.life/products/suikaen-chasen-matcha-whisk-laughter-purple-emi"
     },
     "7506849562729": {
      "available_variants": [],
-     "price": "81.96",
+     "price": "118.24",
      "title": "Suikaen Tanimura Yasaburo: Shiratake White Bamboo Chasen Matcha Whisk 100-prong 白竹茶筌 百本",
      "url": "https://yunomi.life/products/suikaen-tanimura-yasaburo-shiratake-white-bamboo-chasen-matcha-whisk-100-prong"
     },
     "7734850781289": {
      "available_variants": [],
-     "price": "81.96",
+     "price": "118.24",
      "title": "Suikaen: Chasen Matcha Whisk, Laughter (Light Green Emi, 笑)",
      "url": "https://yunomi.life/products/suikaen-chasen-matcha-whisk-laughter-light-green-emi"
     }
@@ -1955,7 +1904,7 @@
    "url": "https://yunomi.life"
   },
   "tokichi": {
-   "checked_at": "2026-12-19T05:47:56Z",
+   "checked_at": "2026-12-19T06:59:42Z",
    "currency": "JPY",
    "items": {
     "7977312485589": {
@@ -2237,7 +2186,7 @@
    "url": "https://tokichi.jp"
   },
   "yamamasa": {
-   "checked_at": "2026-12-19T05:47:43Z",
+   "checked_at": "2026-12-19T06:59:31Z",
    "currency": "JPY",
    "items": {
     "6882204811432": {
@@ -2738,7 +2687,7 @@
    "url": "https://yamamasa-koyamaen.com"
   },
   "yamamasa-sazen": {
-   "checked_at": "2026-12-19T05:47:47Z",
+   "checked_at": "2026-12-19T06:59:34Z",
    "currency": "",
    "items": {
     "816": {
