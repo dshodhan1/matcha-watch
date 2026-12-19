@@ -15,6 +15,10 @@
 #
 # Set enabled = false to pause a store without deleting it.
 
+# Which country's stock to check. Some shops sell different teas to different
+# countries, so set this to where you order from (US, CA, GB, JP, ...).
+country = "US"
+
 # ---------------------------------------------------------------- Ippodo Tea
 [[store]]
 id = "ippodo-global"

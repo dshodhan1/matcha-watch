@@ -105,9 +105,12 @@ def read_shopify(store: dict) -> list[Item]:
     except Exception:
         store["_currency"] = ""
 
+    # Shops can show different stock per visitor country, and GitHub's servers
+    # move around, so always ask for the same country.
+    country = f"&country={store['country']}" if store.get("country") else ""
     products: list[dict] = []
     for page in range(1, 21):  # hard cap: 5,000 products
-        data = json.loads(fetch(f"{base}{path}?limit=250&page={page}"))
+        data = json.loads(fetch(f"{base}{path}?limit=250&page={page}{country}"))
         batch = data.get("products", [])
         if not batch:  # some shops return slightly under 250 per page, so stop only on an empty page
             break
@@ -188,6 +191,22 @@ READERS = {"shopify": read_shopify, "sazen": read_sazen}
 # --------------------------------------------------------------------------- #
 # Change detection
 # --------------------------------------------------------------------------- #
+def still_fresh(lost: dict) -> dict:
+    """Drop sizes that went out of stock more than QUIET_HOURS ago."""
+    out = {k: {v: t for v, t in vs.items() if hours_since(t) < QUIET_HOURS} for k, vs in lost.items()}
+    return {k: vs for k, vs in out.items() if vs}
+
+
+def hold_back_flickers(restocks: list[Restock], lost: dict) -> list[Restock]:
+    """Skip sizes that were in stock moments ago: a shop's list can flicker."""
+    kept = []
+    for r in restocks:
+        r.new_variants = [v for v in r.new_variants if v not in lost.get(r.item.key, {})]
+        if r.new_variants:
+            kept.append(r)
+    return kept
+
+
 def diff(store: dict, items: list[Item], prev: dict) -> tuple[list[Restock], dict]:
     """Return (restocks, new_store_state).
 
@@ -305,6 +324,7 @@ def notify(restocks: list[Restock]) -> None:
 # Main
 # --------------------------------------------------------------------------- #
 BROKEN_AFTER_HOURS = 6
+QUIET_HOURS = 1  # no alert for a size that was in stock this recently
 
 
 def now_iso() -> str:
@@ -360,7 +380,10 @@ def main() -> int:
     if args.test_alert:
         return test_alert()
 
-    stores = tomllib.loads(WATCHLIST.read_text())["store"]
+    watchlist = tomllib.loads(WATCHLIST.read_text())
+    stores = watchlist["store"]
+    for store in stores:
+        store.setdefault("country", watchlist.get("country", ""))
     state = load_state()
     all_restocks: list[Restock] = []
     failures: list[str] = []
@@ -383,6 +406,11 @@ def main() -> int:
         prev_store = state["stores"].get(sid)
         restocks, new_items_state = diff(store, items, (prev_store or {}).get("items", {}))
         first_run = prev_store is None
+        lost = still_fresh((prev_store or {}).get("lost", {}))
+        restocks = hold_back_flickers(restocks, lost)
+        for key, old in (prev_store or {}).get("items", {}).items():
+            for v in set(old["available_variants"]) - set(new_items_state.get(key, {}).get("available_variants", [])):
+                lost.setdefault(key, {})[v] = now_iso()
         n_avail = sum(i.available for i in items)
         print(f"✓ {store['name']}: {len(items)} watched, {n_avail} in stock"
               + (" (first run: saving baseline, no alerts)" if first_run else f", {len(restocks)} restocked"))
@@ -392,7 +420,7 @@ def main() -> int:
         if not first_run:
             all_restocks.extend(restocks)
         state["stores"][sid] = {"name": store["name"], "url": store["url"], "items": new_items_state,
-                                "currency": store.get("_currency", ""), "checked_at": now_iso()}
+                                "currency": store.get("_currency", ""), "lost": lost, "checked_at": now_iso()}
         time.sleep(PAUSE_BETWEEN_REQUESTS)
 
     # Note when each shop started failing, so you hear about a broken shop
