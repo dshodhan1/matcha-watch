@@ -2,7 +2,7 @@
 
 Get a phone notification and an email when hard-to-get matcha comes back in stock.
 
-- **Checker** (`checker.py`): runs on GitHub Actions about every 2–3 minutes, free, 24/7.
+- **Checker** (`checker.py`): runs on GitHub Actions, started every 3 minutes by a free timer, 24/7.
 - **Alerts**: push notifications to your phone through the free [ntfy](https://ntfy.sh) app, plus an email.
 - **Dashboard** (`index.html`): a web page that shows what's in stock now, what's sold out, and recent restocks. It's hosted free on GitHub Pages.
 
@@ -52,11 +52,24 @@ Leave either one out if you only want push or only want email.
 
 ### 5. Turn it on
 1. Go to the **Actions** tab and enable workflows if asked.
-2. Open **Check matcha stock** and click **Run workflow** once. The first check saves a baseline and sends no alerts. After that it checks every 2–3 minutes by itself.
+2. Open **Check matcha stock** and click **Run workflow** once. The first check saves a baseline and sends no alerts. For checks every 3 minutes, add the timer in step 7.
 
 ### 6. Turn on the dashboard
 **Settings → Pages → Build and deployment → Deploy from a branch → `main` / `(root)` → Save.**
 After a minute your dashboard is at `https://<your-username>.github.io/matcha-watch/`.
+
+### 7. Add the timer
+GitHub's own schedule only starts a check every few hours, so use a free [cron-job.org](https://cron-job.org) timer.
+
+1. On GitHub, go to **Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token**. Choose **Only select repositories** → this repo, and the repository permission **Actions: Read and write**. Nothing else. Copy the token.
+2. On cron-job.org, create a cronjob:
+   - URL: `https://api.github.com/repos/<your-username>/matcha-watch/actions/workflows/check-stock.yml/dispatches`
+   - Schedule (custom crontab): `*/3 * * * *`
+   - Request method: `POST`, request body: `{"ref":"main"}`
+   - Headers: `Authorization` = `Bearer <your token>`, `Accept` = `application/vnd.github+json`
+   - Turn on the failure and disabled notifications.
+
+When the token expires the timer stops working. Make a new one and replace it in the `Authorization` header.
 
 ### Test your alerts
 In the **Actions** tab, open **Send a test alert** and click **Run workflow**. Your phone and inbox should get a test within a minute. If the run turns red, open it to see which one failed and why.
@@ -70,9 +83,10 @@ In the **Actions** tab, open **Send a test alert** and click **Run workflow**. Y
 
 ## Good to know
 
-- **How often:** GitHub's shortest schedule is every 5 minutes, and runs often start late. So each run stays up for about 10 minutes and checks 5 times. That's a check roughly every 2–3 minutes. Change `ROUNDS` and `PAUSE_SECONDS` in the workflow file to tune it. Going much faster isn't worth it: it puts more load on the shops and makes them more likely to block you.
-- Alerts usually arrive within about 3 minutes of a restock. If GitHub is very busy, a run can occasionally start late and leave a short gap.
-- **Private repo instead?** A private repo gets 2,000 free Actions minutes a month, so set `ROUNDS: 1` and the cron to `*/30 * * * *` in `.github/workflows/check-stock.yml`. GitHub Pages on a private repo needs a paid plan.
+- **How often:** the timer starts a check every 3 minutes, and each takes about a minute. Change the pace on cron-job.org. Going much faster isn't worth it: it puts more load on the shops and makes them more likely to block you.
+- Alerts usually arrive within about 4 minutes of a restock. The dashboard can be 15–20 minutes behind, because routine "last checked" times are only saved every 15 minutes.
+- If the timer stops, GitHub's own schedule still checks every few hours.
+- **Private repo instead?** A private repo gets 2,000 free Actions minutes a month, so set the timer to every 30 minutes or slower. GitHub Pages on a private repo needs a paid plan.
 - If a shop fails every check for about 6 hours (site down or redesigned), you get one email about it.
 - The checker reads only public product listings, identifies itself honestly and waits between requests.
 

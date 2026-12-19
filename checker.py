@@ -304,8 +304,15 @@ def notify(restocks: list[Restock]) -> None:
 # --------------------------------------------------------------------------- #
 # Main
 # --------------------------------------------------------------------------- #
+BROKEN_AFTER_HOURS = 6
+
+
 def now_iso() -> str:
     return datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
+
+
+def hours_since(iso: str) -> float:
+    return (datetime.now(timezone.utc) - datetime.fromisoformat(iso.replace("Z", "+00:00"))).total_seconds() / 3600
 
 
 def load_state() -> dict:
@@ -388,15 +395,17 @@ def main() -> int:
                                 "currency": store.get("_currency", ""), "checked_at": now_iso()}
         time.sleep(PAUSE_BETWEEN_REQUESTS)
 
-    # Track repeated failures so you hear about a broken shop once, not every run.
-    fail_count = state.get("consecutive_failures", {})
+    # Note when each shop started failing, so you hear about a broken shop
+    # once, after it has been down for a while, not on every run.
+    state.pop("consecutive_failures", None)
+    failing = state.get("failing", {})
     for store in stores:
         name = store["name"]
         if any(f.startswith(name + ":") for f in failures):
-            fail_count[name] = fail_count.get(name, 0) + 1
+            failing.setdefault(name, {"since": now_iso(), "told": False})
         elif not args.store:
-            fail_count.pop(name, None)
-    state["consecutive_failures"] = fail_count
+            failing.pop(name, None)
+    state["failing"] = failing
 
     if args.dry_run:
         print("\n(dry run: no alerts sent, state not saved)")
@@ -412,15 +421,19 @@ def main() -> int:
     ] + state.get("history", [])
     state["history"] = history[:100]
     state["checked_at"] = stamp
-    broken = [n for n, c in fail_count.items() if c == 150]  # ~6 hours at one check every ~2.5 min
+    broken = [n for n, f in failing.items() if not f["told"] and hours_since(f["since"]) >= BROKEN_AFTER_HOURS]
     if broken:
-        try:
-            send_email("⚠️ Matcha Alert: a shop can't be checked",
-                       "These shops have failed every check for about 6 hours:\n\n"
-                       + "\n".join(f"- {b}" for b in broken)
-                       + "\n\nThe site may be down or its layout may have changed.\n")
-        except Exception as e:
-            print(f"  ! email failed: {e}", file=sys.stderr)
+        title = "⚠️ Matcha Alert: a shop can't be checked"
+        text = (f"Every check has failed for {BROKEN_AFTER_HOURS} hours or more:\n"
+                + "\n".join(f"- {b}" for b in broken)
+                + "\nThe site may be down or its layout may have changed.")
+        for send in (lambda: send_push(title, text, priority="default"), lambda: send_email(title, text + "\n")):
+            try:
+                send()
+            except Exception as e:
+                print(f"  ! warning not sent: {e}", file=sys.stderr)
+        for b in broken:
+            failing[b]["told"] = True
 
     save_state(state)
     return 0

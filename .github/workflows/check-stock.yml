@@ -1,35 +1,34 @@
 name: Check matcha stock
 
-# GitHub's shortest schedule is every 5 minutes, and scheduled runs often
-# start late. So each run stays up for about 10 minutes and checks the shops
-# ROUNDS times, which gives a check roughly every 2-3 minutes around the clock.
-# If a run is still going when the next one is due, the next one waits for it
-# (see "concurrency"), so checks never overlap.
+# Each run checks every shop once and takes about a minute. An outside timer
+# (cron-job.org, see README step 7) starts a run every 3 minutes. GitHub's own
+# schedule below is only a backup: in practice it starts hours apart.
 
 on:
+  workflow_dispatch: # the timer, and the "Run workflow" button
   schedule:
-    - cron: "*/10 * * * *"
-  workflow_dispatch: # lets you run it by hand from the Actions tab
+    - cron: "*/15 * * * *"
 
 permissions:
   contents: write # to save state.json back to the repo
 
-concurrency:
+concurrency: # never two checks at once
   group: check-stock
   cancel-in-progress: false
 
 env:
-  ROUNDS: 5          # checks per run
-  PAUSE_SECONDS: 90  # wait between checks (each check itself takes ~30-60 s)
+  SAVE_EVERY_MINUTES: 15 # how often to save when only the "last checked" time moved
 
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
+        with:
+          ref: main # the newest saved stock, even if this run waited in line
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
 
@@ -40,33 +39,29 @@ jobs:
           SMTP_USER: ${{ secrets.SMTP_USER }}
           SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
           EMAIL_TO: ${{ secrets.EMAIL_TO }}
+        run: python checker.py
+
+      - name: Save
         run: |
+          # Save at once when stock changed, so a restock is never alerted
+          # twice. Otherwise save only now and then, to keep commits (and
+          # dashboard rebuilds) to a few an hour.
+          age=$(git show HEAD:state.json | python -c 'import json,sys,datetime as d; t=json.load(sys.stdin)["checked_at"].replace("Z","+00:00"); print(int((d.datetime.now(d.timezone.utc)-d.datetime.fromisoformat(t)).total_seconds()//60))')
+          if ! git diff --quiet -I '"checked_at"' state.json; then
+            msg="Stock changed"
+          elif [[ "$age" -ge "$SAVE_EVERY_MINUTES" ]]; then
+            msg="Update last-checked time"
+          else
+            echo "Nothing new (last saved $age min ago)."
+            exit 0
+          fi
           git config user.name  "matcha-alert-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-
-          save() {
-            git add state.json
-            git commit -q -m "$1"
-            git pull -q --rebase -X theirs || true
-            git push -q || echo "push failed; will retry next round"
-          }
-
-          for i in $(seq 1 "$ROUNDS"); do
-            echo "::group::Check $i of $ROUNDS ($(date -u +%H:%M:%S) UTC)"
-            python checker.py || echo "checker exited with an error"
-            echo "::endgroup::"
-
-            if [[ -n "$(git status --porcelain state.json)" ]]; then
-              # Save right away when stock changed, so the dashboard updates
-              # and a restock is never alerted twice. When only the "last
-              # checked" times moved, save once at the end of the run to keep
-              # commits to a few an hour.
-              if ! git diff --quiet -I '"checked_at"' state.json; then
-                save "Stock changed"
-              elif [[ "$i" == "$ROUNDS" ]]; then
-                save "Update last-checked time"
-              fi
-            fi
-
-            if [[ "$i" -lt "$ROUNDS" ]]; then sleep "$PAUSE_SECONDS"; fi
+          git add state.json
+          git commit -q -m "$msg"
+          for try in 1 2 3; do
+            git pull -q --rebase -X theirs && git push -q && echo "Saved: $msg" && exit 0
+            sleep 3
           done
+          echo "Could not save state.json" >&2
+          exit 1
