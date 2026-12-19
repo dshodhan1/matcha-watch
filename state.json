@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-19T17:38:18Z",
+ "checked_at": "2026-12-19T20:32:50Z",
  "failing": {},
  "history": [
   {
@@ -221,7 +221,7 @@
  ],
  "stores": {
   "horii": {
-   "checked_at": "2026-12-19T17:37:42Z",
+   "checked_at": "2026-12-19T20:32:15Z",
    "currency": "JPY",
    "items": {
     "7061885583497": {
@@ -356,7 +356,7 @@
    "url": "https://horiishichimeien.com"
   },
   "hoshino-japaneseselect": {
-   "checked_at": "2026-12-19T17:38:11Z",
+   "checked_at": "2026-12-19T20:32:44Z",
    "currency": "USD",
    "items": {
     "8731918270721": {
@@ -407,7 +407,7 @@
    "url": "https://japaneseselect.com"
   },
   "ippodo-global": {
-   "checked_at": "2026-12-19T17:37:32Z",
+   "checked_at": "2026-12-19T20:32:04Z",
    "currency": "JPY",
    "items": {
     "15437267632279": {
@@ -584,7 +584,7 @@
    "url": "https://global.ippodo-tea.co.jp"
   },
   "ippodo-us": {
-   "checked_at": "2026-12-19T17:37:35Z",
+   "checked_at": "2026-12-19T20:32:08Z",
    "currency": "USD",
    "items": {
     "11479995783": {
@@ -773,7 +773,7 @@
    "url": "https://ippodotea.com"
   },
   "kanbayashi-sazen": {
-   "checked_at": "2026-12-19T17:37:51Z",
+   "checked_at": "2026-12-19T20:32:25Z",
    "currency": "",
    "items": {
     "1590": {
@@ -1179,16 +1179,12 @@
      "url": "https://www.sazentea.com/en/products/p1660-oshogatsuyo-matcha-tokusen-daifuku.html"
     }
    },
-   "lost": {
-    "1646": {
-     "$70.20 / 80 g SET": "2026-12-19T17:37:51Z"
-    }
-   },
+   "lost": {},
    "name": "Kanbayashi Shunsho (via Sazen Tea)",
    "url": "https://www.sazentea.com/en/products/c114-kanbayashi-shunsho-matcha"
   },
   "kettl": {
-   "checked_at": "2026-12-19T17:38:17Z",
+   "checked_at": "2026-12-19T20:32:49Z",
    "currency": "USD",
    "items": {
     "10322944852218": {
@@ -1621,7 +1617,7 @@
    "url": "https://kettl.co"
   },
   "marukyu-sazen": {
-   "checked_at": "2026-12-19T17:37:38Z",
+   "checked_at": "2026-12-19T20:32:11Z",
    "currency": "",
    "items": {
     "1443": {
@@ -1812,7 +1808,7 @@
    "url": "https://www.sazentea.com/en/products/c24-marukyu-koyamaen-matcha"
   },
   "suikaen-slowpour": {
-   "checked_at": "2026-12-19T17:38:08Z",
+   "checked_at": "2026-12-19T20:32:40Z",
    "currency": "USD",
    "items": {
     "6921211641921": {
@@ -1829,7 +1825,7 @@
    "url": "https://slowpoursupply.co"
   },
   "suikaen-yunomi": {
-   "checked_at": "2026-12-19T17:38:02Z",
+   "checked_at": "2026-12-19T20:32:35Z",
    "currency": "JPY",
    "items": {
     "15487671468137": {
@@ -1966,7 +1962,7 @@
    "url": "https://yunomi.life"
   },
   "tokichi": {
-   "checked_at": "2026-12-19T17:37:57Z",
+   "checked_at": "2026-12-19T20:32:31Z",
    "currency": "JPY",
    "items": {
     "7977312485589": {
@@ -2249,7 +2245,7 @@
    "url": "https://tokichi.jp"
   },
   "yamamasa": {
-   "checked_at": "2026-12-19T17:37:46Z",
+   "checked_at": "2026-12-19T20:32:19Z",
    "currency": "JPY",
    "items": {
     "6882204811432": {
@@ -2751,7 +2747,7 @@
    "url": "https://yamamasa-koyamaen.com"
   },
   "yamamasa-sazen": {
-   "checked_at": "2026-12-19T17:37:48Z",
+   "checked_at": "2026-12-19T20:32:22Z",
    "currency": "",
    "items": {
     "816": {
