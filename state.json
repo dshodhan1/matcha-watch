@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-19T07:01:19Z",
+ "checked_at": "2026-12-19T07:05:00Z",
  "failing": {},
  "history": [
   {
@@ -221,141 +221,142 @@
  ],
  "stores": {
   "horii": {
-   "checked_at": "2026-12-19T07:00:42Z",
+   "checked_at": "2026-12-19T07:04:25Z",
    "currency": "JPY",
    "items": {
     "7061885583497": {
      "available_variants": [],
-     "price": "8640",
+     "price": "55.00",
      "title": "抹茶（自園）　プレミアム成里乃",
      "url": "https://horiishichimeien.com/products/matcha-premiumnarino"
     },
     "7061885616265": {
      "available_variants": [],
-     "price": "5400",
+     "price": "35.00",
      "title": "抹茶（自園）　成里乃",
      "url": "https://horiishichimeien.com/products/matcha-narino"
     },
     "7061885681801": {
      "available_variants": [],
-     "price": "4860",
+     "price": "31.00",
      "title": "抹茶（自園）　無門",
      "url": "https://horiishichimeien.com/products/matcha-mumon"
     },
     "7061885714569": {
      "available_variants": [],
-     "price": "4860",
+     "price": "31.00",
      "title": "抹茶（自園）　奥の山",
      "url": "https://horiishichimeien.com/products/matcha-okunoyama"
     },
     "7061885747337": {
      "available_variants": [],
-     "price": "10800",
+     "price": "69.00",
      "title": "抹茶　長香の昔",
      "url": "https://horiishichimeien.com/products/matcha-choukounomukashi"
     },
     "7061885780105": {
      "available_variants": [],
-     "price": "8100",
+     "price": "52.00",
      "title": "抹茶　誉の昔",
      "url": "https://horiishichimeien.com/products/matcha-homarenomukashi"
     },
     "7061885812873": {
      "available_variants": [],
-     "price": "6480",
+     "price": "41.00",
      "title": "抹茶　七茗の昔",
      "url": "https://horiishichimeien.com/products/matcha-shichimeinomukashi"
     },
     "7061885845641": {
      "available_variants": [],
-     "price": "4860",
+     "price": "31.00",
      "title": "抹茶　莵道昔",
      "url": "https://horiishichimeien.com/products/matcha-todounomukashi"
     },
     "7061885878409": {
      "available_variants": [],
-     "price": "3240",
+     "price": "21.00",
      "title": "抹茶　縣の白",
      "url": "https://horiishichimeien.com/products/matcha-agatanoshiro"
     },
     "7061885911177": {
      "available_variants": [],
-     "price": "2484",
+     "price": "16.00",
      "title": "抹茶　宇治昔",
      "url": "https://horiishichimeien.com/products/matcha-ujimukashi"
     },
     "8027078557833": {
      "available_variants": [],
-     "price": "972",
+     "price": "7.00",
      "title": "ほうじ茶パウダー",
      "url": "https://horiishichimeien.com/products/ほうじ茶パウダー-100g"
     },
     "8665698795657": {
      "available_variants": [],
-     "price": "8640",
+     "price": "55.00",
      "title": "【EN】抹茶（自園）　プレミアム成里乃",
      "url": "https://horiishichimeien.com/products/en-抹茶-自園-プレミアム成里乃"
     },
     "8665704693897": {
      "available_variants": [],
-     "price": "5400",
+     "price": "35.00",
      "title": "【EN】抹茶（自園）　成里乃",
      "url": "https://horiishichimeien.com/products/en-抹茶-自園-成里乃"
     },
     "8665705808009": {
      "available_variants": [],
-     "price": "4860",
+     "price": "31.00",
      "title": "【EN】抹茶（自園）　無門",
      "url": "https://horiishichimeien.com/products/en-抹茶-自園-無門"
     },
     "8665707348105": {
      "available_variants": [],
-     "price": "4860",
+     "price": "31.00",
      "title": "【EN】抹茶（自園）　奥の山",
      "url": "https://horiishichimeien.com/products/en-抹茶-自園-奥の山"
     },
     "8665708036233": {
      "available_variants": [],
-     "price": "10800",
+     "price": "69.00",
      "title": "【EN】抹茶　長香の昔",
      "url": "https://horiishichimeien.com/products/en-抹茶-長香の昔"
     },
     "8665709052041": {
      "available_variants": [],
-     "price": "8100",
+     "price": "52.00",
      "title": "【EN】抹茶　誉の昔",
      "url": "https://horiishichimeien.com/products/en-抹茶-誉の昔"
     },
     "8665709740169": {
      "available_variants": [],
-     "price": "6480",
+     "price": "41.00",
      "title": "【EN】抹茶　七茗の昔",
      "url": "https://horiishichimeien.com/products/en-抹茶-七茗の昔"
     },
     "8665710755977": {
      "available_variants": [],
-     "price": "4860",
+     "price": "31.00",
      "title": "【EN】抹茶　莵道昔",
      "url": "https://horiishichimeien.com/products/en-抹茶-莵道昔"
     },
     "8665711837321": {
      "available_variants": [],
-     "price": "3240",
+     "price": "21.00",
      "title": "【EN】抹茶　縣の白",
      "url": "https://horiishichimeien.com/products/en-抹茶-縣の白"
     },
     "8665712623753": {
      "available_variants": [],
-     "price": "2484",
+     "price": "16.00",
      "title": "【EN】抹茶　宇治昔",
      "url": "https://horiishichimeien.com/products/en-抹茶-宇治昔"
     }
    },
+   "lost": {},
    "name": "Horii Shichimeien",
    "url": "https://horiishichimeien.com"
   },
   "hoshino-japaneseselect": {
-   "checked_at": "2026-12-19T07:01:11Z",
+   "checked_at": "2026-12-19T07:04:53Z",
    "currency": "USD",
    "items": {
     "8731918270721": {
@@ -401,11 +402,12 @@
      "url": "https://japaneseselect.com/products/yame-hoshino-seichaen-matcha-kodemari-100g-bag"
     }
    },
+   "lost": {},
    "name": "Hoshino Seichaen (via Japanese Select)",
    "url": "https://japaneseselect.com"
   },
   "ippodo-global": {
-   "checked_at": "2026-12-19T07:00:32Z",
+   "checked_at": "2026-12-19T07:04:15Z",
    "currency": "JPY",
    "items": {
     "15437267632279": {
@@ -577,11 +579,12 @@
      "url": "https://global.ippodo-tea.co.jp/products/matcha5014831"
     }
    },
+   "lost": {},
    "name": "Ippodo Tea (Global)",
    "url": "https://global.ippodo-tea.co.jp"
   },
   "ippodo-us": {
-   "checked_at": "2026-12-19T07:00:35Z",
+   "checked_at": "2026-12-19T07:04:18Z",
    "currency": "USD",
    "items": {
     "11479995783": {
@@ -765,11 +768,12 @@
      "url": "https://ippodotea.com/products/uji-shimizu-400g-bag"
     }
    },
+   "lost": {},
    "name": "Ippodo Tea (US)",
    "url": "https://ippodotea.com"
   },
   "kanbayashi-sazen": {
-   "checked_at": "2026-12-19T07:00:52Z",
+   "checked_at": "2026-12-19T07:04:35Z",
    "currency": "",
    "items": {
     "1590": {
@@ -1177,11 +1181,12 @@
      "url": "https://www.sazentea.com/en/products/p1660-oshogatsuyo-matcha-tokusen-daifuku.html"
     }
    },
+   "lost": {},
    "name": "Kanbayashi Shunsho (via Sazen Tea)",
    "url": "https://www.sazentea.com/en/products/c114-kanbayashi-shunsho-matcha"
   },
   "kettl": {
-   "checked_at": "2026-12-19T07:01:16Z",
+   "checked_at": "2026-12-19T07:04:59Z",
    "currency": "USD",
    "items": {
     "10322944852218": {
@@ -1609,11 +1614,12 @@
      "url": "https://kettl.co/products/shirakawa-houjicha-powder"
     }
    },
+   "lost": {},
    "name": "Kettl",
    "url": "https://kettl.co"
   },
   "marukyu-sazen": {
-   "checked_at": "2026-12-19T07:00:38Z",
+   "checked_at": "2026-12-19T07:04:21Z",
    "currency": "",
    "items": {
     "1443": {
@@ -1799,11 +1805,12 @@
      "url": "https://www.sazentea.com/en/products/p652-matcha-saiho-no-mukashi.html"
     }
    },
+   "lost": {},
    "name": "Marukyu Koyamaen (via Sazen Tea)",
    "url": "https://www.sazentea.com/en/products/c24-marukyu-koyamaen-matcha"
   },
   "suikaen-slowpour": {
-   "checked_at": "2026-12-19T07:01:07Z",
+   "checked_at": "2026-12-19T07:04:50Z",
    "currency": "USD",
    "items": {
     "6921211641921": {
@@ -1815,11 +1822,12 @@
      "url": "https://slowpoursupply.co/products/bamboo-matcha-whisk-chasen"
     }
    },
+   "lost": {},
    "name": "Suikaen chasen (via Slow Pour Supply)",
    "url": "https://slowpoursupply.co"
   },
   "suikaen-yunomi": {
-   "checked_at": "2026-12-19T07:01:02Z",
+   "checked_at": "2026-12-19T07:04:45Z",
    "currency": "JPY",
    "items": {
     "15487671468137": {
@@ -1951,11 +1959,12 @@
      "url": "https://yunomi.life/products/suikaen-chasen-matcha-whisk-laughter-light-green-emi"
     }
    },
+   "lost": {},
    "name": "Suikaen chasen (via Yunomi)",
    "url": "https://yunomi.life"
   },
   "tokichi": {
-   "checked_at": "2026-12-19T07:00:58Z",
+   "checked_at": "2026-12-19T07:04:41Z",
    "currency": "JPY",
    "items": {
     "7977312485589": {
@@ -2233,11 +2242,12 @@
      "url": "https://tokichi.jp/products/mc19"
     }
    },
+   "lost": {},
    "name": "Nakamura Tokichi",
    "url": "https://tokichi.jp"
   },
   "yamamasa": {
-   "checked_at": "2026-12-19T07:00:46Z",
+   "checked_at": "2026-12-19T07:04:29Z",
    "currency": "JPY",
    "items": {
     "6882204811432": {
@@ -2734,11 +2744,12 @@
      "url": "https://yamamasa-koyamaen.com/products/季節の抹茶-冷用抹茶-涼風りょうふう"
     }
    },
+   "lost": {},
    "name": "Yamamasa Koyamaen",
    "url": "https://yamamasa-koyamaen.com"
   },
   "yamamasa-sazen": {
-   "checked_at": "2026-12-19T07:00:49Z",
+   "checked_at": "2026-12-19T07:04:32Z",
    "currency": "",
    "items": {
     "816": {
@@ -2860,6 +2871,7 @@
      "url": "https://www.sazentea.com/en/products/p826-matcha-matsukaze.html"
     }
    },
+   "lost": {},
    "name": "Yamamasa Koyamaen (via Sazen Tea)",
    "url": "https://www.sazentea.com/en/products/c85-yamamasa-koyamaen"
   }
