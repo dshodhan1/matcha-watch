@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-19T23:34:31Z",
+ "checked_at": "2026-12-20T02:24:53Z",
  "failing": {
   "Kanbayashi Shunsho (via Sazen Tea)": {
    "since": "2026-12-19T23:34:31Z",
@@ -234,7 +234,7 @@
  ],
  "stores": {
   "horii": {
-   "checked_at": "2026-12-19T23:34:01Z",
+   "checked_at": "2026-12-20T02:24:23Z",
    "currency": "JPY",
    "items": {
     "7061885583497": {
@@ -369,7 +369,7 @@
    "url": "https://horiishichimeien.com"
   },
   "hoshino-japaneseselect": {
-   "checked_at": "2026-12-19T23:34:24Z",
+   "checked_at": "2026-12-20T02:24:46Z",
    "currency": "USD",
    "items": {
     "8731918270721": {
@@ -420,7 +420,7 @@
    "url": "https://japaneseselect.com"
   },
   "ippodo-global": {
-   "checked_at": "2026-12-19T23:33:54Z",
+   "checked_at": "2026-12-20T02:24:16Z",
    "currency": "JPY",
    "items": {
     "15437267632279": {
@@ -597,7 +597,7 @@
    "url": "https://global.ippodo-tea.co.jp"
   },
   "ippodo-us": {
-   "checked_at": "2026-12-19T23:33:57Z",
+   "checked_at": "2026-12-20T02:24:19Z",
    "currency": "USD",
    "items": {
     "11479995783": {
@@ -1198,7 +1198,7 @@
    "url": "https://www.sazentea.com/en/products/c114-kanbayashi-shunsho-matcha"
   },
   "kettl": {
-   "checked_at": "2026-12-19T23:34:29Z",
+   "checked_at": "2026-12-20T02:24:52Z",
    "currency": "USD",
    "items": {
     "10322944852218": {
@@ -1823,7 +1823,7 @@
    "url": "https://www.sazentea.com/en/products/c24-marukyu-koyamaen-matcha"
   },
   "suikaen-slowpour": {
-   "checked_at": "2026-12-19T23:34:21Z",
+   "checked_at": "2026-12-20T02:24:43Z",
    "currency": "USD",
    "items": {
     "6921211641921": {
@@ -1840,7 +1840,7 @@
    "url": "https://slowpoursupply.co"
   },
   "suikaen-yunomi": {
-   "checked_at": "2026-12-19T23:34:15Z",
+   "checked_at": "2026-12-20T02:24:37Z",
    "currency": "JPY",
    "items": {
     "15487671468137": {
@@ -1977,7 +1977,7 @@
    "url": "https://yunomi.life"
   },
   "tokichi": {
-   "checked_at": "2026-12-19T23:34:11Z",
+   "checked_at": "2026-12-20T02:24:34Z",
    "currency": "JPY",
    "items": {
     "7977312485589": {
@@ -2253,16 +2253,12 @@
      "url": "https://tokichi.jp/products/mc19"
     }
    },
-   "lost": {
-    "7993612697813": {
-     "in stock": "2026-12-19T23:34:11Z"
-    }
-   },
+   "lost": {},
    "name": "Nakamura Tokichi",
    "url": "https://tokichi.jp"
   },
   "yamamasa": {
-   "checked_at": "2026-12-19T23:34:05Z",
+   "checked_at": "2026-12-20T02:24:27Z",
    "currency": "JPY",
    "items": {
     "6882204811432": {
