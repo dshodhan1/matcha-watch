@@ -1,7 +1,67 @@
 {
- "checked_at": "2026-12-21T17:35:53Z",
+ "checked_at": "2026-12-21T23:49:48Z",
  "failing": {},
  "history": [
+  {
+   "at": "2026-12-21T23:49:48Z",
+   "new": false,
+   "store": "Kettl",
+   "title": "Shirakawa Houjicha Powder",
+   "url": "https://kettl.co/products/shirakawa-houjicha-powder",
+   "variants": [
+    "100g"
+   ]
+  },
+  {
+   "at": "2026-12-21T23:49:48Z",
+   "new": false,
+   "store": "Kettl",
+   "title": "Wakakusa Matcha",
+   "url": "https://kettl.co/products/wakakusa-matcha",
+   "variants": [
+    "20g"
+   ]
+  },
+  {
+   "at": "2026-12-21T23:49:48Z",
+   "new": false,
+   "store": "Kettl",
+   "title": "Hinata Matcha",
+   "url": "https://kettl.co/products/hinata-matcha",
+   "variants": [
+    "1kg"
+   ]
+  },
+  {
+   "at": "2026-12-21T23:49:48Z",
+   "new": false,
+   "store": "Kettl",
+   "title": "Soukou Matcha",
+   "url": "https://kettl.co/products/soukou-matcha",
+   "variants": [
+    "20g"
+   ]
+  },
+  {
+   "at": "2026-12-21T23:49:48Z",
+   "new": false,
+   "store": "Kettl",
+   "title": "Hukuju Matcha",
+   "url": "https://kettl.co/products/hukuju-matcha",
+   "variants": [
+    "1kg"
+   ]
+  },
+  {
+   "at": "2026-12-21T23:49:48Z",
+   "new": false,
+   "store": "Kettl",
+   "title": "Shuichiro Sakamoto Organic Saemidori Matcha",
+   "url": "https://kettl.co/products/shuichiro-sakamoto-organic-saemidori-matcha",
+   "variants": [
+    "20g"
+   ]
+  },
   {
    "at": "2026-12-21T17:35:53Z",
    "new": false,
@@ -1156,101 +1216,11 @@
     "€24.75 / 100 g BAG",
     "€25.65 / 100 g CAN"
    ]
-  },
-  {
-   "at": "2026-12-21T07:48:16Z",
-   "new": false,
-   "store": "Kanbayashi Shunsho (via Sazen Tea)",
-   "title": "Usucha Aya no Mori",
-   "url": "https://www.sazentea.com/en/products/p1602-usucha-aya-no-mori.html",
-   "variants": [
-    "€6.75 / 20 g BOX",
-    "€7.65 / 20 g CAN",
-    "€12.60 / 40 g BOX",
-    "€29.70 / 100 g BAG",
-    "€30.60 / 100 g CAN",
-    "€58.50 / 200 g CAN"
-   ]
-  },
-  {
-   "at": "2026-12-21T07:48:16Z",
-   "new": false,
-   "store": "Kanbayashi Shunsho (via Sazen Tea)",
-   "title": "Usucha Mozumukashi",
-   "url": "https://www.sazentea.com/en/products/p1601-usucha-mozumukashi.html",
-   "variants": [
-    "€8.10 / 20 g BOX",
-    "€9.00 / 20 g CAN",
-    "€15.30 / 40 g BOX",
-    "€16.20 / 40 g CAN",
-    "€36.00 / 100 g BAG",
-    "€36.90 / 100 g CAN"
-   ]
-  },
-  {
-   "at": "2026-12-21T07:48:16Z",
-   "new": false,
-   "store": "Kanbayashi Shunsho (via Sazen Tea)",
-   "title": "Usucha Biwa no Shiro",
-   "url": "https://www.sazentea.com/en/products/p1600-usucha-biwa-no-shiro.html",
-   "variants": [
-    "€9.90 / 20 g BOX",
-    "€10.80 / 20 g CAN",
-    "€18.90 / 40 g BOX",
-    "€19.80 / 40 g CAN",
-    "€45.00 / 100 g BAG",
-    "€45.90 / 100 g CAN"
-   ]
-  },
-  {
-   "at": "2026-12-21T07:48:16Z",
-   "new": false,
-   "store": "Kanbayashi Shunsho (via Sazen Tea)",
-   "title": "Usucha Gokumukashi",
-   "url": "https://www.sazentea.com/en/products/p1597-usucha-gokumukashi.html",
-   "variants": [
-    "€18.90 / 20 g CAN",
-    "€18.90 / 20 g BOX",
-    "€36.00 / 40 g CAN",
-    "€36.00 / 40 g BOX",
-    "€88.20 / 100 g BAG",
-    "€89.10 / 100 g CAN"
-   ]
-  },
-  {
-   "at": "2026-12-21T07:48:16Z",
-   "new": false,
-   "store": "Kanbayashi Shunsho (via Sazen Tea)",
-   "title": "Koicha Matsukazemukashi",
-   "url": "https://www.sazentea.com/en/products/p1596-koicha-matsukazemukashi.html",
-   "variants": [
-    "€9.90 / 20 g BOX",
-    "€10.80 / 20 g CAN",
-    "€18.90 / 40 g BOX",
-    "€19.80 / 40 g CAN",
-    "€45.00 / 100 g BAG",
-    "€45.90 / 100 g CAN"
-   ]
-  },
-  {
-   "at": "2026-12-21T07:48:16Z",
-   "new": false,
-   "store": "Kanbayashi Shunsho (via Sazen Tea)",
-   "title": "Koicha Sazumimukashi",
-   "url": "https://www.sazentea.com/en/products/p1594-koicha-sazumimukashi.html",
-   "variants": [
-    "€15.30 / 20 g CAN",
-    "€15.30 / 20 g BOX",
-    "€29.70 / 40 g CAN",
-    "€29.70 / 40 g BOX",
-    "€72.45 / 100 g BAG",
-    "€73.35 / 100 g CAN"
-   ]
   }
  ],
  "stores": {
   "horii": {
-   "checked_at": "2026-12-21T17:35:15Z",
+   "checked_at": "2026-12-21T23:49:11Z",
    "currency": "JPY",
    "items": {
     "7061885583497": {
@@ -1385,7 +1355,7 @@
    "url": "https://horiishichimeien.com"
   },
   "hoshino-japaneseselect": {
-   "checked_at": "2026-12-21T17:35:44Z",
+   "checked_at": "2026-12-21T23:49:40Z",
    "currency": "USD",
    "items": {
     "8731918270721": {
@@ -1436,7 +1406,7 @@
    "url": "https://japaneseselect.com"
   },
   "ippodo-global": {
-   "checked_at": "2026-12-21T17:35:05Z",
+   "checked_at": "2026-12-21T23:49:01Z",
    "currency": "JPY",
    "items": {
     "15437267632279": {
@@ -1613,7 +1583,7 @@
    "url": "https://global.ippodo-tea.co.jp"
   },
   "ippodo-us": {
-   "checked_at": "2026-12-21T17:35:08Z",
+   "checked_at": "2026-12-21T23:49:04Z",
    "currency": "USD",
    "items": {
     "11479995783": {
@@ -1797,16 +1767,12 @@
      "url": "https://ippodotea.com/products/uji-shimizu-400g-bag"
     }
    },
-   "lost": {
-    "2233179930678": {
-     "in stock": "2026-12-21T17:35:08Z"
-    }
-   },
+   "lost": {},
    "name": "Ippodo Tea (US)",
    "url": "https://ippodotea.com"
   },
   "kanbayashi-sazen": {
-   "checked_at": "2026-12-21T17:35:25Z",
+   "checked_at": "2026-12-21T23:49:21Z",
    "currency": "",
    "items": {
     "1590": {
@@ -2212,224 +2178,12 @@
      "url": "https://www.sazentea.com/en/products/p1660-oshogatsuyo-matcha-tokusen-daifuku.html"
     }
    },
-   "lost": {
-    "1590": {
-     "€178.20 / 100 g BAG": "2026-12-21T17:35:25Z",
-     "€179.10 / 100 g CAN": "2026-12-21T17:35:25Z",
-     "€356.40 / 200 g CAN": "2026-12-21T17:35:25Z",
-     "€36.00 / 20 g BOX": "2026-12-21T17:35:25Z",
-     "€36.00 / 20 g CAN": "2026-12-21T17:35:25Z",
-     "€72.00 / 40 g BOX": "2026-12-21T17:35:25Z",
-     "€72.00 / 40 g CAN": "2026-12-21T17:35:25Z"
-    },
-    "1591": {
-     "€155.70 / 100 g BAG": "2026-12-21T17:35:25Z",
-     "€156.60 / 100 g CAN": "2026-12-21T17:35:25Z",
-     "€32.40 / 20 g BOX": "2026-12-21T17:35:25Z",
-     "€32.40 / 20 g CAN": "2026-12-21T17:35:25Z",
-     "€63.00 / 40 g BOX": "2026-12-21T17:35:25Z",
-     "€63.00 / 40 g CAN": "2026-12-21T17:35:25Z"
-    },
-    "1592": {
-     "€119.70 / 100 g BAG": "2026-12-21T17:35:25Z",
-     "€120.60 / 100 g CAN": "2026-12-21T17:35:25Z",
-     "€239.40 / 200 g CAN": "2026-12-21T17:35:25Z",
-     "€25.20 / 20 g BOX": "2026-12-21T17:35:25Z",
-     "€25.20 / 20 g CAN": "2026-12-21T17:35:25Z",
-     "€48.60 / 40 g BOX": "2026-12-21T17:35:25Z",
-     "€48.60 / 40 g CAN": "2026-12-21T17:35:25Z"
-    },
-    "1593": {
-     "€176.40 / 200 g CAN": "2026-12-21T17:35:25Z",
-     "€18.90 / 20 g BOX": "2026-12-21T17:35:25Z",
-     "€18.90 / 20 g CAN": "2026-12-21T17:35:25Z",
-     "€36.00 / 40 g BOX": "2026-12-21T17:35:25Z",
-     "€36.00 / 40 g CAN": "2026-12-21T17:35:25Z",
-     "€88.20 / 100 g BAG": "2026-12-21T17:35:25Z",
-     "€89.10 / 100 g CAN": "2026-12-21T17:35:25Z"
-    },
-    "1594": {
-     "€15.30 / 20 g BOX": "2026-12-21T17:35:25Z",
-     "€15.30 / 20 g CAN": "2026-12-21T17:35:25Z",
-     "€29.70 / 40 g BOX": "2026-12-21T17:35:25Z",
-     "€29.70 / 40 g CAN": "2026-12-21T17:35:25Z",
-     "€72.45 / 100 g BAG": "2026-12-21T17:35:25Z",
-     "€73.35 / 100 g CAN": "2026-12-21T17:35:25Z"
-    },
-    "1596": {
-     "€10.80 / 20 g CAN": "2026-12-21T17:35:25Z",
-     "€18.90 / 40 g BOX": "2026-12-21T17:35:25Z",
-     "€19.80 / 40 g CAN": "2026-12-21T17:35:25Z",
-     "€45.00 / 100 g BAG": "2026-12-21T17:35:25Z",
-     "€45.90 / 100 g CAN": "2026-12-21T17:35:25Z",
-     "€89.55 / 200 g CAN": "2026-12-21T17:35:25Z",
-     "€9.90 / 20 g BOX": "2026-12-21T17:35:25Z"
-    },
-    "1597": {
-     "€18.90 / 20 g BOX": "2026-12-21T17:35:25Z",
-     "€18.90 / 20 g CAN": "2026-12-21T17:35:25Z",
-     "€36.00 / 40 g BOX": "2026-12-21T17:35:25Z",
-     "€36.00 / 40 g CAN": "2026-12-21T17:35:25Z",
-     "€88.20 / 100 g BAG": "2026-12-21T17:35:25Z",
-     "€89.10 / 100 g CAN": "2026-12-21T17:35:25Z"
-    },
-    "1598": {
-     "€15.30 / 20 g BOX": "2026-12-21T17:35:25Z",
-     "€15.30 / 20 g CAN": "2026-12-21T17:35:25Z",
-     "€29.70 / 40 g BOX": "2026-12-21T17:35:25Z",
-     "€29.70 / 40 g CAN": "2026-12-21T17:35:25Z",
-     "€72.45 / 100 g BAG": "2026-12-21T17:35:25Z",
-     "€73.35 / 100 g CAN": "2026-12-21T17:35:25Z"
-    },
-    "1599": {
-     "€12.60 / 20 g BOX": "2026-12-21T17:35:25Z",
-     "€13.50 / 20 g CAN": "2026-12-21T17:35:25Z",
-     "€24.30 / 40 g BOX": "2026-12-21T17:35:25Z",
-     "€25.20 / 40 g CAN": "2026-12-21T17:35:25Z",
-     "€58.50 / 100 g BAG": "2026-12-21T17:35:25Z",
-     "€59.40 / 100 g CAN": "2026-12-21T17:35:25Z"
-    },
-    "1600": {
-     "€10.80 / 20 g CAN": "2026-12-21T17:35:25Z",
-     "€18.90 / 40 g BOX": "2026-12-21T17:35:25Z",
-     "€19.80 / 40 g CAN": "2026-12-21T17:35:25Z",
-     "€45.00 / 100 g BAG": "2026-12-21T17:35:25Z",
-     "€45.90 / 100 g CAN": "2026-12-21T17:35:25Z",
-     "€89.55 / 200 g CAN": "2026-12-21T17:35:25Z",
-     "€9.90 / 20 g BOX": "2026-12-21T17:35:25Z"
-    },
-    "1601": {
-     "€15.30 / 40 g BOX": "2026-12-21T17:35:25Z",
-     "€16.20 / 40 g CAN": "2026-12-21T17:35:25Z",
-     "€36.00 / 100 g BAG": "2026-12-21T17:35:25Z",
-     "€36.90 / 100 g CAN": "2026-12-21T17:35:25Z",
-     "€71.10 / 200 g CAN": "2026-12-21T17:35:25Z",
-     "€8.10 / 20 g BOX": "2026-12-21T17:35:25Z",
-     "€9.00 / 20 g CAN": "2026-12-21T17:35:25Z"
-    },
-    "1602": {
-     "€12.60 / 40 g BOX": "2026-12-21T17:35:25Z",
-     "€29.70 / 100 g BAG": "2026-12-21T17:35:25Z",
-     "€30.60 / 100 g CAN": "2026-12-21T17:35:25Z",
-     "€58.50 / 200 g CAN": "2026-12-21T17:35:25Z",
-     "€6.75 / 20 g BOX": "2026-12-21T17:35:25Z",
-     "€7.65 / 20 g CAN": "2026-12-21T17:35:25Z"
-    },
-    "1603": {
-     "€10.80 / 40 g BOX": "2026-12-21T17:35:25Z",
-     "€11.70 / 40 g CAN": "2026-12-21T17:35:25Z",
-     "€24.75 / 100 g BAG": "2026-12-21T17:35:25Z",
-     "€25.65 / 100 g CAN": "2026-12-21T17:35:25Z",
-     "€49.50 / 200 g CAN": "2026-12-21T17:35:25Z",
-     "€5.85 / 20 g BOX": "2026-12-21T17:35:25Z",
-     "€6.75 / 20 g CAN": "2026-12-21T17:35:25Z"
-    },
-    "1604": {
-     "€18.90 / 100 g BAG": "2026-12-21T17:35:25Z",
-     "€19.80 / 100 g CAN": "2026-12-21T17:35:25Z",
-     "€38.25 / 200 g CAN": "2026-12-21T17:35:25Z",
-     "€8.55 / 40 g BOX": "2026-12-21T17:35:25Z",
-     "€9.45 / 40 g CAN": "2026-12-21T17:35:25Z"
-    },
-    "1609": {
-     "€10.80 / 20 g CAN": "2026-12-21T17:35:25Z",
-     "€18.90 / 40 g BOX": "2026-12-21T17:35:25Z",
-     "€19.80 / 40 g CAN": "2026-12-21T17:35:25Z",
-     "€45.90 / 100 g CAN": "2026-12-21T17:35:25Z",
-     "€9.90 / 20 g BOX": "2026-12-21T17:35:25Z"
-    },
-    "1610": {
-     "€18.90 / 20 g BOX": "2026-12-21T17:35:25Z",
-     "€18.90 / 20 g CAN": "2026-12-21T17:35:25Z",
-     "€36.00 / 40 g BOX": "2026-12-21T17:35:25Z",
-     "€36.00 / 40 g CAN": "2026-12-21T17:35:25Z"
-    },
-    "1611": {
-     "€10.80 / 20 g CAN": "2026-12-21T17:35:25Z",
-     "€18.90 / 40 g BOX": "2026-12-21T17:35:25Z",
-     "€19.80 / 40 g CAN": "2026-12-21T17:35:25Z",
-     "€45.00 / 100 g BAG": "2026-12-21T17:35:25Z",
-     "€45.90 / 100 g CAN": "2026-12-21T17:35:25Z",
-     "€9.90 / 20 g BOX": "2026-12-21T17:35:25Z"
-    },
-    "1612": {
-     "€18.90 / 20 g BOX": "2026-12-21T17:35:25Z",
-     "€18.90 / 20 g CAN": "2026-12-21T17:35:25Z",
-     "€36.00 / 40 g BOX": "2026-12-21T17:35:25Z",
-     "€36.00 / 40 g CAN": "2026-12-21T17:35:25Z",
-     "€88.20 / 100 g BAG": "2026-12-21T17:35:25Z",
-     "€89.10 / 100 g CAN": "2026-12-21T17:35:25Z"
-    },
-    "1613": {
-     "€176.40 / 200 g CAN": "2026-12-21T17:35:25Z",
-     "€18.90 / 20 g BOX": "2026-12-21T17:35:25Z",
-     "€18.90 / 20 g CAN": "2026-12-21T17:35:25Z",
-     "€36.00 / 40 g BOX": "2026-12-21T17:35:25Z",
-     "€36.00 / 40 g CAN": "2026-12-21T17:35:25Z",
-     "€88.20 / 100 g BAG": "2026-12-21T17:35:25Z",
-     "€89.10 / 100 g CAN": "2026-12-21T17:35:25Z"
-    },
-    "1615": {
-     "€10.80 / 20 g CAN": "2026-12-21T17:35:25Z",
-     "€18.90 / 40 g BOX": "2026-12-21T17:35:25Z",
-     "€19.80 / 40 g CAN": "2026-12-21T17:35:25Z",
-     "€45.00 / 100 g BAG": "2026-12-21T17:35:25Z",
-     "€45.90 / 100 g CAN": "2026-12-21T17:35:25Z",
-     "€89.55 / 200 g CAN": "2026-12-21T17:35:25Z",
-     "€9.90 / 20 g BOX": "2026-12-21T17:35:25Z"
-    },
-    "1618": {
-     "€10.80 / 20 g CAN": "2026-12-21T17:35:25Z",
-     "€18.90 / 40 g BOX": "2026-12-21T17:35:25Z",
-     "€19.80 / 40 g CAN": "2026-12-21T17:35:25Z",
-     "€45.00 / 100 g BAG": "2026-12-21T17:35:25Z",
-     "€45.90 / 100 g CAN": "2026-12-21T17:35:25Z",
-     "€89.55 / 200 g CAN": "2026-12-21T17:35:25Z",
-     "€9.90 / 20 g BOX": "2026-12-21T17:35:25Z"
-    },
-    "1619": {
-     "€15.30 / 20 g BOX": "2026-12-21T17:35:25Z",
-     "€15.30 / 20 g CAN": "2026-12-21T17:35:25Z",
-     "€29.70 / 40 g BOX": "2026-12-21T17:35:25Z",
-     "€29.70 / 40 g CAN": "2026-12-21T17:35:25Z",
-     "€72.45 / 100 g BAG": "2026-12-21T17:35:25Z",
-     "€73.35 / 100 g CAN": "2026-12-21T17:35:25Z"
-    },
-    "1647": {
-     "€10.80 / 20 g CAN": "2026-12-21T17:35:25Z",
-     "€18.90 / 40 g BOX": "2026-12-21T17:35:25Z",
-     "€19.80 / 40 g CAN": "2026-12-21T17:35:25Z",
-     "€45.00 / 100 g BAG": "2026-12-21T17:35:25Z",
-     "€45.90 / 100 g CAN": "2026-12-21T17:35:25Z",
-     "€89.55 / 200 g CAN": "2026-12-21T17:35:25Z",
-     "€9.90 / 20 g BOX": "2026-12-21T17:35:25Z"
-    },
-    "1648": {
-     "€37.80 / 40 g CAN": "2026-12-21T17:35:25Z",
-     "€58.50 / 80 g set": "2026-12-21T17:35:25Z"
-    },
-    "1650": {
-     "€18.90 / 20 g BOX": "2026-12-21T17:35:25Z",
-     "€18.90 / 20 g CAN": "2026-12-21T17:35:25Z",
-     "€36.00 / 40 g BOX": "2026-12-21T17:35:25Z",
-     "€36.00 / 40 g CAN": "2026-12-21T17:35:25Z",
-     "€88.20 / 100 g BAG": "2026-12-21T17:35:25Z",
-     "€89.10 / 100 g CAN": "2026-12-21T17:35:25Z"
-    },
-    "1659": {
-     "€20.70 / 40 g CAN": "2026-12-21T17:35:25Z",
-     "€52.20 / 80 g set": "2026-12-21T17:35:25Z"
-    },
-    "1660": {
-     "€31.50 / 40 g CAN": "2026-12-21T17:35:25Z",
-     "€52.20 / 80 g set": "2026-12-21T17:35:25Z"
-    }
-   },
+   "lost": {},
    "name": "Kanbayashi Shunsho (via Sazen Tea)",
    "url": "https://www.sazentea.com/en/products/c114-kanbayashi-shunsho-matcha"
   },
   "kettl": {
-   "checked_at": "2026-12-21T17:35:49Z",
+   "checked_at": "2026-12-21T23:49:46Z",
    "currency": "USD",
    "items": {
     "10322944852218": {
@@ -2447,7 +2201,9 @@
      "url": "https://kettl.co/products/ryogochi-okumidori-matcha"
     },
     "2395703345212": {
-     "available_variants": [],
+     "available_variants": [
+      "20g"
+     ],
      "price": "26.00",
      "title": "Soukou Matcha",
      "url": "https://kettl.co/products/soukou-matcha"
@@ -2508,9 +2264,7 @@
      "url": "https://kettl.co/products/shinme-matcha"
     },
     "4478900535356": {
-     "available_variants": [
-      "20g"
-     ],
+     "available_variants": [],
      "price": "65.00",
      "title": "Shirakawa Asahi Matcha",
      "url": "https://kettl.co/products/shirakawa-asahi-matcha"
@@ -2528,7 +2282,9 @@
      "url": "https://kettl.co/products/hanaka-matcha"
     },
     "4572772106300": {
-     "available_variants": [],
+     "available_variants": [
+      "1kg"
+     ],
      "price": "65.00–600.00",
      "title": "Hukuju Matcha",
      "url": "https://kettl.co/products/hukuju-matcha"
@@ -2696,7 +2452,9 @@
      "url": "https://kettl.co/products/shuichiro-sakamoto-organic-seimei-matcha"
     },
     "8938002776314": {
-     "available_variants": [],
+     "available_variants": [
+      "20g"
+     ],
      "price": "38.00",
      "title": "Shuichiro Sakamoto Organic Saemidori Matcha",
      "url": "https://kettl.co/products/shuichiro-sakamoto-organic-saemidori-matcha"
@@ -2789,7 +2547,9 @@
      "url": "https://kettl.co/products/shizuka-matcha"
     },
     "8956944515322": {
-     "available_variants": [],
+     "available_variants": [
+      "1kg"
+     ],
      "price": "38.00–415.00",
      "title": "Hinata Matcha",
      "url": "https://kettl.co/products/hinata-matcha"
@@ -2815,7 +2575,9 @@
      "url": "https://kettl.co/products/seion-matcha"
     },
     "9022943461626": {
-     "available_variants": [],
+     "available_variants": [
+      "20g"
+     ],
      "price": "42.00",
      "title": "Wakakusa Matcha",
      "url": "https://kettl.co/products/wakakusa-matcha"
@@ -2852,6 +2614,7 @@
     },
     "9255448019194": {
      "available_variants": [
+      "100g",
       "1kg"
      ],
      "price": "35.00–225.00",
@@ -2859,12 +2622,16 @@
      "url": "https://kettl.co/products/shirakawa-houjicha-powder"
     }
    },
-   "lost": {},
+   "lost": {
+    "4478900535356": {
+     "20g": "2026-12-21T23:49:46Z"
+    }
+   },
    "name": "Kettl",
    "url": "https://kettl.co"
   },
   "marukyu-sazen": {
-   "checked_at": "2026-12-21T17:35:11Z",
+   "checked_at": "2026-12-21T23:49:07Z",
    "currency": "",
    "items": {
     "1443": {
@@ -3050,64 +2817,12 @@
      "url": "https://www.sazentea.com/en/products/p652-matcha-saiho-no-mukashi.html"
     }
    },
-   "lost": {
-    "1443": {
-     "€112.50 / 20 g CAN": "2026-12-21T17:35:11Z"
-    },
-    "151": {
-     "€180.00 / 20 g CAN": "2026-12-21T17:35:11Z",
-     "€360.00 / 40 g CAN": "2026-12-21T17:35:11Z"
-    },
-    "152": {
-     "€123.30 / 40 g CAN": "2026-12-21T17:35:11Z",
-     "€63.45 / 20 g CAN": "2026-12-21T17:35:11Z"
-    },
-    "153": {
-     "€81.00 / 40 g CAN": "2026-12-21T17:35:11Z"
-    },
-    "154": {
-     "€63.00 / 40 g CAN": "2026-12-21T17:35:11Z"
-    },
-    "155": {
-     "€26.10 / 20 g CAN": "2026-12-21T17:35:11Z",
-     "€50.40 / 40 g CAN": "2026-12-21T17:35:11Z"
-    },
-    "158": {
-     "€25.20 / 40 g CAN": "2026-12-21T17:35:11Z"
-    },
-    "162": {
-     "€39.60 / 40 g CAN": "2026-12-21T17:35:11Z"
-    },
-    "166": {
-     "€45.00 / 40 g CAN": "2026-12-21T17:35:11Z"
-    },
-    "172": {
-     "€32.40 / 40 g CAN": "2026-12-21T17:35:11Z"
-    },
-    "350": {
-     "€32.40 / 20 g CAN": "2026-12-21T17:35:11Z",
-     "€63.00 / 40 g CAN": "2026-12-21T17:35:11Z"
-    },
-    "369": {
-     "€40.50 / 20 g CAN": "2026-12-21T17:35:11Z",
-     "€79.20 / 40 g CAN": "2026-12-21T17:35:11Z"
-    },
-    "370": {
-     "€26.10 / 20 g CAN": "2026-12-21T17:35:11Z",
-     "€50.40 / 40 g CAN": "2026-12-21T17:35:11Z"
-    },
-    "612": {
-     "€50.40 / 40 g CAN": "2026-12-21T17:35:11Z"
-    },
-    "652": {
-     "€72.00 / 40 g CAN": "2026-12-21T17:35:11Z"
-    }
-   },
+   "lost": {},
    "name": "Marukyu Koyamaen (via Sazen Tea)",
    "url": "https://www.sazentea.com/en/products/c24-marukyu-koyamaen-matcha"
   },
   "suikaen-slowpour": {
-   "checked_at": "2026-12-21T17:35:41Z",
+   "checked_at": "2026-12-21T23:49:37Z",
    "currency": "USD",
    "items": {
     "6921211641921": {
@@ -3124,72 +2839,72 @@
    "url": "https://slowpoursupply.co"
   },
   "suikaen-yunomi": {
-   "checked_at": "2026-12-21T17:35:35Z",
+   "checked_at": "2026-12-21T23:49:31Z",
    "currency": "JPY",
    "items": {
     "15487671468137": {
      "available_variants": [],
-     "price": "126.19",
+     "price": "126.13",
      "title": "[SOLD OUT] Suikaen: Chasen Matcha Whisk -MononofuTsubaki- 武士椿",
      "url": "https://yunomi.life/products/suikaen-chasen-matcha-whisk-mononofutsubaki"
     },
     "6873279463529": {
      "available_variants": [],
-     "price": "100.95",
+     "price": "100.90",
      "title": "Suikaen Tanimura Yasaburo: Shiratake White Bamboo Shin Chasen Matcha Whisk 白竹茶筌 真",
      "url": "https://yunomi.life/products/suikaen-shiratake-white-bamboo-shin-matcha-whisk"
     },
     "6876460089449": {
      "available_variants": [],
-     "price": "239.75",
+     "price": "239.65",
      "title": "Suikaen Tanimura Yasaburo: Susudake Smoked Bamboo Shin Chasen Matcha Whisk 煤竹茶筌 真",
      "url": "https://yunomi.life/products/suikaen-susudake-smoked-bamboo-shin-matcha-whisk"
     },
     "6876461760617": {
      "available_variants": [],
-     "price": "69.40",
+     "price": "69.37",
      "title": "Suikaen Tanimura Yasaburo: Shichiku Purple Bamboo Shin Chasen Matcha Whisk 紫竹茶筌 真",
      "url": "https://yunomi.life/products/suikaen-shichiku-purple-bamboo-shin-matcha-whisk"
     },
     "6876464414825": {
      "available_variants": [],
-     "price": "100.95",
+     "price": "100.90",
      "title": "Suikaen Tanimura Yasaburo: Seven Colored Chasen Shin Matcha Whisk 七色茶筌",
      "url": "https://yunomi.life/products/suikaen-seven-colored-chasen-matcha-whisk"
     },
     "6876497281129": {
      "available_variants": [],
-     "price": "100.95",
+     "price": "100.90",
      "title": "Suikaen: Chasen Matcha Whisk, Rainbow (Niji, 虹)",
      "url": "https://yunomi.life/products/suikaen-chasen-matcha-whisk-rainbow-niji"
     },
     "6876499673193": {
      "available_variants": [],
-     "price": "100.95",
+     "price": "100.90",
      "title": "Suikaen: Chasen Matcha Whisk Yui, 結",
      "url": "https://yunomi.life/products/suikaen-chasen-matcha-whisk-knot-yui"
     },
     "6876507144297": {
      "available_variants": [],
-     "price": "82.02",
+     "price": "81.98",
      "title": "Suikaen: Chasen Matcha Whisk, Laughter (Blue Emi, 笑)",
      "url": "https://yunomi.life/products/suikaen-chasen-matcha-whisk-laughter-emi"
     },
     "6876510191721": {
      "available_variants": [],
-     "price": "88.33",
+     "price": "88.29",
      "title": "Suikaen: Chasen Matcha Whisk, Refreshing (Ryo, 涼)",
      "url": "https://yunomi.life/products/suikaen-chasen-matcha-whisk-refreshing-ryo"
     },
     "6876510519401": {
      "available_variants": [],
-     "price": "119.88",
+     "price": "119.82",
      "title": "Suikaen Tanimura Yasaburo: Chasen Matcha Whisk, Niji Tsubaki (虹椿)",
      "url": "https://yunomi.life/products/suikaen-tanimura-yasuburo-chasen-matcha-whisk-niji-tsubaki"
     },
     "6876511240297": {
      "available_variants": [],
-     "price": "20.82",
+     "price": "20.81",
      "title": "Suikaen Tanimura Yasaburo: Shiratake Chashaku, Japanese White Bamboo Tea Scoop 白竹茶杓",
      "url": "https://yunomi.life/products/suikaen-shiratake-chashaku-white-bamboo-tea-scoop"
     },
@@ -3197,19 +2912,19 @@
      "available_variants": [
       "in stock"
      ],
-     "price": "79.50",
+     "price": "79.46",
      "title": "Suikaen Tanimura Yasaburo: Susudake Chashaku, Japanese Dark Bamboo Tea Scoop 煤竹茶杓",
      "url": "https://yunomi.life/products/suikaen-susudake-chashaku-japanese-dark-bamboo-tea-scoop"
     },
     "6876517531753": {
      "available_variants": [],
-     "price": "276.35–302.21",
+     "price": "276.22–302.08",
      "title": "Suikaen: Crystal Series (Katakuchi Chawan Glass Matcha Bowl with Spout )",
      "url": "https://yunomi.life/products/suikaen-katakuchi-chawan-glass-matcha-bowl-with-spout"
     },
     "6876527788137": {
      "available_variants": [],
-     "price": "157.73",
+     "price": "157.66",
      "title": "Suikaen: Glass Chasen Holder, Bamboo Whisk Stand (Misao, 操)",
      "url": "https://yunomi.life/products/suikaen-glass-chasen-holder-bamboo-whisk-stand-misao"
     },
@@ -3217,7 +2932,7 @@
      "available_variants": [
       "in stock"
      ],
-     "price": "82.02",
+     "price": "81.98",
      "title": "Suikaen Tanimura Yasaburo: Shiratake White Bamboo Kazuho Chasen Matcha Whisk 白竹茶筌 数穂",
      "url": "https://yunomi.life/products/suikaen-tanimura-yasuburo-shiratake-white-bamboo-kazuho-chasen-matcha-whisk"
     },
@@ -3225,7 +2940,7 @@
      "available_variants": [
       "in stock"
      ],
-     "price": "88.33",
+     "price": "88.29",
      "title": "Suikaen Tanimura Yasaburo: Shiratake White Bamboo Chasen Matcha Whisk 80-prong 白竹茶筌 八十本",
      "url": "https://yunomi.life/products/suikaen-tanimura-yasuburo-shiratake-white-bamboo-chasen-matcha-whisk-80-prong"
     },
@@ -3233,25 +2948,25 @@
      "available_variants": [
       "Whisk only (next restock date unknown)"
      ],
-     "price": "107.26–124.92",
+     "price": "107.21–124.87",
      "title": "Suikaen: Chasen Matcha Whisk, Laughter (Pink Emi, 笑)",
      "url": "https://yunomi.life/products/suikaen-chasen-matcha-whisk-laughter-pink-emi"
     },
     "7506847858793": {
      "available_variants": [],
-     "price": "82.02",
+     "price": "81.98",
      "title": "Suikaen: Chasen Matcha Whisk, Laughter (Purple Emi, 笑)",
      "url": "https://yunomi.life/products/suikaen-chasen-matcha-whisk-laughter-purple-emi"
     },
     "7506849562729": {
      "available_variants": [],
-     "price": "82.02",
+     "price": "81.98",
      "title": "Suikaen Tanimura Yasaburo: Shiratake White Bamboo Chasen Matcha Whisk 100-prong 白竹茶筌 百本",
      "url": "https://yunomi.life/products/suikaen-tanimura-yasaburo-shiratake-white-bamboo-chasen-matcha-whisk-100-prong"
     },
     "7734850781289": {
      "available_variants": [],
-     "price": "82.02",
+     "price": "81.98",
      "title": "Suikaen: Chasen Matcha Whisk, Laughter (Light Green Emi, 笑)",
      "url": "https://yunomi.life/products/suikaen-chasen-matcha-whisk-laughter-light-green-emi"
     }
@@ -3261,7 +2976,7 @@
    "url": "https://yunomi.life"
   },
   "tokichi": {
-   "checked_at": "2026-12-21T17:35:31Z",
+   "checked_at": "2026-12-21T23:49:27Z",
    "currency": "JPY",
    "items": {
     "7977312485589": {
@@ -3542,7 +3257,7 @@
    "url": "https://tokichi.jp"
   },
   "yamamasa": {
-   "checked_at": "2026-12-21T17:35:18Z",
+   "checked_at": "2026-12-21T23:49:15Z",
    "currency": "JPY",
    "items": {
     "6882204811432": {
@@ -4044,7 +3759,7 @@
    "url": "https://yamamasa-koyamaen.com"
   },
   "yamamasa-sazen": {
-   "checked_at": "2026-12-21T17:35:22Z",
+   "checked_at": "2026-12-21T23:49:18Z",
    "currency": "",
    "items": {
     "816": {
@@ -4168,32 +3883,7 @@
      "url": "https://www.sazentea.com/en/products/p826-matcha-matsukaze.html"
     }
    },
-   "lost": {
-    "816": {
-     "€135.00 / 30 g CAN": "2026-12-21T17:35:22Z"
-    },
-    "817": {
-     "€90.00 / 30 g CAN": "2026-12-21T17:35:22Z"
-    },
-    "818": {
-     "€68.40 / 30 g CAN": "2026-12-21T17:35:22Z"
-    },
-    "819": {
-     "€45.90 / 30 g CAN": "2026-12-21T17:35:22Z"
-    },
-    "821": {
-     "€32.40 / 30 g CAN": "2026-12-21T17:35:22Z"
-    },
-    "823": {
-     "€23.40 / 30 g CAN": "2026-12-21T17:35:22Z"
-    },
-    "824": {
-     "€18.90 / 30 g CAN": "2026-12-21T17:35:22Z"
-    },
-    "826": {
-     "€11.70 / 30 g CAN": "2026-12-21T17:35:22Z"
-    }
-   },
+   "lost": {},
    "name": "Yamamasa Koyamaen (via Sazen Tea)",
    "url": "https://www.sazentea.com/en/products/c85-yamamasa-koyamaen"
   }
