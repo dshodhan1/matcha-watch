@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-26T02:22:47Z",
+ "checked_at": "2026-12-26T08:55:23Z",
  "failing": {},
  "history": [
   {
@@ -1198,7 +1198,7 @@
  ],
  "stores": {
   "horii": {
-   "checked_at": "2026-12-26T02:22:11Z",
+   "checked_at": "2026-12-26T08:54:49Z",
    "currency": "JPY",
    "items": {
     "7061885583497": {
@@ -1273,7 +1273,7 @@
    "url": "https://horiishichimeien.com"
   },
   "hoshino-japaneseselect": {
-   "checked_at": "2026-12-26T02:22:41Z",
+   "checked_at": "2026-12-26T08:55:17Z",
    "currency": "USD",
    "items": {
     "8731918270721": {
@@ -1324,7 +1324,7 @@
    "url": "https://japaneseselect.com"
   },
   "ippodo-global": {
-   "checked_at": "2026-12-26T02:22:01Z",
+   "checked_at": "2026-12-26T08:54:39Z",
    "currency": "JPY",
    "items": {
     "15437267632279": {
@@ -1501,7 +1501,7 @@
    "url": "https://global.ippodo-tea.co.jp"
   },
   "ippodo-us": {
-   "checked_at": "2026-12-26T02:22:05Z",
+   "checked_at": "2026-12-26T08:54:42Z",
    "currency": "USD",
    "items": {
     "11479995783": {
@@ -1688,7 +1688,7 @@
    "url": "https://ippodotea.com"
   },
   "kanbayashi-sazen": {
-   "checked_at": "2026-12-26T02:22:21Z",
+   "checked_at": "2026-12-26T08:54:58Z",
    "currency": "",
    "items": {
     "1590": {
@@ -2110,7 +2110,7 @@
    "url": "https://www.sazentea.com/en/products/c114-kanbayashi-shunsho-matcha"
   },
   "kettl": {
-   "checked_at": "2026-12-26T02:22:46Z",
+   "checked_at": "2026-12-26T08:55:22Z",
    "currency": "USD",
    "items": {
     "10322944852218": {
@@ -2553,7 +2553,7 @@
    "url": "https://kettl.co"
   },
   "marukyu-sazen": {
-   "checked_at": "2026-12-26T02:22:07Z",
+   "checked_at": "2026-12-26T08:54:45Z",
    "currency": "",
    "items": {
     "1443": {
@@ -2744,7 +2744,7 @@
    "url": "https://www.sazentea.com/en/products/c24-marukyu-koyamaen-matcha"
   },
   "suikaen-slowpour": {
-   "checked_at": "2026-12-26T02:22:37Z",
+   "checked_at": "2026-12-26T08:55:14Z",
    "currency": "USD",
    "items": {
     "6921211641921": {
@@ -2761,7 +2761,7 @@
    "url": "https://slowpoursupply.co"
   },
   "suikaen-yunomi": {
-   "checked_at": "2026-12-26T02:22:31Z",
+   "checked_at": "2026-12-26T08:55:08Z",
    "currency": "JPY",
    "items": {
     "15487671468137": {
@@ -2898,7 +2898,7 @@
    "url": "https://yunomi.life"
   },
   "tokichi": {
-   "checked_at": "2026-12-26T02:22:27Z",
+   "checked_at": "2026-12-26T08:55:03Z",
    "currency": "JPY",
    "items": {
     "7977312485589": {
@@ -3174,7 +3174,7 @@
    "url": "https://tokichi.jp"
   },
   "yamamasa": {
-   "checked_at": "2026-12-26T02:22:15Z",
+   "checked_at": "2026-12-26T08:54:53Z",
    "currency": "JPY",
    "items": {
     "6882204811432": {
@@ -3672,7 +3672,7 @@
    "url": "https://yamamasa-koyamaen.com"
   },
   "yamamasa-sazen": {
-   "checked_at": "2026-12-26T02:22:18Z",
+   "checked_at": "2026-12-26T08:54:55Z",
    "currency": "",
    "items": {
     "816": {
